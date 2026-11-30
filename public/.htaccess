@@ -6,8 +6,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # One host: https://time-atlas.online/ (www and plain HTTP are duplicates).
-  RewriteCond %{HTTP_HOST} ^www\.time-atlas\.online$ [NC]
+  # Any other host (www, or cPanel's time-atlas.online.techshaker.com alias,
+  # which serves the same files) goes to the one real domain.
+  RewriteCond %{HTTP_HOST} !^time-atlas\.online$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule ^ https://time-atlas.online%{REQUEST_URI} [L,R=301]
 
   RewriteCond %{HTTPS} !=on
