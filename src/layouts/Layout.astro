@@ -87,6 +87,31 @@ const shouldNoindex = noindex || siteConfig.staging;
       siteConfig.adsenseClientId && !noindex && (
         <script
           is:inline
+          define:vars={{ publisherId: siteConfig.adsenseClientId.replace(/^ca-/, "") }}
+        >
+          // Google's consent message (AdSense > Privacy & messaging). Same loader as ToolMetric.
+          (function () {
+            var allowedTypes = { gdpr: 1, ccpa: 1, usfl: 1, usnat: 1, ab: 1, monetization: 1 };
+            var params = new URLSearchParams(window.location.search);
+            var src = "https://fundingchoicesmessages.google.com/i/" + publisherId + "?ers=2";
+            if (params.get("fc") === "alwaysshow") {
+              src += "&fc=alwaysshow";
+              var messageType = params.get("fctype");
+              if (allowedTypes[messageType]) src += "&fctype=" + messageType;
+            }
+            var script = document.createElement("script");
+            script.async = true;
+            script.src = src;
+            document.head.appendChild(script);
+          })();
+        </script>
+      )
+    }
+
+    {
+      siteConfig.adsenseClientId && !noindex && (
+        <script
+          is:inline
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsenseClientId}`}
           crossorigin="anonymous"
