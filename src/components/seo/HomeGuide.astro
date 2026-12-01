@@ -1,66 +1,100 @@
 ---
 import { cityGroups, homeFaqs } from "../../lib/seo/homeContent";
+
+const features = [
+  {
+    title: "Search any place",
+    text: "Search a city or a country to see the current time there, beside your own. Free to use in the browser.",
+    icon: "M11 4a7 7 0 1 0 4.4 12.4L20 21M11 4a7 7 0 0 1 4.4 12.4",
+  },
+  {
+    title: "Compare time zones",
+    text: "Add more than one place when you need the time difference for a call, a flight, or a deadline.",
+    icon: "M7 7h11m0 0-3-3m3 3-3 3M17 17H6m0 0 3-3m-3 3 3 3",
+  },
+  {
+    title: "Accurate all year",
+    text: "Every clock uses your device's time and the IANA time zone for that place, so UTC offsets and daylight saving time follow the rules in effect today.",
+    icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2",
+  },
+];
+
+const explore = [
+  { href: "/clocks/", title: "World clocks by country", text: "Every country, every time zone" },
+  { href: "/guide/", title: "Time zones, UTC and GMT", text: "How the world's clocks are set" },
+  { href: "/time-difference/", title: "Time difference", text: "Date changes and hour gaps" },
+  { href: "/daylight-saving/", title: "Daylight saving time", text: "Which countries change clocks" },
+];
 ---
 
 <div class="atlas-seo">
   <section aria-labelledby="how-world-clock-works">
     <h2 id="how-world-clock-works">How this world clock works</h2>
-    <p>
-      Search a city or a country to see the current time there, beside your own. Add more than one
-      place when you need the time difference for a call, a flight, or a deadline. Every clock uses
-      your device's time and the IANA time zone for that place, so UTC offsets and daylight saving
-      time follow the rules in effect today.
-    </p>
-    <p>
-      Prefer a list to the globe?
-      <a href="/clocks/">Browse world clocks by country</a>, read how
-      <a href="/guide/">time zones, UTC, and GMT</a> work, see
-      <a href="/time-difference/">how the time difference between cities works</a>, or see
-      <a href="/daylight-saving/">which countries don't observe daylight saving time</a>.
-    </p>
+    <div class="seo-features">
+      {
+        features.map((feature) => (
+          <article class="seo-feature">
+            <span class="seo-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d={feature.icon} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <nav class="seo-explore" aria-label="More about time zones">
+      {
+        explore.map((item) => (
+          <a href={item.href}>
+            <span>
+              <strong>{item.title}</strong>
+              <small>{item.text}</small>
+            </span>
+            <span class="seo-arrow" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </nav>
   </section>
 
   <section aria-labelledby="current-time-cities">
-    <h2 id="current-time-cities">Current time in major cities</h2>
-    <p>
-      These are the places people look up most often. Cities with a link have a short page for the
-      time zone, daylight saving, and which place the name refers to. Search any other city above
-      for the current local time. The full list of those pages is
-      <a href="/time/">time in major cities</a>.
-    </p>
-    <ul>
+    <div class="seo-heading-row">
+      <h2 id="current-time-cities">Current time in major cities</h2>
+      <a class="seo-all" href="/time/">All city pages <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="seo-regions">
       {
         cityGroups.map((group) => (
-          <li>
-            <strong>{group.region}.</strong>{" "}
-            {group.places.map((place, index) => (
-              <>
-                {index > 0 && (index === group.places.length - 1 ? ", and " : ", ")}
-                {"href" in place && place.href ? <a href={place.href}>{place.name}</a> : place.name}
-              </>
-            ))}
-            .
-          </li>
+          <div class="seo-region">
+            <h3>{group.region}</h3>
+            <ul>
+              {group.places.map((place) => (
+                <li>{"href" in place && place.href ? <a href={place.href}>{place.name}</a> : <span>{place.name}</span>}</li>
+              ))}
+            </ul>
+          </div>
         ))
       }
-    </ul>
-    <p>
-      There is no single current time for the United States, Canada, Russia, or Australia. Pick the
-      city. For a zero offset, search UTC.
-    </p>
+    </div>
   </section>
 
   <section aria-labelledby="time-zone-questions">
     <h2 id="time-zone-questions">Time zone questions</h2>
-    <dl>
+    <div class="seo-faq">
       {
-        homeFaqs.map((item) => (
-          <div>
-            <dt>{item.question}</dt>
-            <dd>{item.answer}</dd>
-          </div>
+        homeFaqs.map((item, index) => (
+          <details open={index === 0}>
+            <summary>
+              {item.question}
+              <span class="seo-chevron" aria-hidden="true" />
+            </summary>
+            <p>{item.answer}</p>
+          </details>
         ))
       }
-    </dl>
+    </div>
   </section>
 </div>
