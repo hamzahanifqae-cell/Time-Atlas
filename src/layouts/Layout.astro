@@ -10,9 +10,11 @@ interface Props {
   /** Force noindex for a specific page (e.g. search-result states) regardless of staging. */
   noindex?: boolean;
   structuredData?: Record<string, unknown>;
+  /** Open Graph type: "article" for blog posts, "website" everywhere else. */
+  ogType?: "website" | "article";
 }
 
-const { title, description, noindex = false, structuredData } = Astro.props;
+const { title, description, noindex = false, structuredData, ogType = "website" } = Astro.props;
 const fullTitle = title === "TimeAtlas" ? title : `${title} — TimeAtlas`;
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const shouldNoindex = noindex || siteConfig.staging;
@@ -48,7 +50,7 @@ const shouldNoindex = noindex || siteConfig.staging;
       )
     }
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="TimeAtlas" />
     <meta property="og:title" content={fullTitle} />

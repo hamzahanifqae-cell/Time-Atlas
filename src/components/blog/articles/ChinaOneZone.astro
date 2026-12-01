@@ -1,0 +1,96 @@
+---
+import { offsetAt, JANUARY, JULY, solarNoon } from "../../../lib/blog/zoneFacts";
+
+const cities = [
+  { name: "Shanghai", lon: 121.47 },
+  { name: "Beijing", lon: 116.41 },
+  { name: "Chengdu", lon: 104.07 },
+  { name: "Lhasa", lon: 91.13 },
+  { name: "Ürümqi", lon: 87.62 },
+  { name: "Kashgar", lon: 75.99 },
+].map((c) => ({ ...c, march: solarNoon(c.lon, "2026-03-20", "Asia/Shanghai"), november: solarNoon(c.lon, "2026-11-03", "Asia/Shanghai") }));
+const beijingOffset = offsetAt("Asia/Shanghai", JANUARY);
+const beijingSummer = offsetAt("Asia/Shanghai", JULY);
+const xinjiangOffset = offsetAt("Asia/Urumqi", JANUARY);
+const kashgar = cities[cities.length - 1];
+---
+
+<p>
+  From its eastern border near the Pacific to its western edge in the Pamir mountains, China spans
+  more than 60 degrees of longitude, about as wide as the continental United States. By the sun,
+  that is four to five hours of difference. Yet every clock in mainland China shows the same time:
+  Beijing Time, {beijingOffset}, all year round.
+</p>
+
+<h2 id="beijing-time">One clock for the whole country</h2>
+<p>
+  China Standard Time, usually called Beijing Time, is eight hours ahead of UTC. It applies across
+  the mainland, and Hong Kong, Macau and Taiwan use the same offset. There is no daylight saving:
+  the offset is {beijingOffset} in January and {beijingSummer} in July.
+</p>
+<p>
+  The catch is the sun. The table shows when the sun is at its highest point, solar noon, in six
+  cities from east to west, measured on Beijing Time.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">City</th><th scope="col">Solar noon, 20 March 2026</th><th scope="col">Solar noon, 3 November 2026</th></tr></thead>
+    <tbody>
+      {cities.map((c) => <tr><th scope="row">{c.name}<span>{c.lon.toFixed(1)}° E</span></th><td>{c.march}</td><td>{c.november}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  In Shanghai, midday arrives close to 12:00 as you'd expect. In Kashgar, in the far west, the sun
+  isn't at its highest until about {kashgar.march} in March. Sunrise and sunset are shifted by the
+  same amount, so on winter mornings Kashgar stays dark long after offices in the east have opened.
+</p>
+
+<h2 id="history">How China got one time zone</h2>
+<p>
+  China did not always run on a single clock. In the first half of the 20th century, under the
+  Republic of China, the country was divided into five time zones from east to west. After the
+  People's Republic was founded in 1949, the whole country was placed on Beijing's time. The usual
+  explanation is national unity: one clock for one country, set from the capital.
+</p>
+<p>
+  China has tried daylight saving once. From 1986 to 1991, clocks moved forward an hour each summer,
+  to UTC+9. The practice was dropped after 1991, and Beijing Time has stayed at UTC+8 ever since.
+</p>
+
+<h2 id="xinjiang">Xinjiang and the two clocks</h2>
+<p>
+  In Xinjiang, the large western region where Ürümqi and Kashgar are, many people use a local time
+  as well, usually called Xinjiang Time. It is two hours behind Beijing, {xinjiangOffset}, much closer
+  to the sun's position there. The international time zone database lists it separately as
+  Asia/Urumqi for that reason.
+</p>
+<p>
+  Official business, transport and broadcasting run on Beijing Time, while some people, especially in
+  the Uyghur community, keep appointments in Xinjiang Time. It is common to check which clock a time refers
+  to. To soften the gap, working hours in the region generally start and finish later on the
+  clock than in eastern China.
+</p>
+
+<h2 id="daily-life">What it means day to day</h2>
+<ul>
+  <li><strong>For travellers:</strong> flights and trains are timetabled in Beijing Time everywhere, so there are no time changes to track inside the country.</li>
+  <li><strong>For businesses:</strong> the whole economy shares one working day, which makes national coordination simple.</li>
+  <li><strong>For the west of the country:</strong> daily routines shift later on the clock to follow the daylight, so a late lunch and an evening meal well after 20:00 Beijing Time are common.</li>
+</ul>
+<p>
+  For anyone outside China, the single zone makes things easier: one offset covers the whole country.
+  New York is 13 hours behind Beijing in winter and 12 hours in summer, and London is 8 hours behind
+  in winter and 7 in summer. To plan a call, see
+  <a href="/blog/schedule-meetings-across-time-zones/">how to schedule a meeting across time zones</a>.
+</p>
+
+<h2 id="other-countries">Other countries that chose one zone</h2>
+<p>
+  China is the largest country on a single time zone, but it isn't the only one that picked a clock
+  for practical reasons. India runs on one zone, UTC+5:30, across about 30 degrees of longitude.
+  Argentina and Spain both keep clocks ahead of their position by the sun. Russia went the other way
+  and uses eleven zones. Each choice is political, not geographical, which is also why the
+  <a href="/blog/international-date-line/">International Date Line</a> zigzags. How these rules are
+  set and updated is explained in the <a href="/guide/">time zone guide</a>.
+</p>

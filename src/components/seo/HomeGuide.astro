@@ -1,5 +1,9 @@
 ---
 import { cityGroups, homeFaqs } from "../../lib/seo/homeContent";
+import PostCard from "../blog/PostCard.astro";
+import { posts } from "../../lib/blog/posts";
+
+const latestPosts = posts.slice(0, 3);
 
 const features = [
   {
@@ -78,6 +82,16 @@ const explore = [
           </div>
         ))
       }
+    </div>
+  </section>
+
+  <section aria-labelledby="from-the-blog">
+    <div class="seo-heading-row">
+      <h2 id="from-the-blog">From the blog</h2>
+      <a class="seo-all" href="/blog/">All articles <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="blog-grid mt-5">
+      {latestPosts.map((post) => <PostCard post={post} />)}
     </div>
   </section>
 

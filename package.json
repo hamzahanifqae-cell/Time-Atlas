@@ -16,7 +16,8 @@
     "typecheck": "PUBLIC_ALLOW_LOCAL_BUILD=true astro check",
     "data:fetch": "node scripts/data/fetch.mjs",
     "data:build": "node scripts/data/build-all.mjs",
-    "release:check": "node scripts/release-check.mjs"
+    "release:check": "node scripts/release-check.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.1",

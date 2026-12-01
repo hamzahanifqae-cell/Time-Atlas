@@ -1,0 +1,140 @@
+---
+import { durationText, gapText, JANUARY, JULY, sharedWorkingHours } from "../../../lib/blog/zoneFacts";
+
+const pairs = [
+  { a: "London", az: "Europe/London", b: "New York", bz: "America/New_York" },
+  { a: "London", az: "Europe/London", b: "Mumbai", bz: "Asia/Kolkata" },
+  { a: "Berlin", az: "Europe/Berlin", b: "Dubai", bz: "Asia/Dubai" },
+  { a: "New York", az: "America/New_York", b: "Los Angeles", bz: "America/Los_Angeles" },
+  { a: "Los Angeles", az: "America/Los_Angeles", b: "Tokyo", bz: "Asia/Tokyo" },
+  { a: "Singapore", az: "Asia/Singapore", b: "Sydney", bz: "Australia/Sydney" },
+].map((pair) => {
+  const jan = sharedWorkingHours(pair.az, pair.bz, "2026-01-15");
+  const jul = sharedWorkingHours(pair.az, pair.bz, "2026-07-15");
+  return { ...pair, jan, jul, gapJan: gapText(pair.az, pair.bz, JANUARY), gapJul: gapText(pair.az, pair.bz, JULY) };
+});
+const cell = (o: ReturnType<typeof sharedWorkingHours>, a: string, b: string) =>
+  o ? `${o.base} in ${a} (${o.other} in ${b}), ${durationText(o.minutes)}` : "No shared hours";
+---
+
+<p>
+  A meeting across time zones goes wrong in one of three ways: nobody can attend at a sensible hour,
+  someone joins an hour early because a clock changed, or someone joins on the wrong day. All three
+  are avoidable with a few minutes of planning. This guide shows how to find the hours two places
+  share, which weeks of the year to double-check, and how to write an invite that can't be misread.
+</p>
+
+<h2 id="find-overlap">Find the hours you share</h2>
+<p>
+  Start with each person's working day, not with your own calendar. The usual window is 09:00 to
+  17:00 local time. Convert both windows to the same clock and look for the part that overlaps. That
+  overlap is where a meeting is fair to everyone.
+</p>
+<p>
+  The fastest way to do this is to compare the two cities on one shared instant. On the
+  <a href="/">TimeAtlas world clock</a>, add both places under Time comparison: the hour strip
+  highlights the hours when both are inside the working day, and it already accounts for daylight
+  saving on the date you choose.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short version</p>
+  <ul>
+    <li>Compare working hours, not just the time difference.</li>
+    <li>Check the date of the meeting, because daylight saving can move the overlap by an hour.</li>
+    <li>Put both local times, or UTC, in the invite.</li>
+  </ul>
+</div>
+
+<h2 id="overlap-table">Overlap for common city pairs</h2>
+<p>
+  The table below shows the longest stretch of shared 09:00–17:00 working time for some of the most
+  common city pairs, in mid-January and mid-July 2026. The two dates are different because several
+  of these places change their clocks for summer and the others do not.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Cities</th><th scope="col">15 January 2026</th><th scope="col">15 July 2026</th></tr></thead>
+    <tbody>
+      {
+        pairs.map((p) => (
+          <tr>
+            <th scope="row">{p.a} and {p.b}<span>{p.b} is {p.gapJan}{p.gapJan !== p.gapJul ? ` (${p.gapJul} in July)` : ""}</span></th>
+            <td>{cell(p.jan, p.a, p.b)}</td>
+            <td>{cell(p.jul, p.a, p.b)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>
+  Two things stand out. Europe and the US East Coast share a comfortable afternoon-morning window all
+  year. Pairs that are 13 or more hours apart, such as Los Angeles and Tokyo, share at most an hour,
+  and some of the year nothing at all.
+</p>
+
+<h2 id="no-overlap">When there is no overlap</h2>
+<p>
+  If the working days never meet, someone has to stretch. A few habits keep that fair:
+</p>
+<ul>
+  <li>
+    <strong>Use the edges of the day.</strong> An 08:00 start for one person and an 18:00 or 19:00
+    finish for the other is usually easier than a midnight call for either.
+  </li>
+  <li>
+    <strong>Rotate the inconvenient slot.</strong> For a weekly meeting, alternate which side takes
+    the early or late hour, so the cost doesn't always fall on the same team.
+  </li>
+  <li>
+    <strong>Move what you can to writing.</strong> Status updates, reviews and decisions with a clear
+    deadline often work better as a shared document than as a call at 06:00.
+  </li>
+  <li>
+    <strong>Keep the call short.</strong> Thirty focused minutes at an awkward hour is a much smaller
+    ask than an hour.
+  </li>
+</ul>
+
+<h2 id="dst-weeks">Watch the daylight-saving weeks</h2>
+<p>
+  Countries that change their clocks don't all do it on the same weekend. In 2026 the United States
+  moves its clocks forward on 8 March, while the UK and the European Union wait until 29 March. For
+  those three weeks, New York is four hours behind London instead of the usual five, and a recurring
+  meeting booked in one city's time zone moves by an hour for the other. The same thing happens in
+  autumn, between 25 October and 1 November.
+</p>
+<p>
+  Southern Hemisphere countries change in the opposite direction, so the gap between, say, London
+  and Sydney can shift by two hours across the year. The full list of 2026 dates is in
+  <a href="/blog/daylight-saving-time-2026/">daylight saving time 2026: when the clocks change</a>.
+  When a meeting falls near one of those dates, set the date on the world clock's
+  <a href="/#explorer-heading">Time explorer</a> and check both clocks for that exact day.
+</p>
+
+<h2 id="write-the-invite">Write an invite nobody misreads</h2>
+<ul>
+  <li>
+    <strong>Name both local times.</strong> "Tuesday 14:00 London / 09:00 New York" leaves nothing to
+    convert. For three or more places, add UTC as the reference.
+  </li>
+  <li>
+    <strong>Spell out the date when it differs.</strong> A Monday-evening call from California is
+    Tuesday morning in Asia. Write both days.
+  </li>
+  <li>
+    <strong>Avoid "EST" in summer.</strong> New York uses EST only in winter; in summer it is EDT. Many
+    people write EST all year, which is an hour off for half of it. A city name ("New York time") is
+    always correct.
+  </li>
+  <li>
+    <strong>Let the calendar do the conversion.</strong> Create the event in your own time zone and let
+    each invitee's calendar show it in theirs, rather than typing a converted time into the title.
+  </li>
+</ul>
+<p>
+  For a closer look at one of the hardest pairs, see
+  <a href="/blog/us-india-time-difference/">the US and India time difference</a>, and for how the
+  gap between any two cities is calculated, see
+  <a href="/time-difference/">time difference between cities</a>.
+</p>

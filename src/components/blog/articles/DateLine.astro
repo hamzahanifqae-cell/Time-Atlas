@@ -1,0 +1,119 @@
+---
+import { DateTime } from "luxon";
+import { offsetAt, JANUARY } from "../../../lib/blog/zoneFacts";
+
+// One instant, read in places on both sides of the line.
+const instant = DateTime.fromISO("2026-01-05T12:00", { zone: "Pacific/Kiritimati" });
+const places = [
+  { name: "Kiritimati (Line Islands, Kiribati)", zone: "Pacific/Kiritimati" },
+  { name: "Apia, Samoa", zone: "Pacific/Apia" },
+  { name: "Auckland, New Zealand", zone: "Pacific/Auckland" },
+  { name: "Honolulu, Hawaii", zone: "Pacific/Honolulu" },
+  { name: "Pago Pago, American Samoa", zone: "Pacific/Pago_Pago" },
+  { name: "Baker and Howland Islands (uninhabited)", zone: "Etc/GMT+12" },
+].map((p) => ({
+  ...p,
+  time: instant.setZone(p.zone).toFormat("cccc d LLLL, HH:mm"),
+  offset: offsetAt(p.zone, JANUARY),
+}));
+---
+
+<p>
+  Somewhere in the middle of the Pacific Ocean, the calendar jumps. Step across an invisible line
+  going west and it is suddenly tomorrow; go east and it is yesterday again. That line is the
+  International Date Line, and it exists for a simple reason: the world needs somewhere to start
+  each new day.
+</p>
+
+<h2 id="why-a-line">Why the world needs a date line</h2>
+<p>
+  Time zones run roughly an hour apart as you travel around the globe. Go east and clocks move
+  forward; keep going all the way round and you would gain a full 24 hours, arriving back where you
+  started a day "ahead" of everyone who stayed put. To keep calendars consistent, the extra day has
+  to be removed somewhere. The date line is that place: crossing it, you change the date by one day
+  to cancel out the hours gained or lost on the way.
+</p>
+<p>
+  It sits in the Pacific, roughly along the 180° meridian opposite Greenwich, because that is mostly
+  open ocean. Very few people live there, so very few people have neighbours who are on a different
+  day.
+</p>
+
+<h2 id="zigzag">Why the line zigzags</h2>
+<p>
+  The date line is not set by any treaty. Each country decides which day its own territory uses, and
+  the line on the map simply traces the result. Where a country spans the 180° meridian, the line
+  bends around it so the whole country shares one date:
+</p>
+<ul>
+  <li><strong>Russia's Chukotka</strong> in the far north-east stays on the Asian side, so the line bends east around it.</li>
+  <li><strong>Alaska's Aleutian Islands</strong> stay on the American side, so the line bends west around them.</li>
+  <li><strong>Kiribati, Samoa, Tonga and Fiji</strong> push the line far to the east in the South Pacific, because all of them chose the same date as Australia and New Zealand.</li>
+</ul>
+
+<h2 id="first-and-last">First and last places to see a new day</h2>
+<p>
+  Because of that bulge, the time zones on the "early" side of the line go beyond the usual UTC+12.
+  Here is the same instant in places on both sides:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Place</th><th scope="col">Local time</th><th scope="col">UTC offset (January)</th></tr></thead>
+    <tbody>
+      {places.map((p) => <tr><th scope="row">{p.name}</th><td>{p.time}</td><td>{p.offset}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Kiritimati, at UTC+14, is the first inhabited place to reach each new day, and the first to
+  celebrate New Year. The last inhabited places are American Samoa and Niue at UTC−11. Only the
+  uninhabited Baker and Howland Islands, at UTC−12, are later still. That means at some moments of
+  every day, three different calendar dates are in use around the world at once.
+</p>
+<p>
+  Look at Kiritimati and Honolulu in the table: they are both at noon, on clocks that read exactly the
+  same, but they are a whole day apart. They sit at similar longitudes on opposite sides of the line.
+</p>
+
+<h2 id="skipped-days">The countries that skipped a day</h2>
+<p>
+  Moving to the other side of the date line means a country has to skip or repeat a date, and two
+  have done exactly that.
+</p>
+<ul>
+  <li>
+    <strong>Kiribati, 1995.</strong> Kiribati's islands straddled the line, so the western islands
+    and the eastern Line Islands were on different days and shared only a few working hours. At the
+    start of 1995 the eastern islands jumped across, skipping 31 December 1994. That is how
+    Kiritimati ended up at UTC+14.
+  </li>
+  <li>
+    <strong>Samoa and Tokelau, 2011.</strong> Samoa had been on the American side of the line since
+    the late 19th century, but by the 2000s most of its trade was with Australia and New Zealand,
+    which were a day ahead. At the end of Thursday 29 December 2011, Samoa and Tokelau went straight
+    to Saturday 31 December. Friday 30 December 2011 never happened there.
+  </li>
+</ul>
+<p>
+  American Samoa, less than 200 kilometres from Samoa, stayed where it was. The two neighbours are
+  now a day apart, a gap of 24 hours on the clock.
+</p>
+
+<h2 id="crossing">What happens when you cross it</h2>
+<p>
+  Flying west across the Pacific, from the Americas toward Asia or Australia, you lose a calendar
+  day: leave Los Angeles late on Tuesday and you can land in Sydney on Thursday morning. Flying east
+  you get it back, and can land before you took off, by the local clocks. Nothing physical changes;
+  only the date on the calendar does.
+</p>
+<p>
+  The puzzle is centuries old. When the survivors of Magellan's expedition returned to Spain in 1522
+  after sailing west around the world, their carefully kept log was a day behind the date in Spain.
+  They had lost a day without a date line to tell them where.
+</p>
+<p>
+  To see which day it is anywhere on the line right now, search for a Pacific city on the
+  <a href="/">world clock</a>, or read how <a href="/guide/#utc">UTC offsets</a> work. For another
+  country that chose its clock for practical reasons rather than geography, see
+  <a href="/blog/why-china-has-one-time-zone/">why China has only one time zone</a>.
+</p>

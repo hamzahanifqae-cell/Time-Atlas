@@ -1,0 +1,143 @@
+---
+import { clockChanges, gapText, JANUARY, JULY, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+
+const states = [
+  { name: "New South Wales", city: "Sydney", zone: "Australia/Sydney" },
+  { name: "Australian Capital Territory", city: "Canberra", zone: "Australia/Sydney" },
+  { name: "Victoria", city: "Melbourne", zone: "Australia/Melbourne" },
+  { name: "Tasmania", city: "Hobart", zone: "Australia/Hobart" },
+  { name: "Queensland", city: "Brisbane", zone: "Australia/Brisbane" },
+  { name: "South Australia", city: "Adelaide", zone: "Australia/Adelaide" },
+  { name: "Northern Territory", city: "Darwin", zone: "Australia/Darwin" },
+  { name: "Western Australia", city: "Perth", zone: "Australia/Perth" },
+].map((s) => {
+  const jan = offsetAt(s.zone, JANUARY);
+  const jul = offsetAt(s.zone, JULY);
+  return { ...s, jan, jul, dst: jan !== jul };
+});
+const [sydneyBack, sydneyForward] = clockChanges("Australia/Sydney", 2026);
+const [lordHoweBack] = clockChanges("Australia/Lord_Howe", 2026);
+const londonJan = sharedWorkingHours("Australia/Sydney", "Europe/London", "2026-01-15");
+const singapore = sharedWorkingHours("Australia/Sydney", "Asia/Singapore", "2026-01-15");
+const sydneyLondonJan = gapText("Europe/London", "Australia/Sydney", JANUARY);
+const sydneyLondonJul = gapText("Europe/London", "Australia/Sydney", JULY);
+const sydneyLaJan = gapText("America/Los_Angeles", "Australia/Sydney", JANUARY);
+const sydneyBrisbaneJan = gapText("Australia/Brisbane", "Australia/Sydney", JANUARY);
+---
+
+<p>
+  Ask what time it is "in Australia" and the honest answer is: it depends where, and it depends on
+  the month. Australia uses three main time zones in winter and five in summer, plus a few local
+  exceptions with half-hour and even 45-minute offsets. Here is how it all fits together.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">At a glance</p>
+  <ul>
+    <li>Western Australia is the furthest behind, at UTC+8. The east coast is the furthest ahead.</li>
+    <li>NSW, Victoria, Tasmania, the ACT and South Australia use daylight saving. Queensland, the Northern Territory and Western Australia don't.</li>
+    <li>In 2026, daylight saving ended on 5 April and started again on 4 October.</li>
+  </ul>
+</div>
+
+<h2 id="at-a-glance">Every state at a glance</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">State or territory</th><th scope="col">Summer (January)</th><th scope="col">Winter (July)</th></tr></thead>
+    <tbody>
+      {
+        states.map((s) => (
+          <tr>
+            <th scope="row">{s.name}<span>{s.city}{s.dst ? " · daylight saving" : " · no daylight saving"}</span></th>
+            <td>{s.jan}</td>
+            <td>{s.jul}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>
+  The three standard zones are Australian Western Standard Time (UTC+8), Australian Central Standard
+  Time (UTC+9:30) and Australian Eastern Standard Time (UTC+10). In summer, the states that use
+  daylight saving add an hour, which is where AEDT (UTC+11) and ACDT (UTC+10:30) come from.
+</p>
+
+<h2 id="daylight-saving">Who uses daylight saving</h2>
+<p>
+  Daylight saving in Australia is decided by each state and territory, not nationally. The south-east,
+  where most people live, uses it; the tropical north and the west do not. In 2026 the clocks went
+  back on {sydneyBack?.before.split(",")[0]} ({sydneyBack?.before.split(", ")[1]} became
+  {sydneyBack?.after}) and went forward on {sydneyForward?.before.split(",")[0]}
+  ({sydneyForward?.before.split(", ")[1]} became {sydneyForward?.after}).
+</p>
+<p>
+  The holdouts have tested it. Queensland tried daylight saving from 1989 to 1992 and voted against
+  keeping it in a 1992 referendum. Western Australia ran a three-summer trial from 2006 to 2009 and
+  rejected it in a 2009 referendum. Both have stayed on standard time since. Hot climates are a big
+  part of the reason: an extra hour of evening sun is less welcome in Brisbane or Perth than in
+  Melbourne.
+</p>
+
+<h2 id="half-hours">The half-hour and 45-minute zones</h2>
+<ul>
+  <li>
+    <strong>South Australia and the Northern Territory</strong> are half an hour off the eastern states,
+    at UTC+9:30 in standard time.
+  </li>
+  <li>
+    <strong>Broken Hill</strong>, in far-western New South Wales, follows South Australian time rather
+    than Sydney's, because of its historic links with Adelaide.
+  </li>
+  <li>
+    <strong>Lord Howe Island</strong>, off the NSW coast, is at UTC+10:30 in winter and moves only
+    half an hour for summer, to UTC+11. On {lordHoweBack?.before.split(",")[0]}, its clocks went from
+    {lordHoweBack?.before.split(", ")[1]} to {lordHoweBack?.after}.
+  </li>
+  <li>
+    <strong>Eucla and nearby roadhouses</strong> on the Eyre Highway, near the WA–SA border, keep an
+    unofficial local time of {offsetAt("Australia/Eucla", JANUARY)}, between Perth and Adelaide.
+  </li>
+</ul>
+<p>
+  Australia's external territories add more: Norfolk Island is at {offsetAt("Pacific/Norfolk", JULY)}
+  with daylight saving to {offsetAt("Pacific/Norfolk", JANUARY)}, Christmas Island at
+  {offsetAt("Indian/Christmas", JANUARY)} and the Cocos (Keeling) Islands at {offsetAt("Indian/Cocos", JANUARY)}.
+</p>
+
+<h2 id="summer-puzzle">Why summer has five zones</h2>
+<p>
+  In winter, Queensland and New South Wales share UTC+10, and South Australia and the Northern
+  Territory share UTC+9:30. When daylight saving starts, NSW and South Australia move forward but
+  their northern neighbours don't. Brisbane and Sydney end up an hour apart (Sydney is
+  {sydneyBrisbaneJan} of Brisbane in January), and Adelaide and Darwin split the same way. Together
+  with Perth, that makes five mainland offsets from October to April.
+</p>
+<p>
+  It catches people out at the Queensland–NSW border, where twin towns such as Coolangatta and Tweed
+  Heads sit side by side on different clocks for half the year.
+</p>
+
+<h2 id="planning">Planning calls with Australia</h2>
+<p>
+  Australia's summer is Europe's and North America's winter, so the gaps move in two directions at
+  once. Sydney is {sydneyLondonJan} of London in January but {sydneyLondonJul} in July, and
+  {sydneyLaJan} of Los Angeles in January.
+</p>
+<ul>
+  <li>
+    <strong>Europe:</strong> {londonJan ? `Sydney and London share ${londonJan.base} Sydney time (${londonJan.other} in London) in January.` : "the working days of Sydney and London don't overlap at all in January."} The
+    usual compromise is a Sydney evening and a London morning.
+  </li>
+  <li>
+    <strong>Asia:</strong> {singapore ? `Sydney and Singapore share ${durationText(singapore.minutes)} of working time in January (${singapore.base} in Sydney).` : "there is no overlap."} Asia is the easiest region to work with from Australia.
+  </li>
+  <li>
+    <strong>Within Australia:</strong> always name the city. "9 am AEST" is wrong for Sydney in summer, when it is on AEDT.
+  </li>
+</ul>
+<p>
+  The exact 2026 dates for every country are in
+  <a href="/blog/daylight-saving-time-2026/">daylight saving time 2026</a>, and you can compare
+  Sydney with any city on the <a href="/">world clock</a>. More on Sydney's zone, including the other
+  Sydney in Canada, is on <a href="/time/sydney/">time in Sydney</a>.
+</p>

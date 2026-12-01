@@ -1,0 +1,35 @@
+---
+import { formatPostDate, postPath, type BlogPost } from "../../lib/blog/posts";
+
+interface Props {
+  post: BlogPost;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+
+// A simple line illustration per category, so the cards are easy to tell apart.
+const art: Record<BlogPost["category"], string> = {
+  Guides: "M32 38h56v48H32zM32 52h56M46 30v14M74 30v14M44 64h8M56 64h8M68 64h8M44 74h8M56 74h8",
+  "Daylight saving": "M60 34v6M60 80v6M34 60h6M80 60h6M42 42l4 4M74 74l4 4M42 78l4-4M74 46l4-4M60 48a12 12 0 1 0 0 24a12 12 0 0 0 0-24z",
+  Explainers: "M60 26a34 34 0 1 0 0 68a34 34 0 0 0 0-68zM26 60h68M60 26c-12 10-12 58 0 68M60 26c12 10 12 58 0 68",
+  "Country guides": "M60 90s-24-22-24-40a24 24 0 0 1 48 0c0 18-24 40-24 40zM60 42a8 8 0 1 0 0 16a8 8 0 0 0 0-16z",
+};
+---
+
+<a href={postPath(post)} class:list={["post-card", { "is-featured": featured }]}>
+  <span class="post-card-art" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1" opacity=".22" />
+      <path d={art[post.category]} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </span>
+  <span class="post-card-body">
+    <span class="post-card-category">{post.category}</span>
+    <strong class="post-card-title">{post.heading}</strong>
+    <span class="post-card-summary">{post.description}</span>
+    <span class="post-card-meta">
+      <time datetime={post.published}>{formatPostDate(post.published)}</time> · {post.readMinutes} min read
+    </span>
+  </span>
+</a>

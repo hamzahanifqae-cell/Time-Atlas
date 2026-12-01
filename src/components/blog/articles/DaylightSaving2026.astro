@@ -1,0 +1,146 @@
+---
+import { clockChanges, gapText } from "../../../lib/blog/zoneFacts";
+
+const regions = (list: { name: string; zone: string; note?: string }[]) =>
+  list.map((region) => {
+    const changes = clockChanges(region.zone, 2026);
+    return {
+      ...region,
+      forward: changes.find((c) => c.direction === "forward"),
+      back: changes.find((c) => c.direction === "back"),
+    };
+  });
+
+const northern = regions([
+  { name: "United States and most of Canada", zone: "America/New_York", note: "Every zone changes at 02:00 local time." },
+  { name: "United Kingdom and Ireland", zone: "Europe/London" },
+  { name: "European Union (Central European Time)", zone: "Europe/Paris", note: "All EU countries change at the same moment, 01:00 UTC." },
+  { name: "Israel", zone: "Asia/Jerusalem" },
+  { name: "Egypt", zone: "Africa/Cairo" },
+]);
+const southern = regions([
+  { name: "Chile (mainland)", zone: "America/Santiago" },
+  { name: "New South Wales, Victoria, Tasmania and the ACT", zone: "Australia/Sydney" },
+  { name: "South Australia", zone: "Australia/Adelaide" },
+  { name: "New Zealand", zone: "Pacific/Auckland" },
+]);
+
+const at = (iso: string) => Date.parse(iso);
+const londonNyUsual = gapText("Europe/London", "America/New_York", at("2026-01-15T12:00Z"));
+const londonNySpring = gapText("Europe/London", "America/New_York", at("2026-03-15T12:00Z"));
+const sydneyJan = gapText("Europe/London", "Australia/Sydney", at("2026-01-15T12:00Z"));
+const sydneyGap = gapText("Europe/London", "Australia/Sydney", at("2026-04-01T12:00Z"));
+const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12:00Z"));
+---
+
+<p>
+  Around 70 countries still move their clocks for part of the year, but they don't all do it on the
+  same day, at the same hour, or even in the same month. This page lists the exact 2026 changes for
+  the places that most often affect meetings and travel. Each date and time below is calculated from
+  the official time zone rules rather than typed by hand.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">Key dates in 2026</p>
+  <ul>
+    <li>United States and Canada: forward on 8 March, back on 1 November.</li>
+    <li>UK and the European Union: forward on 29 March, back on 25 October.</li>
+    <li>Australia (south-east) and New Zealand: back on 5 April; forward on 4 October and 27 September.</li>
+  </ul>
+</div>
+
+<h2 id="northern">Northern Hemisphere: clocks go forward in spring</h2>
+<p>
+  North of the equator, daylight saving runs from late winter or spring to autumn. "Forward" means
+  the clock skips an hour, so that night is an hour shorter; "back" means an hour repeats.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Where</th><th scope="col">Clocks go forward</th><th scope="col">Clocks go back</th></tr></thead>
+    <tbody>
+      {
+        northern.map((r) => (
+          <tr>
+            <th scope="row">{r.name}{r.note && <span>{r.note}</span>}</th>
+            <td>{r.forward ? <>{r.forward.before} → {r.forward.after}<span>{r.forward.fromOffset} to {r.forward.toOffset}</span></> : "No change"}</td>
+            <td>{r.back ? <>{r.back.before} → {r.back.after}<span>{r.back.fromOffset} to {r.back.toOffset}</span></> : "No change"}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>
+  The times are local: in the US the change happens at 02:00 in each time zone in turn, starting on
+  the East Coast. Within the European Union the switch is simultaneous, so it happens at 01:00 in
+  Portugal (Western European Time), 02:00 in Central Europe and 03:00 in
+  Eastern Europe.
+</p>
+
+<h2 id="southern">Southern Hemisphere: clocks go back in autumn</h2>
+<p>
+  South of the equator the seasons are reversed. Daylight saving ends around April and starts again
+  between September and October, so these places "fall back" while Europe is springing forward.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Where</th><th scope="col">Clocks go back</th><th scope="col">Clocks go forward</th></tr></thead>
+    <tbody>
+      {
+        southern.map((r) => (
+          <tr>
+            <th scope="row">{r.name}</th>
+            <td>{r.back ? <>{r.back.before} → {r.back.after}<span>{r.back.fromOffset} to {r.back.toOffset}</span></> : "No change"}</td>
+            <td>{r.forward ? <>{r.forward.before} → {r.forward.after}<span>{r.forward.fromOffset} to {r.forward.toOffset}</span></> : "No change"}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>
+  Queensland, the Northern Territory and Western Australia do not use daylight saving, so in summer
+  Australia has more time zones than in winter. That puzzle is explained in
+  <a href="/blog/australia-time-zones/">Australia's time zones, explained</a>.
+</p>
+
+<h2 id="gap-changes">Weeks when time gaps change</h2>
+<p>
+  Because the dates differ, the gap between two cities is not fixed. Two examples from 2026:
+</p>
+<ul>
+  <li>
+    <strong>London and New York.</strong> New York is usually {londonNyUsual} London, but between
+    8 and 29 March it is {londonNySpring}. The same one-hour shift happens between 25 October and
+    1 November.
+  </li>
+  <li>
+    <strong>London and Sydney.</strong> Sydney is {sydneyJan} of London in January and {sydneyJul} in
+    July. For the week between 29 March and 5 April, when both places are on summer time, it is
+    {sydneyGap} of London.
+  </li>
+</ul>
+<p>
+  Recurring meetings are where this bites. If a weekly call is fixed in one city's time, it moves by
+  an hour for the other city during these weeks. The guide to
+  <a href="/blog/schedule-meetings-across-time-zones/">scheduling meetings across time zones</a>
+  covers how to plan around it.
+</p>
+
+<h2 id="no-change">Places that don't change</h2>
+<p>
+  Most of the world keeps the same time all year. That includes India, China, Japan, South Korea,
+  almost all of Africa, and most of South America. A few places stopped recently: Mexico ended
+  daylight saving in 2022 outside its northern border cities, Iran stopped the same year, and Paraguay
+  moved to permanent summer time in 2024. Within countries that do change, some regions opt out, such
+  as most of Arizona and Hawaii in the US. The full list is on
+  <a href="/daylight-saving/">countries that don't observe daylight saving time</a>.
+</p>
+
+<h2 id="how-computed">Where these dates come from</h2>
+<p>
+  The dates and times on this page are generated from the IANA time zone database,
+  which governments notify when they change their rules and which computers and phones use to set
+  their clocks. If a country changes its rules during the year, this page is regenerated from the
+  updated database. For any single place, the <a href="/">world clock</a> shows the offset in effect
+  right now.
+</p>
