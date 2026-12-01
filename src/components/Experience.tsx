@@ -14,6 +14,7 @@ import ComparisonTray from "./clock/ComparisonTray";
 import CountryPanel from "./country/CountryPanel";
 import GlobeHost from "./globe/GlobeHost";
 import TimeExplorer from "./explorer/TimeExplorer";
+import TimeComparison from "./compare/TimeComparison";
 
 export default function Experience() {
   const geo = useGeoData(true);
@@ -58,6 +59,8 @@ export default function Experience() {
           <div className="earth-stage-footer"><span>Drag to explore · Scroll to zoom</span><span>Hover to pause</span></div>
         </div>
       </div>
+
+      {geo.status === "ready" && <TimeComparison citiesById={geo.citiesById} />}
 
       {geo.status === "ready" && <ComparisonTray citiesById={geo.citiesById} />}
 

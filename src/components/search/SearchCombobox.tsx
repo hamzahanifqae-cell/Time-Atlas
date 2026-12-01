@@ -2,12 +2,20 @@ import { cityLocationHints } from "../../lib/geo/display";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useGeoData } from "../../lib/hooks/useGeoData";
 import { search, type SearchResult } from "../../lib/search/index";
+import type { City } from "../../lib/geo/types";
 import { selectCity, selectCountry } from "../../stores/location";
 
 interface SearchComboboxProps {
   placeholder?: string;
   /** Called after a selection is made, so callers can e.g. scroll to the result. */
   onSelect?: (result: SearchResult) => void;
+  /** Picker mode: cities only, and the chosen city goes to this callback instead of
+   *  becoming the page-wide selection (used by the time comparison). */
+  onPickCity?: (city: City) => void;
+  /** Visible-to-screen-readers label; defaults to the main search label. */
+  label?: string;
+  /** Text shown in the field before the user types, e.g. the currently chosen city. */
+  initialQuery?: string;
 }
 
 function resultLabel(result: SearchResult): string {
@@ -19,9 +27,12 @@ function resultLabel(result: SearchResult): string {
   return `${result.country.name} (country)`;
 }
 
-export default function SearchCombobox({ placeholder, onSelect }: SearchComboboxProps) {
+export default function SearchCombobox({ placeholder, onSelect, onPickCity, label, initialQuery }: SearchComboboxProps) {
   const geo = useGeoData(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  useEffect(() => {
+    if (initialQuery !== undefined) setQuery(initialQuery);
+  }, [initialQuery]);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [announcement, setAnnouncement] = useState("");
@@ -32,8 +43,9 @@ export default function SearchCombobox({ placeholder, onSelect }: SearchCombobox
 
   const results = useMemo(() => {
     if (geo.status !== "ready" || query.trim().length === 0) return [];
+    if (onPickCity) return search(query, 16).filter((r) => r.kind === "city").slice(0, 8);
     return search(query, 8);
-  }, [geo.status, query]);
+  }, [geo.status, query, onPickCity]);
 
   useEffect(() => {
     setActiveIndex(results.length > 0 ? 0 : -1);
@@ -58,6 +70,14 @@ export default function SearchCombobox({ placeholder, onSelect }: SearchCombobox
   }
 
   function commitSelection(result: SearchResult) {
+    if (onPickCity && result.kind === "city") {
+      onPickCity(result.city);
+      setQuery(`${result.city.name}, ${result.city.country}`);
+      setOpen(false);
+      setActiveIndex(-1);
+      inputRef.current?.blur();
+      return;
+    }
     if (result.kind === "city") {
       selectCity(result.city.id);
       setQuery(`${result.city.name}, ${result.city.country}`);
@@ -100,7 +120,7 @@ export default function SearchCombobox({ placeholder, onSelect }: SearchCombobox
   return (
     <div className="relative w-full">
       <label htmlFor={`${baseId}-input`} className="sr-only">
-        Search for a city or country
+        {label ?? "Search for a city or country"}
       </label>
       <div className="relative">
         <svg
@@ -131,7 +151,10 @@ export default function SearchCombobox({ placeholder, onSelect }: SearchCombobox
             setQuery(e.target.value);
             setOpen(true);
           }}
-          onFocus={handleFocus}
+          onFocus={(e) => {
+            handleFocus();
+            if (onPickCity) e.currentTarget.select();
+          }}
           onKeyDown={handleKeyDown}
           onBlur={() => {
             // Delay so a click on an option (which fires blur first) still registers.
