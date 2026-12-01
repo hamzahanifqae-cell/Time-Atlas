@@ -1,5 +1,10 @@
 ---
 import { clockChanges, gapText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefAustralia = postHrefForSlug("australia-time-zones");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
 
 const regions = (list: { name: string; zone: string; note?: string }[]) =>
   list.map((region) => {
@@ -100,7 +105,7 @@ const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12
 <p>
   Queensland, the Northern Territory and Western Australia do not use daylight saving, so in summer
   Australia has more time zones than in winter. That puzzle is explained in
-  <a href="/blog/australia-time-zones/">Australia's time zones, explained</a>.
+  <a href={hrefAustralia}>Australia's time zones, explained</a>.
 </p>
 
 <h2 id="gap-changes">Weeks when time gaps change</h2>
@@ -122,7 +127,7 @@ const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12
 <p>
   Recurring meetings are where this bites. If a weekly call is fixed in one city's time, it moves by
   an hour for the other city during these weeks. The guide to
-  <a href="/blog/schedule-meetings-across-time-zones/">scheduling meetings across time zones</a>
+  <a href={hrefMeetings}>scheduling meetings across time zones</a>
   covers how to plan around it.
 </p>
 
@@ -133,7 +138,7 @@ const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12
   daylight saving in 2022 outside its northern border cities, Iran stopped the same year, and Paraguay
   moved to permanent summer time in 2024. Within countries that do change, some regions opt out, such
   as most of Arizona and Hawaii in the US. The full list is on
-  <a href="/daylight-saving/">countries that don't observe daylight saving time</a>.
+  <a href={mainHref("/daylight-saving/")}>countries that don't observe daylight saving time</a>.
 </p>
 
 <h2 id="how-computed">Where these dates come from</h2>
@@ -141,6 +146,6 @@ const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12
   The dates and times on this page are generated from the IANA time zone database,
   which governments notify when they change their rules and which computers and phones use to set
   their clocks. If a country changes its rules during the year, this page is regenerated from the
-  updated database. For any single place, the <a href="/">world clock</a> shows the offset in effect
+  updated database. For any single place, the <a href={mainHref("/")}>world clock</a> shows the offset in effect
   right now.
 </p>

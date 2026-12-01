@@ -5,6 +5,7 @@ import PostCard from "./PostCard.astro";
 import { siteOrigin } from "../../config/site";
 import { PUBLISHER_NAME } from "../../lib/seo/publisher";
 import { formatPostDate, postBySlug, postPath, type BlogPost } from "../../lib/blog/posts";
+import { BLOG_ORIGIN, MAIN_ORIGIN, blogHomeHref, mainHref } from "../../lib/seo/origins";
 
 interface Props {
   post: BlogPost;
@@ -24,9 +25,9 @@ const structuredData = {
   dateModified: post.updated,
   articleSection: post.category,
   inLanguage: "en",
-  author: { "@type": "Organization", name: "TimeAtlas", url: new URL("/about/", siteOrigin).toString() },
-  publisher: { "@type": "Organization", name: "TimeAtlas", url: new URL("/", siteOrigin).toString() },
-  isPartOf: { "@type": "Blog", name: "TimeAtlas Blog", url: new URL("/blog/", siteOrigin).toString() },
+  author: { "@type": "Organization", name: "TimeAtlas", url: new URL("/about/", MAIN_ORIGIN).toString() },
+  publisher: { "@type": "Organization", name: "TimeAtlas", url: MAIN_ORIGIN },
+  isPartOf: { "@type": "Blog", name: "TimeAtlas Blog", url: `${BLOG_ORIGIN}/` },
 };
 ---
 
@@ -37,7 +38,7 @@ const structuredData = {
     <meta property="article:section" content={post.category} />
   </Fragment>
   <div class="page-shell">
-    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: post.heading, href: postPath(post) }]} />
+    <Breadcrumbs items={[{ label: "Home", href: mainHref("/") }, { label: "Blog", href: blogHomeHref() }, { label: post.heading, href: postPath(post) }]} />
 
     <header class="article-hero">
       <p class="article-category">{post.category}</p>
@@ -61,12 +62,12 @@ const structuredData = {
             <h2>Check any two cities yourself</h2>
             <p>The world clock shows both times side by side with the hour gap, and highlights the working hours they share, with daylight saving applied.</p>
           </div>
-          <a class="page-button" href="/">Open the world clock <span aria-hidden="true">→</span></a>
+          <a class="page-button" href={mainHref("/")}>Open the world clock <span aria-hidden="true">→</span></a>
         </aside>
 
         <p class="article-source">
           Published by {PUBLISHER_NAME} for TimeAtlas. Times and offsets on this page are calculated from the
-          IANA time zone database, the same rules the world clock uses. See <a href="/about/#data-sources">data sources</a>.
+          IANA time zone database, the same rules the world clock uses. See <a href={mainHref("/about/#data-sources")}>data sources</a>.
         </p>
       </article>
 

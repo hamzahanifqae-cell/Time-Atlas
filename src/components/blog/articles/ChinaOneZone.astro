@@ -1,5 +1,10 @@
 ---
 import { offsetAt, JANUARY, JULY, solarNoon } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+const hrefDateLine = postHrefForSlug("international-date-line");
 
 const cities = [
   { name: "Shanghai", lon: 121.47 },
@@ -82,7 +87,7 @@ const kashgar = cities[cities.length - 1];
   For anyone outside China, the single zone makes things easier: one offset covers the whole country.
   New York is 13 hours behind Beijing in winter and 12 hours in summer, and London is 8 hours behind
   in winter and 7 in summer. To plan a call, see
-  <a href="/blog/schedule-meetings-across-time-zones/">how to schedule a meeting across time zones</a>.
+  <a href={hrefMeetings}>how to schedule a meeting across time zones</a>.
 </p>
 
 <h2 id="other-countries">Other countries that chose one zone</h2>
@@ -91,6 +96,6 @@ const kashgar = cities[cities.length - 1];
   for practical reasons. India runs on one zone, UTC+5:30, across about 30 degrees of longitude.
   Argentina and Spain both keep clocks ahead of their position by the sun. Russia went the other way
   and uses eleven zones. Each choice is political, not geographical, which is also why the
-  <a href="/blog/international-date-line/">International Date Line</a> zigzags. How these rules are
-  set and updated is explained in the <a href="/guide/">time zone guide</a>.
+  <a href={hrefDateLine}>International Date Line</a> zigzags. How these rules are
+  set and updated is explained in the <a href={mainHref("/guide/")}>time zone guide</a>.
 </p>

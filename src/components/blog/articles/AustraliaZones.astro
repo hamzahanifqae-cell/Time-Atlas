@@ -1,5 +1,9 @@
 ---
 import { clockChanges, gapText, JANUARY, JULY, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefDst2026 = postHrefForSlug("daylight-saving-time-2026");
 
 const states = [
   { name: "New South Wales", city: "Sydney", zone: "Australia/Sydney" },
@@ -137,7 +141,7 @@ const sydneyBrisbaneJan = gapText("Australia/Brisbane", "Australia/Sydney", JANU
 </ul>
 <p>
   The exact 2026 dates for every country are in
-  <a href="/blog/daylight-saving-time-2026/">daylight saving time 2026</a>, and you can compare
-  Sydney with any city on the <a href="/">world clock</a>. More on Sydney's zone, including the other
-  Sydney in Canada, is on <a href="/time/sydney/">time in Sydney</a>.
+  <a href={hrefDst2026}>daylight saving time 2026</a>, and you can compare
+  Sydney with any city on the <a href={mainHref("/")}>world clock</a>. More on Sydney's zone, including the other
+  Sydney in Canada, is on <a href={mainHref("/time/sydney/")}>time in Sydney</a>.
 </p>

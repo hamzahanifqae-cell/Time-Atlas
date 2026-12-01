@@ -1,0 +1,19 @@
+# Apache/cPanel for https://blog.time-atlas.online/
+# Host redirects are specific to this blog subdomain. Do not copy onto the apex site.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Any other host serving these files goes to the real blog domain.
+  RewriteCond %{HTTP_HOST} !^blog\.time-atlas\.online$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://blog.time-atlas.online%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://blog.time-atlas.online%{REQUEST_URI} [L,R=301]
+
+  # Permanent alias. Submit /sitemap-index.xml, not /sitemap.xml.
+  RewriteRule ^sitemap\.xml$ https://blog.time-atlas.online/sitemap-index.xml [L,R=301]
+</IfModule>

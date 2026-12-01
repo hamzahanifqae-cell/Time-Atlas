@@ -1,3 +1,5 @@
+import { BLOG_ORIGIN, isBlogBuild } from "../seo/origins";
+
 export interface BlogPost {
   slug: string;
   /** <title> and social title. */
@@ -138,8 +140,21 @@ export function postBySlug(slug: string): BlogPost | undefined {
   return posts.find((post) => post.slug === slug);
 }
 
+/** Path on the blog host: /{slug}/ */
 export function postPath(post: BlogPost): string {
-  return `/blog/${post.slug}/`;
+  return `/${post.slug}/`;
+}
+
+/** Href for a post card or in-article link. Absolute when rendered on the main site. */
+export function postHref(post: BlogPost): string {
+  return isBlogBuild() ? postPath(post) : new URL(postPath(post), BLOG_ORIGIN).toString();
+}
+
+/** Resolve a related-article href by slug (throws if the slug is unknown). */
+export function postHrefForSlug(slug: string): string {
+  const post = postBySlug(slug);
+  if (!post) throw new Error(`Unknown blog slug: ${slug}`);
+  return postHref(post);
 }
 
 export function formatPostDate(iso: string): string {

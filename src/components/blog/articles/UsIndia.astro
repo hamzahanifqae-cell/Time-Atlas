@@ -1,5 +1,10 @@
 ---
 import { clockChanges, gapText, hourMatches, JANUARY, JULY, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefDst2026 = postHrefForSlug("daylight-saving-time-2026");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
 
 const INDIA = "Asia/Kolkata";
 const usCities = [
@@ -59,7 +64,7 @@ const dayLabel = (d: string) => (d === "next day" ? " (next day)" : d === "previ
   The practical effect: a recurring call fixed at 08:00 in New York lands at 18:30 in India in winter,
   but 17:30 in summer. If the meeting is booked in India's time instead, it moves an hour for the US
   side. Pick one city as the anchor and tell everyone which one it is. All the 2026 dates are on
-  <a href="/blog/daylight-saving-time-2026/">daylight saving time 2026</a>.
+  <a href={hrefDst2026}>daylight saving time 2026</a>.
 </p>
 
 <h2 id="meeting-times">Meeting times that work</h2>
@@ -111,8 +116,8 @@ const dayLabel = (d: string) => (d === "next day" ? " (next day)" : d === "previ
   <li><strong>Mind the weekends.</strong> Friday evening in the US is Saturday morning in India, so a request sent late on Friday won't be seen until Monday.</li>
 </ul>
 <p>
-  Compare any two cities, including the date change, on the <a href="/">world clock</a>, and read
-  <a href="/blog/schedule-meetings-across-time-zones/">how to schedule a meeting across time zones</a>
-  for general advice. City details are on <a href="/time/mumbai/">time in Mumbai</a> and
-  <a href="/time/new-york/">time in New York City</a>.
+  Compare any two cities, including the date change, on the <a href={mainHref("/")}>world clock</a>, and read
+  <a href={hrefMeetings}>how to schedule a meeting across time zones</a>
+  for general advice. City details are on <a href={mainHref("/time/mumbai/")}>time in Mumbai</a> and
+  <a href={mainHref("/time/new-york/")}>time in New York City</a>.
 </p>

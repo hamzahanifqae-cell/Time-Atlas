@@ -1,5 +1,5 @@
 ---
-import { formatPostDate, postPath, type BlogPost } from "../../lib/blog/posts";
+import { formatPostDate, postHref, type BlogPost } from "../../lib/blog/posts";
 
 interface Props {
   post: BlogPost;
@@ -17,7 +17,7 @@ const art: Record<BlogPost["category"], string> = {
 };
 ---
 
-<a href={postPath(post)} class:list={["post-card", { "is-featured": featured }]}>
+<a href={postHref(post)} class:list={["post-card", { "is-featured": featured }]}>
   <span class="post-card-art" aria-hidden="true">
     <svg viewBox="0 0 120 120" fill="none">
       <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="1" opacity=".22" />

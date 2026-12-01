@@ -1,45 +1,52 @@
 ---
 import PrivacyChoices from "../seo/PrivacyChoices.astro";
+import { blogHomeHref, isBlogBuild, mainHref } from "../../lib/seo/origins";
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const year = new Date().getUTCFullYear();
+const onBlog = isBlogBuild();
 const groups = [
   {
     title: "Tools",
     links: [
-      { href: "/", label: "World Clock" },
-      { href: "/clocks/", label: "World Clocks" },
-      { href: "/time-difference/", label: "Time Difference" },
-      { href: "/time/", label: "Time in Cities" },
+      { href: mainHref("/clocks/"), label: "World Clocks", match: "/clocks/" },
+      { href: mainHref("/time-difference/"), label: "Time Difference", match: "/time-difference/" },
+      { href: mainHref("/time/"), label: "Time in Cities", match: "/time/" },
     ],
   },
   {
     title: "Guides",
     links: [
-      { href: "/guide/", label: "Time Zone Guide" },
-      { href: "/blog/", label: "Blog" },
-      { href: "/daylight-saving/", label: "Daylight Saving Time" },
-      { href: "/guide/#accuracy", label: "Accuracy notes" },
+      { href: mainHref("/guide/"), label: "Time Zone Guide", match: "/guide/" },
+      { href: blogHomeHref(), label: "Blog", match: "blog" },
+      { href: mainHref("/daylight-saving/"), label: "Daylight Saving Time", match: "/daylight-saving/" },
+      { href: mainHref("/guide/#accuracy"), label: "Accuracy notes", match: "/guide/#accuracy" },
     ],
   },
   {
     title: "TimeAtlas",
     links: [
-      { href: "/about/", label: "About" },
-      { href: "/contact/", label: "Contact" },
-      { href: "/privacy/", label: "Privacy" },
-      { href: "/terms/", label: "Terms" },
+      { href: mainHref("/about/"), label: "About", match: "/about/" },
+      { href: mainHref("/contact/"), label: "Contact", match: "/contact/" },
+      { href: mainHref("/privacy/"), label: "Privacy", match: "/privacy/" },
+      { href: mainHref("/terms/"), label: "Terms", match: "/terms/" },
     ],
   },
 ];
-const isCurrent = (href: string) => (currentPath === (href.replace(/\/$/, "") || "/") ? "page" : undefined);
+const isCurrent = (match: string) => {
+  if (match === "blog") return onBlog ? "page" : undefined;
+  if (match.includes("#")) return undefined;
+  const path = match.replace(/\/$/, "") || "/";
+  if (onBlog) return undefined;
+  return currentPath === path ? "page" : undefined;
+};
 ---
 
 <footer class="atlas-footer">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="/" class="footer-logo">
+        <a href={mainHref("/")} class="footer-logo">
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" class="text-cyan-500" />
             <path d="M14 6.5v8l5.5 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400" />
@@ -59,10 +66,12 @@ const isCurrent = (href: string) => (currentPath === (href.replace(/\/$/, "") ||
               <p class="footer-heading">{group.title}</p>
               <ul>
                 {group.links.map((link) => (
-                  <li><a href={link.href} aria-current={isCurrent(link.href)}>{link.label}</a></li>
+                  <li><a href={link.href} aria-current={isCurrent(link.match)}>{link.label}</a></li>
                 ))}
+                {group.title === "TimeAtlas" && (
+                  <li><PrivacyChoices variant="footer" /></li>
+                )}
               </ul>
-              {group.title === "TimeAtlas" && <PrivacyChoices variant="footer" />}
             </div>
           ))
         }
@@ -72,7 +81,7 @@ const isCurrent = (href: string) => (currentPath === (href.replace(/\/$/, "") ||
       <p>© {year} TimeAtlas</p>
       <p>
         Boundaries from Natural Earth (public domain). Cities from GeoNames.org (CC BY 4.0).
-        <a href="/about/#data-sources">Data sources</a>
+        <a href={mainHref("/about/#data-sources")}>Data sources</a>
       </p>
     </div>
   </div>

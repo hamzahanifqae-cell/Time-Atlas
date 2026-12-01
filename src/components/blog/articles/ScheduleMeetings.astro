@@ -1,5 +1,10 @@
 ---
 import { durationText, gapText, JANUARY, JULY, sharedWorkingHours } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefDst2026 = postHrefForSlug("daylight-saving-time-2026");
+const hrefUsIndia = postHrefForSlug("us-india-time-difference");
 
 const pairs = [
   { a: "London", az: "Europe/London", b: "New York", bz: "America/New_York" },
@@ -32,7 +37,7 @@ const cell = (o: ReturnType<typeof sharedWorkingHours>, a: string, b: string) =>
 </p>
 <p>
   The fastest way to do this is to compare the two cities on one shared instant. On the
-  <a href="/">TimeAtlas world clock</a>, add both places under Time comparison: the hour strip
+  <a href={mainHref("/")}>TimeAtlas world clock</a>, add both places under Time comparison: the hour strip
   highlights the hours when both are inside the working day, and it already accounts for daylight
   saving on the date you choose.
 </p>
@@ -107,9 +112,9 @@ const cell = (o: ReturnType<typeof sharedWorkingHours>, a: string, b: string) =>
 <p>
   Southern Hemisphere countries change in the opposite direction, so the gap between, say, London
   and Sydney can shift by two hours across the year. The full list of 2026 dates is in
-  <a href="/blog/daylight-saving-time-2026/">daylight saving time 2026: when the clocks change</a>.
+  <a href={hrefDst2026}>daylight saving time 2026: when the clocks change</a>.
   When a meeting falls near one of those dates, set the date on the world clock's
-  <a href="/#explorer-heading">Time explorer</a> and check both clocks for that exact day.
+  <a href={mainHref("/#explorer-heading")}>Time explorer</a> and check both clocks for that exact day.
 </p>
 
 <h2 id="write-the-invite">Write an invite nobody misreads</h2>
@@ -134,7 +139,7 @@ const cell = (o: ReturnType<typeof sharedWorkingHours>, a: string, b: string) =>
 </ul>
 <p>
   For a closer look at one of the hardest pairs, see
-  <a href="/blog/us-india-time-difference/">the US and India time difference</a>, and for how the
+  <a href={hrefUsIndia}>the US and India time difference</a>, and for how the
   gap between any two cities is calculated, see
-  <a href="/time-difference/">time difference between cities</a>.
+  <a href={mainHref("/time-difference/")}>time difference between cities</a>.
 </p>

@@ -9,7 +9,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:local": "PUBLIC_ALLOW_LOCAL_BUILD=true astro build",
+    "build:blog": "PUBLIC_SITE_KIND=blog PUBLIC_SITE_ORIGIN=https://blog.time-atlas.online astro build --config astro.blog.config.mjs && node scripts/write-blog-htaccess.mjs",
+    "build:blog:local": "PUBLIC_ALLOW_LOCAL_BUILD=true PUBLIC_SITE_KIND=blog PUBLIC_SITE_ORIGIN=https://blog.time-atlas.online astro build --config astro.blog.config.mjs && node scripts/write-blog-htaccess.mjs",
     "preview": "astro preview",
+    "preview:blog": "astro preview --config astro.blog.config.mjs",
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -17,7 +20,8 @@
     "data:fetch": "node scripts/data/fetch.mjs",
     "data:build": "node scripts/data/build-all.mjs",
     "release:check": "node scripts/release-check.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:blog": "INDEXNOW_SITE=https://blog.time-atlas.online node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.1",

@@ -1,22 +1,26 @@
 ---
+import { blogHomeHref, isBlogBuild, mainHref } from "../../lib/seo/origins";
+
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/clocks/", label: "World Clocks" },
-  { href: "/time-difference/", label: "Time Difference" },
-  { href: "/guide/", label: "Time Zones" },
-  { href: "/blog/", label: "Blog" },
+  { href: mainHref("/"), label: "Home", match: "/" },
+  { href: mainHref("/clocks/"), label: "World Clocks", match: "/clocks/" },
+  { href: mainHref("/time-difference/"), label: "Time Difference", match: "/time-difference/" },
+  { href: mainHref("/guide/"), label: "Time Zones", match: "/guide/" },
+  { href: blogHomeHref(), label: "Blog", match: "blog" },
 ];
 
 const currentPath = Astro.url.pathname;
-function isActive(href: string) {
-  if (href === "/") return currentPath === "/";
-  return currentPath.startsWith(href);
+const onBlog = isBlogBuild();
+function isActive(match: string) {
+  if (match === "blog") return onBlog;
+  if (match === "/") return !onBlog && currentPath === "/";
+  return !onBlog && currentPath.startsWith(match);
 }
 ---
 
 <header class="atlas-header border-b border-navy-700 bg-navy-950/90 backdrop-blur-sm sticky top-0 z-40">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-    <a href="/" class="flex items-center gap-2 text-paper-100 no-underline">
+    <a href={mainHref("/")} class="flex items-center gap-2 text-paper-100 no-underline">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" class="text-cyan-500" />
         <path
@@ -39,7 +43,7 @@ function isActive(href: string) {
             <li>
               <a
                 href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
+                aria-current={isActive(item.match) ? "page" : undefined}
                 class="atlas-nav-link"
               >
                 {item.label}
@@ -78,7 +82,7 @@ function isActive(href: string) {
           <li>
             <a
               href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
+              aria-current={isActive(item.match) ? "page" : undefined}
               class="mobile-nav-link"
             >
               {item.label}

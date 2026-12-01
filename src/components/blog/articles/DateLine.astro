@@ -1,6 +1,10 @@
 ---
 import { DateTime } from "luxon";
 import { offsetAt, JANUARY } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefChina = postHrefForSlug("why-china-has-one-time-zone");
 
 // One instant, read in places on both sides of the line.
 const instant = DateTime.fromISO("2026-01-05T12:00", { zone: "Pacific/Kiritimati" });
@@ -113,7 +117,7 @@ const places = [
 </p>
 <p>
   To see which day it is anywhere on the line right now, search for a Pacific city on the
-  <a href="/">world clock</a>, or read how <a href="/guide/#utc">UTC offsets</a> work. For another
+  <a href={mainHref("/")}>world clock</a>, or read how <a href={mainHref("/guide/#utc")}>UTC offsets</a> work. For another
   country that chose its clock for practical reasons rather than geography, see
-  <a href="/blog/why-china-has-one-time-zone/">why China has only one time zone</a>.
+  <a href={hrefChina}>why China has only one time zone</a>.
 </p>
