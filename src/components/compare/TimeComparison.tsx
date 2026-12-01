@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "@nanostores/react";
-import { $referenceInstant, $mode, deviceTimeZone } from "../../stores/clock";
+import { $referenceInstant, deviceTimeZone } from "../../stores/clock";
 import { $preferences } from "../../stores/preferences";
 import { $selection } from "../../stores/location";
 import { getClockParts } from "../../lib/time/format";
 import { formatOffsetLabel, getOffsetDifferenceMinutes } from "../../lib/time/offset";
-import { dayShift, formatGapLength, formatHour, hourRows, overlapRuns, WORK_END_HOUR, WORK_START_HOUR } from "../../lib/time/compare";
+import { dayShift, formatGapLength, formatHour, hourRows } from "../../lib/time/compare";
 import { safeGet, safeSet } from "../../lib/storage/safeStorage";
 import SearchCombobox from "../search/SearchCombobox";
 import type { City } from "../../lib/geo/types";
@@ -43,7 +43,6 @@ function findCity(citiesById: Map<number, City>, name: string, country: string):
 
 export default function TimeComparison({ citiesById }: TimeComparisonProps) {
   const instant = useStore($referenceInstant);
-  const mode = useStore($mode);
   const { hour12 } = useStore($preferences);
   const selection = useStore($selection);
 
@@ -97,8 +96,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
 
   const diff = getOffsetDifferenceMinutes(base.tz, other.tz, instant);
   const shift = dayShift(base.tz, other.tz, instant);
-  const runs = overlapRuns(rows);
-  const longest = runs.reduce<typeof rows>((a, b) => (b.length > a.length ? b : a), []);
   const baseParts = getClockParts(base.tz, instant, hour12);
   const otherParts = getClockParts(other.tz, instant, hour12);
   const baseName = base.cityId === null ? "your time" : base.label;
@@ -137,10 +134,7 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
 
   return (
     <section aria-labelledby="time-comparison-heading" className="time-comparison rounded-2xl border border-navy-700 bg-navy-800/40 p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="time-comparison-heading" className="text-lg font-semibold text-paper-100">Time comparison</h2>
-        <p className="text-sm text-paper-600">{mode === "live" ? "Live" : "At the time chosen in Time explorer"}</p>
-      </div>
+      <h2 id="time-comparison-heading" className="text-lg font-semibold text-paper-100">Time comparison</h2>
 
       <div className="compare-sides mt-4">
         {sideCard(base, baseParts, "base")}
@@ -165,11 +159,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
         {sentence}
         {daySentence}
       </p>
-      <p className="mt-1 text-sm text-paper-400">
-        {longest.length > 0
-          ? `Shared working hours (${WORK_START_HOUR}:00–${WORK_END_HOUR}:00 in both places): ${formatHour(longest[0].baseHour, 0, hour12)}–${formatHour((longest[longest.length - 1].baseHour + 1) % 24, 0, hour12)} ${baseName === "your time" ? "your time" : `in ${base.label}`}, which is ${formatHour(longest[0].otherHour, longest[0].otherMinute, hour12)}–${formatHour((longest[longest.length - 1].otherHour + 1) % 24, longest[longest.length - 1].otherMinute, hour12)} in ${other.label}${longest[0].otherDayShift > 0 ? " (next day)" : longest[0].otherDayShift < 0 ? " (previous day)" : ""}.`
-          : `No shared working hours: ${WORK_START_HOUR}:00–${WORK_END_HOUR}:00 never overlaps in these two places. Early mornings or evenings are the closest fit.`}
-      </p>
 
       <ol className="compare-hours mt-4" aria-label={`Hour by hour, ${base.label} and ${other.label}`}>
         {rows.map((row) => {
@@ -190,9 +179,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
           );
         })}
       </ol>
-      <p className="compare-legend mt-3 text-xs text-paper-600">
-        Top: {base.label}. Bottom: {other.label}. <span className="legend-both">Both working</span> <span className="legend-one">One working</span> +1 / −1 means the next or previous day.
-      </p>
     </section>
   );
 }

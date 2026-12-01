@@ -57,12 +57,6 @@ export default function TimeExplorer() {
         )}
       </div>
 
-      <p className="mt-1 text-sm text-paper-600">
-        Pick a date and time to see every clock as it will be then. All controls here are set
-        in <span className="font-medium text-paper-400">UTC</span> to avoid ambiguity around
-        daylight-saving changes in any one time zone.
-      </p>
-
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div>
           <label htmlFor="explorer-date" className="block text-xs font-medium text-paper-600">

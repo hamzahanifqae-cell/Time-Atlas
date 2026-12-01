@@ -51,7 +51,6 @@ export default function Experience() {
         <div className="atlas-clock-column">
           <div className="atlas-device"><span className="atlas-section-label">YOUR REFERENCE POINT</span><DeviceClock /></div>
           {selectedCity ? <ClockCard city={selectedCity} /> : selectedCountry ? <CountryPanel country={selectedCountry} citiesById={geo.citiesById} /> : <div className="atlas-empty"><span className="empty-globe" aria-hidden="true">◎</span><p className="atlas-section-label">A DIFFERENT PERSPECTIVE</p><h2>Your next connection<br />starts somewhere.</h2><p>Search for a city or select a country on the globe to discover its local time.</p><div className="empty-coordinates" aria-hidden="true">LATITUDE · LONGITUDE · LOCAL TIME</div></div>}
-          <p className="atlas-clock-note">Times follow your device clock. Select a city for its exact time zone.</p>
         </div>
         <div className="atlas-earth-stage">
           <div className="earth-stage-label"><span className="earth-label-dot"></span> EARTH EXPLORER <span className="earth-stage-badge">INTERACTIVE 3D</span></div>

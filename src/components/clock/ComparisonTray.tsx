@@ -71,10 +71,6 @@ export default function ComparisonTray({ citiesById }: ComparisonTrayProps) {
         </div>
       </div>
 
-      <p className="mt-1 text-sm text-paper-600">
-        Saved locally in this browser — up to {MAX_SAVED_CITIES} cities.
-      </p>
-
       {feedback && (
         <p role="status" className="mt-3 rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-400">
           {feedback}
