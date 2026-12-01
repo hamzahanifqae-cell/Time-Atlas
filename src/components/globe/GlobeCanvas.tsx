@@ -3,10 +3,11 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { latLonToVector3, vector3ToLatLon } from "../../lib/geo/sphere";
 import { getSubsolarPoint } from "../../lib/time/solar";
+import { getSublunarPoint } from "../../lib/time/lunar";
 import { buildBoundarySegments } from "../../lib/globe/buildBoundarySegments";
 import { findBoundaryAtPoint } from "../../lib/geo/pointInCountry";
 import type { BoundaryCollection } from "../../lib/geo/load";
-import { earthVertexShader, earthFragmentShader } from "../../lib/globe/shaders";
+import { earthVertexShader, earthFragmentShader, atmosphereVertexShader, atmosphereFragmentShader, sunVertexShader, sunFragmentShader } from "../../lib/globe/shaders";
 import { prefersReducedMotion } from "../../lib/globe/webgl";
 
 const GLOBE_RADIUS = 1;
@@ -14,6 +15,138 @@ const MARKER_RADIUS = GLOBE_RADIUS * 1.004;
 const BOUNDARY_RADIUS = GLOBE_RADIUS * 1.002;
 const BASE_LINE_COLOR = new THREE.Color("#3a4a66");
 const HIGHLIGHT_LINE_COLOR = new THREE.Color("#e8b35e");
+// The Sun and Moon sit just off the globe, above the place where each is directly overhead.
+// Real distances would put them far out of frame, so these are display distances only.
+const SUN_DISTANCE = 1.5;
+const MOON_DISTANCE = 1.32;
+
+/** Soft radial glow drawn once to a canvas, used for the Sun sprite. */
+function makeGlowTexture(stops: [number, string][]): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  for (const [offset, color] of stops) gradient.addColorStop(offset, color);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** Seeded random numbers, so the generated Sun and Moon surfaces look the same on every load. */
+function seededRandom(seed: number): () => number {
+  let state = seed;
+  return () => ((state = (state * 16807) % 2147483647) / 2147483647);
+}
+
+/**
+ * Lunar surface generated on a canvas (no image download): a colour map with dark maria and
+ * bright crater floors, and a matching height map whose bowls and raised rims give the
+ * craters real relief under the sunlight.
+ */
+function makeMoonMaps(): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
+  const width = 1024;
+  const height = 512;
+  const color = document.createElement("canvas");
+  const relief = document.createElement("canvas");
+  color.width = relief.width = width;
+  color.height = relief.height = height;
+  const c = color.getContext("2d")!;
+  const h = relief.getContext("2d")!;
+  const random = seededRandom(7);
+
+  c.fillStyle = "#b8b5ad";
+  c.fillRect(0, 0, width, height);
+  h.fillStyle = "rgb(128,128,128)";
+  h.fillRect(0, 0, width, height);
+
+  // Fine regolith grain.
+  for (let i = 0; i < 9000; i++) {
+    const shade = 150 + random() * 70;
+    c.fillStyle = `rgba(${shade},${shade},${shade - 6},0.18)`;
+    c.fillRect(random() * width, random() * height, 2, 2);
+  }
+  // Maria: large dark, flat basins.
+  for (let i = 0; i < 18; i++) {
+    const x = random() * width;
+    const y = height * 0.2 + random() * height * 0.6;
+    const r = 30 + random() * 90;
+    const gradient = c.createRadialGradient(x, y, 0, x, y, r);
+    gradient.addColorStop(0, "rgba(78,79,86,0.62)");
+    gradient.addColorStop(0.7, "rgba(88,89,95,0.4)");
+    gradient.addColorStop(1, "rgba(100,100,104,0)");
+    c.fillStyle = gradient;
+    c.beginPath();
+    c.ellipse(x, y, r * (1.1 + random() * 0.6), r, random() * Math.PI, 0, Math.PI * 2);
+    c.fill();
+  }
+  // Craters: a bowl in the height map with a raised rim, and a slightly brighter floor.
+  for (let i = 0; i < 260; i++) {
+    const x = random() * width;
+    const y = random() * height;
+    const r = random() < 0.08 ? 14 + random() * 26 : 2 + random() * 9;
+    const bowl = h.createRadialGradient(x, y, 0, x, y, r * 1.35);
+    bowl.addColorStop(0, "rgba(40,40,40,0.9)");
+    bowl.addColorStop(0.62, "rgba(95,95,95,0.7)");
+    bowl.addColorStop(0.76, "rgba(225,225,225,0.85)");
+    bowl.addColorStop(1, "rgba(128,128,128,0)");
+    h.fillStyle = bowl;
+    h.beginPath();
+    h.arc(x, y, r * 1.35, 0, Math.PI * 2);
+    h.fill();
+    const floor = c.createRadialGradient(x, y, 0, x, y, r * 1.2);
+    floor.addColorStop(0, "rgba(205,202,194,0.35)");
+    floor.addColorStop(0.75, "rgba(120,119,116,0.25)");
+    floor.addColorStop(1, "rgba(120,119,116,0)");
+    c.fillStyle = floor;
+    c.beginPath();
+    c.arc(x, y, r * 1.2, 0, Math.PI * 2);
+    c.fill();
+  }
+
+  const map = new THREE.CanvasTexture(color);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const bump = new THREE.CanvasTexture(relief);
+  return { map, bump };
+}
+
+/** Solar surface: granulation and a few dark sunspots, read by the Sun shader. */
+function makeSunSurface(): THREE.CanvasTexture {
+  const width = 512;
+  const height = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+  const random = seededRandom(23);
+  ctx.fillStyle = "rgb(150,150,150)";
+  ctx.fillRect(0, 0, width, height);
+  for (let i = 0; i < 6000; i++) {
+    const v = 100 + random() * 155;
+    ctx.fillStyle = `rgba(${v},${v},${v},0.5)`;
+    ctx.beginPath();
+    ctx.arc(random() * width, random() * height, 1 + random() * 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = random() * width;
+    const y = height * 0.3 + random() * height * 0.4;
+    const r = 3 + random() * 7;
+    const spot = ctx.createRadialGradient(x, y, 0, x, y, r * 2);
+    spot.addColorStop(0, "rgba(10,10,10,1)");
+    spot.addColorStop(0.45, "rgba(60,60,60,0.9)");
+    spot.addColorStop(1, "rgba(150,150,150,0)");
+    ctx.fillStyle = spot;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  return texture;
+}
 
 export interface GlobeMarker {
   lat: number;
@@ -45,6 +178,10 @@ interface GlobeSceneState {
   camera: THREE.PerspectiveCamera;
   controls: OrbitControls;
   earthMaterial: THREE.ShaderMaterial;
+  atmosphereMaterial: THREE.ShaderMaterial;
+  sun: THREE.Group;
+  moonMesh: THREE.Mesh;
+  sunLight: THREE.DirectionalLight;
   markerMesh: THREE.Mesh;
   boundaryGeometry: THREE.BufferGeometry;
   colorAttribute: THREE.BufferAttribute;
@@ -151,15 +288,84 @@ export default function GlobeCanvas({
     const earthMesh = new THREE.Mesh(earthGeometry, earthMaterial);
     scene.add(earthMesh);
 
-    // Subtle atmosphere rim.
-    const atmosphereGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.015, 48, 48);
-    const atmosphereMaterial = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#3fb8c0"),
-      transparent: true,
-      opacity: 0.06,
+    // Atmosphere: a glow shell that is bright where the sun lights the air.
+    const atmosphereGeometry = new THREE.SphereGeometry(GLOBE_RADIUS * 1.09, 64, 64);
+    const atmosphereMaterial = new THREE.ShaderMaterial({
+      uniforms: { sunDirection: earthMaterial.uniforms.sunDirection },
+      vertexShader: atmosphereVertexShader,
+      fragmentShader: atmosphereFragmentShader,
       side: THREE.BackSide,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     });
     scene.add(new THREE.Mesh(atmosphereGeometry, atmosphereMaterial));
+
+    // Distant stars, so the globe reads as an object in space.
+    const starCount = 900;
+    const starPositions = new Float32Array(starCount * 3);
+    let starSeed = 11;
+    const starRandom = () => ((starSeed = (starSeed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < starCount; i++) {
+      const u = starRandom() * 2 - 1;
+      const a = starRandom() * Math.PI * 2;
+      const r = 30 + starRandom() * 20;
+      const ring = Math.sqrt(1 - u * u);
+      starPositions.set([r * ring * Math.cos(a), r * u, r * ring * Math.sin(a)], i * 3);
+    }
+    const starGeometry = new THREE.BufferGeometry();
+    starGeometry.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const starMaterial = new THREE.PointsMaterial({ color: 0xcfdcf0, size: 1.3, sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false });
+    scene.add(new THREE.Points(starGeometry, starMaterial));
+
+    // The Sun: a bright core inside a wide warm glow. The globe hides it when it is behind.
+    const sunGlowTexture = makeGlowTexture([
+      [0, "rgba(255,247,225,1)"],
+      [0.12, "rgba(255,226,160,0.95)"],
+      [0.3, "rgba(255,170,70,0.35)"],
+      [0.6, "rgba(255,140,40,0.08)"],
+      [1, "rgba(255,120,30,0)"],
+    ]);
+    const sunGlowMaterial = new THREE.SpriteMaterial({ map: sunGlowTexture, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+    const sunGlow = new THREE.Sprite(sunGlowMaterial);
+    sunGlow.scale.setScalar(0.95);
+    const sunCoronaTexture = makeGlowTexture([
+      [0, "rgba(255,240,205,0.9)"],
+      [0.35, "rgba(255,200,120,0.45)"],
+      [0.7, "rgba(255,160,70,0.08)"],
+      [1, "rgba(255,140,50,0)"],
+    ]);
+    const sunCoronaMaterial = new THREE.SpriteMaterial({ map: sunCoronaTexture, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+    const sunCorona = new THREE.Sprite(sunCoronaMaterial);
+    sunCorona.scale.setScalar(0.26);
+    // The Sun itself: a lit sphere with a bright centre that darkens and reddens toward its
+    // edge (limb darkening), with granulation and sunspots on the surface.
+    const sunSurface = makeSunSurface();
+    const sunCoreGeometry = new THREE.SphereGeometry(0.075, 64, 64);
+    const sunCoreMaterial = new THREE.ShaderMaterial({
+      uniforms: { surface: { value: sunSurface } },
+      vertexShader: sunVertexShader,
+      fragmentShader: sunFragmentShader,
+    });
+    const sunCore = new THREE.Mesh(sunCoreGeometry, sunCoreMaterial);
+    const sun = new THREE.Group();
+    sun.add(sunGlow, sunCore, sunCorona);
+    scene.add(sun);
+
+    // The Moon, lit by the same sun, so its phase is correct for the date.
+    const moonMaps = makeMoonMaps();
+    const moonGeometry = new THREE.SphereGeometry(0.1, 96, 96);
+    const moonMaterial = new THREE.MeshStandardMaterial({
+      map: moonMaps.map,
+      bumpMap: moonMaps.bump,
+      bumpScale: 2.5,
+      roughness: 1,
+      metalness: 0,
+    });
+    const moonMesh = new THREE.Mesh(moonGeometry, moonMaterial);
+    scene.add(moonMesh);
+    const sunLight = new THREE.DirectionalLight(0xffffff, 2.6);
+    scene.add(sunLight);
 
     // Country boundary lines (one draw call for all countries; highlight is a recolor).
     const { positions, rangesByCode } = buildBoundarySegments(boundaries, BOUNDARY_RADIUS);
@@ -193,7 +399,8 @@ export default function GlobeCanvas({
     const markerRing = new THREE.Mesh(ringGeometry, ringMaterial);
     markerMesh.add(markerRing);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+    // Faint bluish earthshine, so the shadowed side of the Moon keeps its shape.
+    scene.add(new THREE.AmbientLight(0x9fb4d8, 0.14));
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false;
@@ -211,6 +418,10 @@ export default function GlobeCanvas({
       camera,
       controls,
       earthMaterial,
+      atmosphereMaterial,
+      sun,
+      moonMesh,
+      sunLight,
       markerMesh,
       boundaryGeometry,
       colorAttribute,
@@ -355,6 +566,19 @@ export default function GlobeCanvas({
       nightMap.dispose();
       atmosphereGeometry.dispose();
       atmosphereMaterial.dispose();
+      starGeometry.dispose();
+      starMaterial.dispose();
+      sunGlowTexture.dispose();
+      sunGlowMaterial.dispose();
+      sunCoronaTexture.dispose();
+      sunCoronaMaterial.dispose();
+      sunSurface.dispose();
+      sunCoreGeometry.dispose();
+      sunCoreMaterial.dispose();
+      moonMaps.map.dispose();
+      moonMaps.bump.dispose();
+      moonGeometry.dispose();
+      moonMaterial.dispose();
       boundaryGeometry.dispose();
       boundaryMaterial.dispose();
       markerGeometry.dispose();
@@ -370,13 +594,19 @@ export default function GlobeCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boundaries]);
 
-  // Sun direction (day/night terminator), updated whenever the shared reference instant changes.
+  // Sun and Moon positions (day/night lighting, moon phase), updated whenever the shared
+  // reference instant changes, so Time explorer moves them too.
   useEffect(() => {
     const s = stateRef.current;
     if (!s) return;
     const sun = getSubsolarPoint(referenceInstant);
     const dir = latLonToVector3(sun.lat, sun.lon, 1);
     (s.earthMaterial.uniforms.sunDirection.value as THREE.Vector3).set(dir.x, dir.y, dir.z);
+    s.sun.position.set(dir.x * SUN_DISTANCE, dir.y * SUN_DISTANCE, dir.z * SUN_DISTANCE);
+    s.sunLight.position.set(dir.x * 20, dir.y * 20, dir.z * 20);
+    const moon = getSublunarPoint(referenceInstant);
+    const moonPos = latLonToVector3(moon.lat, moon.lon, MOON_DISTANCE);
+    s.moonMesh.position.set(moonPos.x, moonPos.y, moonPos.z);
     s.needsRender = true;
   }, [referenceInstant]);
 

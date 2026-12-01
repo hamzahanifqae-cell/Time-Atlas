@@ -173,7 +173,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
               <span className="tabular text-paper-100">{formatHour(row.baseHour, 0, hour12)}</span>
               <span className="tabular text-paper-400">
                 {formatHour(row.otherHour, row.otherMinute, hour12)}
-                {row.otherDayShift !== 0 && <sup>{row.otherDayShift > 0 ? "+1" : "−1"}</sup>}
               </span>
             </li>
           );

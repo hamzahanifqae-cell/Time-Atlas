@@ -32,17 +32,14 @@ function isActive(href: string) {
     </a>
 
     <nav aria-label="Primary" class="hidden md:block">
-      <ul class="flex items-center gap-1 text-sm">
+      <ul class="atlas-nav">
         {
           navItems.map((item) => (
             <li>
               <a
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                class:list={[
-                  "rounded-md px-3 py-2 text-paper-200 no-underline hover:bg-navy-800 hover:text-paper-100 transition-colors",
-                  { "bg-navy-800 text-paper-100": isActive(item.href) },
-                ]}
+                class="atlas-nav-link"
               >
                 {item.label}
               </a>
@@ -61,7 +58,7 @@ function isActive(href: string) {
     <button
       id="nav-toggle"
       type="button"
-      class="md:hidden rounded-md border border-navy-600 p-2 text-paper-200"
+      class="nav-toggle md:hidden"
       aria-expanded="false"
       aria-controls="mobile-nav"
     >
@@ -73,17 +70,18 @@ function isActive(href: string) {
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="Primary (mobile)" class="hidden md:hidden border-t border-navy-700 px-4 py-2">
-    <ul class="flex flex-col gap-1 text-sm">
+  <nav id="mobile-nav" aria-label="Primary (mobile)" class="mobile-nav hidden md:hidden">
+    <ul>
       {
         navItems.map((item) => (
           <li>
             <a
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              class="block rounded-md px-3 py-2 text-paper-200 no-underline hover:bg-navy-800 hover:text-paper-100"
+              class="mobile-nav-link"
             >
               {item.label}
+              <span aria-hidden="true">→</span>
             </a>
           </li>
         ))

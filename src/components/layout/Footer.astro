@@ -3,50 +3,76 @@ import PrivacyChoices from "../seo/PrivacyChoices.astro";
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const year = new Date().getUTCFullYear();
-const links = [
-  { href: "/clocks/", label: "World Clocks" },
-  { href: "/time-difference/", label: "Time Difference" },
-  { href: "/time/", label: "Time in Cities" },
-  { href: "/guide/", label: "Time Zone Guide" },
-  { href: "/daylight-saving/", label: "Daylight Saving Time" },
-  { href: "/about/", label: "About" },
-  { href: "/contact/", label: "Contact" },
-  { href: "/privacy/", label: "Privacy" },
-  { href: "/terms/", label: "Terms" },
+const groups = [
+  {
+    title: "Tools",
+    links: [
+      { href: "/", label: "World Clock" },
+      { href: "/clocks/", label: "World Clocks" },
+      { href: "/time-difference/", label: "Time Difference" },
+      { href: "/time/", label: "Time in Cities" },
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      { href: "/guide/", label: "Time Zone Guide" },
+      { href: "/daylight-saving/", label: "Daylight Saving Time" },
+      { href: "/guide/#accuracy", label: "Accuracy notes" },
+    ],
+  },
+  {
+    title: "TimeAtlas",
+    links: [
+      { href: "/about/", label: "About" },
+      { href: "/contact/", label: "Contact" },
+      { href: "/privacy/", label: "Privacy" },
+      { href: "/terms/", label: "Terms" },
+    ],
+  },
 ];
+const isCurrent = (href: string) => (currentPath === (href.replace(/\/$/, "") || "/") ? "page" : undefined);
 ---
 
-<footer class="border-t border-navy-700 bg-navy-900">
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-      <div class="max-w-sm">
-        <p class="text-sm font-semibold text-paper-100">TimeAtlas</p>
-        <p class="mt-1 text-sm text-paper-400">Explore the world. Find your time.</p>
-        <p class="mt-3 text-xs leading-relaxed text-paper-600">
-          Clocks use your device's system time and the IANA time zone database, as implemented
-          by your browser. See the <a href="/guide/#accuracy" class="whitespace-nowrap underline hover:text-paper-400">accuracy notes</a>{" "}
-          for what that does and doesn't guarantee.
+<footer class="atlas-footer">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" class="text-cyan-500" />
+            <path d="M14 6.5v8l5.5 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400" />
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="currentColor" stroke-width="1" class="text-cyan-600/50" />
+          </svg>
+          TimeAtlas
+        </a>
+        <p class="footer-tagline">Explore the world. Find your time.</p>
+        <p class="footer-note">
+          Clocks use your device's system time and the IANA time zone database built into your browser.
         </p>
       </div>
-      <nav aria-label="Footer">
-        <div class="grid grid-cols-2 items-start gap-x-8 text-sm text-paper-400">
-          <ul class="flex flex-col gap-2">
-            {links.slice(0, 4).map((link) => (
-              <li><a href={link.href} aria-current={currentPath === link.href.replace(/\/$/, "") ? "page" : undefined} class="whitespace-nowrap hover:text-paper-100 hover:underline">{link.label}</a></li>
-            ))}
-          </ul>
-          <ul class="flex flex-col gap-2">
-            {links.slice(4).map((link) => (
-              <li><a href={link.href} aria-current={currentPath === link.href.replace(/\/$/, "") ? "page" : undefined} class="whitespace-nowrap hover:text-paper-100 hover:underline">{link.label}</a></li>
-            ))}
-          </ul>
-        </div>
-        <PrivacyChoices variant="footer" />
+      <nav aria-label="Footer" class="footer-groups">
+        {
+          groups.map((group) => (
+            <div>
+              <p class="footer-heading">{group.title}</p>
+              <ul>
+                {group.links.map((link) => (
+                  <li><a href={link.href} aria-current={isCurrent(link.href)}>{link.label}</a></li>
+                ))}
+              </ul>
+              {group.title === "TimeAtlas" && <PrivacyChoices variant="footer" />}
+            </div>
+          ))
+        }
       </nav>
     </div>
-    <p class="mt-8 border-t border-navy-700 pt-6 text-xs text-paper-600">
-      © {year} TimeAtlas. Country boundary data adapted from Natural Earth (public domain). City
-      data adapted from GeoNames.org (CC BY 4.0). See <a href="/about/#data-sources" class="underline hover:text-paper-400">data sources</a> for full attribution.
-    </p>
+    <div class="footer-bottom">
+      <p>© {year} TimeAtlas</p>
+      <p>
+        Boundaries from Natural Earth (public domain). Cities from GeoNames.org (CC BY 4.0).
+        <a href="/about/#data-sources">Data sources</a>
+      </p>
+    </div>
   </div>
 </footer>
