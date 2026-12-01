@@ -5,6 +5,7 @@ import { mainHref } from "../../../lib/seo/origins";
 
 const hrefAustralia = postHrefForSlug("australia-time-zones");
 const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
 
 const regions = (list: { name: string; zone: string; note?: string }[]) =>
   list.map((region) => {
@@ -17,7 +18,7 @@ const regions = (list: { name: string; zone: string; note?: string }[]) =>
   });
 
 const northern = regions([
-  { name: "United States and most of Canada", zone: "America/New_York", note: "Every zone changes at 02:00 local time." },
+  { name: "United States, Ontario, Quebec and Atlantic Canada", zone: "America/New_York", note: "Every zone changes at 02:00 local time. Western Canada is different; see below." },
   { name: "United Kingdom and Ireland", zone: "Europe/London" },
   { name: "European Union (Central European Time)", zone: "Europe/Paris", note: "All EU countries change at the same moment, 01:00 UTC." },
   { name: "Israel", zone: "Asia/Jerusalem" },
@@ -47,7 +48,7 @@ const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12
 <div class="article-keypoints">
   <p class="article-keypoints-title">Key dates in 2026</p>
   <ul>
-    <li>United States and Canada: forward on 8 March, back on 1 November.</li>
+    <li>United States and eastern Canada: forward on 8 March, back on 1 November.</li>
     <li>UK and the European Union: forward on 29 March, back on 25 October.</li>
     <li>Australia (south-east) and New Zealand: back on 5 April; forward on 4 October and 27 September.</li>
   </ul>
@@ -79,6 +80,21 @@ const sydneyJul = gapText("Europe/London", "Australia/Sydney", at("2026-07-15T12
   the East Coast. Within the European Union the switch is simultaneous, so it happens at 01:00 in
   Portugal (Western European Time), 02:00 in Central Europe and 03:00 in
   Eastern Europe.
+</p>
+
+<div class="article-keypoints">
+  <p class="article-keypoints-title">Changed during 2026</p>
+  <ul>
+    <li>British Columbia, Alberta, the Northwest Territories and Manitoba sprang forward on 8 March 2026 but did not fall back on 1 November. Each now stays on its summer offset all year: UTC−7, UTC−6, UTC−6 and UTC−5.</li>
+    <li>Morocco ended its clock changes and stays on UTC+0 from 20 September 2026.</li>
+    <li>Cuba did not fall back on 1 November 2026 and plans to stay on UTC−4 until November 2027.</li>
+  </ul>
+</div>
+<p>
+  These changes come from the 2026b to 2026f releases of the IANA time zone database. Some phones and
+  browsers that haven't updated yet may still show the old rules for these places. More on why
+  countries give up the clock change is in
+  <a href={hrefStopped}>countries that stopped daylight saving time</a>.
 </p>
 
 <h2 id="southern">Southern Hemisphere: clocks go back in autumn</h2>

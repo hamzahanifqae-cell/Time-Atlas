@@ -12,6 +12,10 @@ const description =
   "Practical guides to time zones: scheduling meetings across countries, 2026 daylight saving dates, the International Date Line, and country-by-country explainers.";
 const sorted = [...posts].sort((a, b) => b.published.localeCompare(a.published));
 const [featured, ...rest] = sorted;
+const categories = [...new Set(posts.map((post) => post.category))].map((name) => ({
+  name,
+  count: posts.filter((post) => post.category === name).length,
+}));
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Blog",
@@ -35,9 +39,48 @@ const structuredData = {
       the world's clocks. Every time and offset is calculated from the IANA time zone database.
     </PageHero>
 
-    {featured && <PostCard post={featured} featured />}
-    <div class="blog-grid mt-5">
+    <div class="blog-filters" role="group" aria-label="Filter articles by topic" data-filters>
+      <button type="button" class="is-active" data-filter="all" aria-pressed="true">All <span>{posts.length}</span></button>
+      {categories.map((c) => <button type="button" data-filter={c.name} aria-pressed="false">{c.name} <span>{c.count}</span></button>)}
+    </div>
+
+    <div data-featured>{featured && <PostCard post={featured} featured />}</div>
+    <div class="blog-grid mt-5" data-grid>
       {rest.map((post) => <PostCard post={post} />)}
     </div>
+    <p class="blog-empty" data-empty hidden>No articles in this topic yet.</p>
   </div>
 </Layout>
+
+<script>
+  // Topic filter. Every article stays in the page for search engines; this only hides cards.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+  const cards = [...document.querySelectorAll<HTMLElement>(".post-card[data-category]")];
+  const featured = document.querySelector<HTMLElement>("[data-featured] .post-card");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      for (const b of buttons) {
+        const on = b === button;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      }
+      let shown = 0;
+      for (const card of cards) {
+        const visible = filter === "all" || card.dataset.category === filter;
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+      // With a filter on, show the featured article as a normal card in the grid.
+      featured?.classList.toggle("is-featured", filter === "all");
+      const grid = document.querySelector("[data-grid]");
+      const slot = document.querySelector("[data-featured]");
+      if (featured && grid && slot) {
+        if (filter === "all") slot.append(featured);
+        else grid.prepend(featured);
+      }
+      const empty = document.querySelector<HTMLElement>("[data-empty]");
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+</script>

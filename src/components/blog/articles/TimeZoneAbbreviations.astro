@@ -1,0 +1,156 @@
+---
+import { clockChanges, JANUARY, JULY, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefDst2026 = postHrefForSlug("daylight-saving-time-2026");
+const hrefAustralia = postHrefForSlug("australia-time-zones");
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+
+const dayOf = (text?: string) => (text ? text.split(" 2026")[0].replace(/^\w+day /, "") : "");
+const pair = (standard: string, daylight: string, area: string, zone: string, example: string) => {
+  const changes = clockChanges(zone, 2026);
+  const forward = changes.find((c) => c.direction === "forward");
+  const back = changes.find((c) => c.direction === "back");
+  // In the southern hemisphere, January is summer.
+  const southern = zone.startsWith("Australia/");
+  return {
+    standard,
+    daylight,
+    area,
+    example,
+    standardOffset: offsetAt(zone, southern ? JULY : JANUARY),
+    daylightOffset: offsetAt(zone, southern ? JANUARY : JULY),
+    daylightPeriod: southern ? `${dayOf(forward?.before)} to ${dayOf(back?.before)}` : `${dayOf(forward?.before)} to ${dayOf(back?.before)}`,
+  };
+};
+
+const pairs = [
+  pair("EST", "EDT", "US Eastern", "America/New_York", "New York, Toronto, Miami"),
+  pair("CST", "CDT", "US Central", "America/Chicago", "Chicago, Dallas, Houston"),
+  pair("MST", "MDT", "US Mountain", "America/Denver", "Denver, Salt Lake City"),
+  pair("PST", "PDT", "US Pacific", "America/Los_Angeles", "Los Angeles, San Francisco, Seattle"),
+  pair("GMT", "BST", "United Kingdom", "Europe/London", "London, Manchester, Edinburgh"),
+  pair("CET", "CEST", "Central Europe", "Europe/Paris", "Paris, Berlin, Rome, Madrid"),
+  pair("AEST", "AEDT", "Eastern Australia", "Australia/Sydney", "Sydney, Melbourne, Canberra, Hobart"),
+];
+---
+
+<p>
+  "Is it EST or EDT?" "What's the difference between GMT and BST?" Time zone abbreviations come in
+  pairs, and using the wrong half of a pair puts a meeting an hour out. This guide explains what each
+  common abbreviation means, when each one is in use, and the mistakes that catch people most often.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The rule of thumb</p>
+  <ul>
+    <li>The "S" in EST, PST or AEST means standard (winter) time; the "D" in EDT, PDT or AEDT means daylight (summer) time, one hour later. British Summer Time, BST, is the UK's summer half.</li>
+    <li>EST, CST and PST are only correct in winter. In summer, New York is on EDT, Los Angeles on PDT.</li>
+    <li>When in doubt, write the city name or the UTC offset instead.</li>
+  </ul>
+</div>
+
+<h2 id="pairs">Why abbreviations come in pairs</h2>
+<p>
+  A place that uses daylight saving runs on two offsets each year: its standard time in winter and its
+  daylight time in summer, one hour ahead. Each half gets its own abbreviation. New York is on Eastern
+  Standard Time, EST, in winter and Eastern Daylight Time, EDT, in summer. The city's clocks are one
+  continuous "Eastern Time" (ET), but the abbreviation tells you which half of the year you mean.
+</p>
+
+<h2 id="table">The common pairs, with 2026 dates</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Where</th><th scope="col">Standard</th><th scope="col">Daylight, in 2026</th></tr></thead>
+    <tbody>
+      {
+        pairs.map((p) => (
+          <tr>
+            <th scope="row">{p.area}<span>{p.example}</span></th>
+            <td><strong>{p.standard}</strong><span>{p.standardOffset}</span></td>
+            <td><strong>{p.daylight}</strong> · {p.daylightOffset}<span>{p.daylightPeriod}</span></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>
+  The dates are when daylight time starts and ends. Outside them, the standard abbreviation applies.
+  The exact local times of each change are in <a href={hrefDst2026}>daylight saving time 2026</a>.
+</p>
+
+<h2 id="north-america">EST vs EDT, CST vs CDT, PST vs PDT</h2>
+<p>
+  The US and eastern Canada use the same pattern in every zone. EST/EDT is the Eastern zone,
+  CST/CDT the Central, MST/MDT the Mountain and PST/PDT the Pacific. Daylight time runs from the second
+  Sunday in March to the first Sunday in November, so for almost eight months of the year the "D"
+  version is the correct one.
+</p>
+<p>
+  There are exceptions. Most of Arizona and all of Hawaii stay on standard time, so Phoenix is on MST
+  all year, {offsetAt("America/Phoenix", JULY)}. In Canada, British Columbia, Alberta, the Northwest Territories
+  and Manitoba stopped changing clocks in 2026 and now keep their summer offsets all year, so the old
+  PST/PDT and MST/MDT labels no longer describe them; see
+  <a href={hrefStopped}>countries that stopped daylight saving time</a>.
+</p>
+
+<h2 id="gmt-bst">GMT vs BST</h2>
+<p>
+  The United Kingdom is on Greenwich Mean Time, GMT ({offsetAt("Europe/London", JANUARY)}), in winter and on
+  British Summer Time, BST ({offsetAt("Europe/London", JULY)}), in summer. So "London time" is not GMT for
+  about seven months of the year. Ireland changes on the same dates; its summer time is called Irish
+  Standard Time (IST). Central Europe follows the same dates on CET ({offsetAt("Europe/Paris", JANUARY)})
+  and CEST ({offsetAt("Europe/Paris", JULY)}), so it stays one hour ahead of London all year.
+</p>
+
+<h2 id="aest-aedt">AEST vs AEDT</h2>
+<p>
+  Eastern Australia is on Australian Eastern Standard Time, AEST ({offsetAt("Australia/Sydney", JULY)}), in
+  the southern winter and Australian Eastern Daylight Time, AEDT ({offsetAt("Australia/Sydney", JANUARY)}),
+  in the southern summer, from October to April. Sydney, Melbourne, Canberra and Hobart switch.
+  Brisbane does not: Queensland stays on AEST all year, so in summer Sydney is an hour ahead of
+  Brisbane. South Australia does the same on ACST and ACDT, half an hour behind. The whole picture is
+  in <a href={hrefAustralia}>Australia's time zones, explained</a>.
+</p>
+
+<h2 id="gmt-utc">GMT vs UTC</h2>
+<p>
+  For everyday purposes GMT and UTC show the same time; they never differ by more than a second. UTC,
+  Coordinated Universal Time, is the international standard that every time zone is defined from,
+  kept by atomic clocks. GMT is the older name for the time at Greenwich, and today it is mainly used as
+  the name of the UK's winter time zone. When you mean "the zero offset" in a technical or
+  international context, write UTC. The <a href={mainHref("/guide/#utc")}>time zone guide</a> explains
+  how offsets from UTC work.
+</p>
+
+<h2 id="ambiguous">Abbreviations that mean more than one thing</h2>
+<p>
+  There is no official global list of time zone abbreviations, and several are used for different
+  places:
+</p>
+<ul>
+  <li><strong>IST</strong> can mean India Standard Time (UTC+5:30), Irish Standard Time (UTC+1, the Irish summer time) or Israel Standard Time (UTC+2).</li>
+  <li><strong>CST</strong> can mean US Central Standard Time (UTC−6), China Standard Time (UTC+8) or Cuba Standard Time (UTC−5).</li>
+  <li><strong>BST</strong> usually means British Summer Time (UTC+1), but in Bangladesh it means Bangladesh Standard Time (UTC+6).</li>
+  <li><strong>AST</strong> can mean Atlantic Standard Time (UTC−4) or Arabia Standard Time (UTC+3).</li>
+</ul>
+<p>
+  That is why computers don't rely on abbreviations at all. They use place-based names such as
+  America/New_York or Asia/Kolkata from the IANA time zone database, which carry the full history of
+  each place's offsets and clock changes.
+</p>
+
+<h2 id="best-practice">How to write a time nobody misreads</h2>
+<ul>
+  <li><strong>Use the city:</strong> "15:00 London time" is right in every season.</li>
+  <li><strong>Or use the UTC offset:</strong> "15:00 UTC+1" can't be misread.</li>
+  <li><strong>Avoid "EST" in summer:</strong> if you mean New York in July, it's EDT, or just "ET".</li>
+  <li><strong>For international meetings,</strong> give each participant's local time, or UTC.</li>
+</ul>
+<p>
+  More tips for planning across zones are in
+  <a href={hrefMeetings}>how to schedule a meeting across time zones</a>. To check which abbreviation
+  a city is using right now, search it on the <a href={mainHref("/")}>world clock</a>.
+</p>

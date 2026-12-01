@@ -1,0 +1,162 @@
+---
+import { clockChanges, JANUARY, JULY, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
+const hrefChina = postHrefForSlug("why-china-has-one-time-zone");
+const hrefUsIndia = postHrefForSlug("us-india-time-difference");
+const hrefAustralia = postHrefForSlug("australia-time-zones");
+
+// Offsets in January and July come from the IANA rules at build time, so a country that changes
+// clocks shows two different values.
+const row = (country: string, zone: string, note: string) => {
+  const jan = offsetAt(zone, JANUARY);
+  const jul = offsetAt(zone, JULY);
+  return { country, jan, jul, changes: jan !== jul, note };
+};
+const table = [
+  row("Japan", "Asia/Tokyo", "Used it 1948–1951 only"),
+  row("China", "Asia/Shanghai", "Used it 1986–1991 only"),
+  row("South Korea", "Asia/Seoul", "Last used in 1988"),
+  row("India", "Asia/Kolkata", "Only during the Second World War"),
+  row("Pakistan", "Asia/Karachi", "Tried it in 2008 and 2009"),
+  row("Bangladesh", "Asia/Dhaka", "Tried it in 2009"),
+  row("Indonesia (Jakarta)", "Asia/Jakarta", "Three zones, none change"),
+  row("Philippines", "Asia/Manila", "No clock changes"),
+  row("Thailand", "Asia/Bangkok", "No clock changes"),
+  row("Singapore", "Asia/Singapore", "No clock changes"),
+  row("United Arab Emirates (Dubai)", "Asia/Dubai", "No clock changes"),
+  row("Saudi Arabia", "Asia/Riyadh", "No clock changes"),
+  row("Qatar", "Asia/Qatar", "No clock changes"),
+  row("Turkey", "Europe/Istanbul", "Stopped in 2016"),
+  row("Iran", "Asia/Tehran", "Stopped in 2022"),
+  row("Jordan", "Asia/Amman", "Stopped in 2022"),
+  row("Israel", "Asia/Jerusalem", "Changes clocks"),
+  row("Lebanon", "Asia/Beirut", "Changes clocks"),
+  row("Egypt", "Africa/Cairo", "Changes clocks again since 2023"),
+];
+
+const changers = [
+  { name: "Israel", zone: "Asia/Jerusalem" },
+  { name: "Lebanon", zone: "Asia/Beirut" },
+  { name: "Palestine (Gaza and the West Bank)", zone: "Asia/Gaza" },
+  { name: "Egypt", zone: "Africa/Cairo" },
+].map((c) => {
+  const [forward, back] = clockChanges(c.zone, 2026);
+  return { ...c, forward, back };
+});
+const dayOf = (text?: string) => (text ? text.split(" 2026")[0] : "");
+---
+
+<p>
+  Almost all of Asia and the Middle East keeps the same time all year. Japan, China, India, Dubai and
+  the rest of the Gulf do not change their clocks, and neither do Southeast and Central Asia. The
+  exceptions are a handful of countries around the eastern Mediterranean. This guide answers the
+  question for each major country, with the year it last changed clocks where it once did.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>No daylight saving: Japan, China, South Korea, India, Pakistan, Bangladesh, Southeast Asia, the UAE, Saudi Arabia, Qatar, Turkey, Iran and Jordan.</li>
+    <li>Daylight saving: Israel, Lebanon, Palestine and Egypt, from spring to autumn.</li>
+    <li>Australia and New Zealand do use it, in the southern summer.</li>
+  </ul>
+</div>
+
+<h2 id="table">Every country at a glance</h2>
+<p>
+  If the January and July offsets are the same, the country does not change its clocks.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Country</th><th scope="col">January</th><th scope="col">July</th><th scope="col">Daylight saving?</th></tr></thead>
+    <tbody>
+      {table.map((r) => <tr><th scope="row">{r.country}<span>{r.note}</span></th><td>{r.jan}</td><td>{r.jul}</td><td>{r.changes ? "Yes" : "No"}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+
+<h2 id="east-asia">Does Japan, China or South Korea have daylight saving time?</h2>
+<p>
+  No. Japan stays on Japan Standard Time, {offsetAt("Asia/Tokyo", JANUARY)}, all year. It used daylight
+  saving from 1948 to 1951 during the post-war occupation and dropped it as soon as the occupation
+  ended; proposals to bring it back have never passed. China has stayed on Beijing Time,
+  {offsetAt("Asia/Shanghai", JANUARY)}, since it stopped a six-summer trial in 1991, and it uses that one
+  time across the whole country; see <a href={hrefChina}>why China has only one time zone</a>. South
+  Korea last changed clocks in 1988, the year of the Seoul Olympics. Taiwan and Hong Kong stopped in
+  1979.
+</p>
+
+<h2 id="south-asia">Does India or Pakistan have daylight saving time?</h2>
+<p>
+  No. India Standard Time is {offsetAt("Asia/Kolkata", JANUARY)} all year, and India has not changed clocks
+  since the Second World War. Pakistan, at {offsetAt("Asia/Karachi", JANUARY)}, tried daylight saving in the
+  summers of 2008 and 2009 to reduce the load on its power grid, then dropped it. Bangladesh tried it
+  once, in 2009. Sri Lanka and Nepal don't use it either; Nepal is one of the few places on a 45-minute
+  offset, {offsetAt("Asia/Kathmandu", JANUARY)}.
+</p>
+<p>
+  Because India never changes, its time difference with the US, the UK and Europe shifts only when
+  those places change. The <a href={hrefUsIndia}>US and India time difference</a> guide shows the
+  exact gaps through the year.
+</p>
+
+<h2 id="gulf">Does Dubai or Saudi Arabia have daylight saving time?</h2>
+<p>
+  No. The United Arab Emirates, including Dubai and Abu Dhabi, stays on Gulf Standard Time,
+  {offsetAt("Asia/Dubai", JANUARY)}, all year, and so does Oman. Saudi Arabia, Qatar, Kuwait and Bahrain are
+  all on {offsetAt("Asia/Riyadh", JANUARY)} all year. Iraq stopped changing clocks after 2007. Close to the
+  equator, summer and winter days differ less in length, so there is little daylight to gain.
+</p>
+
+<h2 id="southeast-central">What about Southeast and Central Asia?</h2>
+<p>
+  None of them change clocks. Thailand and Vietnam are on {offsetAt("Asia/Bangkok", JANUARY)}, Singapore,
+  Malaysia and the Philippines on {offsetAt("Asia/Singapore", JANUARY)}. Indonesia has three time zones,
+  from {offsetAt("Asia/Jakarta", JANUARY)} in Jakarta to {offsetAt("Asia/Jayapura", JANUARY)} in Papua, and none
+  of them change. In Central Asia, Kazakhstan stopped in 2005 and has used a single zone,
+  {offsetAt("Asia/Almaty", JANUARY)}, since 2024. Mongolia stopped after 2016.
+</p>
+
+<h2 id="stopped">Turkey, Iran and Jordan: stopped recently</h2>
+<p>
+  Three countries in the region dropped the clock change in the last decade, and they chose differently.
+  Turkey kept its summer time and has stayed on {offsetAt("Europe/Istanbul", JANUARY)} since 2016. Jordan and
+  Syria did the same in 2022, staying on {offsetAt("Asia/Amman", JANUARY)}. Iran went the other way: since
+  2022 it stays on its standard time, {offsetAt("Asia/Tehran", JANUARY)}, all year. The full list worldwide is
+  in <a href={hrefStopped}>countries that stopped daylight saving time</a>.
+</p>
+
+<h2 id="still-changing">Which countries in the region still change clocks?</h2>
+<p>
+  Israel, Lebanon, Palestine and Egypt still move their clocks forward in spring and back in autumn,
+  each on its own schedule. Cyprus, as an EU member, follows the European dates. These were the 2026
+  changes:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Country</th><th scope="col">Forward</th><th scope="col">Back</th></tr></thead>
+    <tbody>
+      {
+        changers.map((c) => (
+          <tr>
+            <th scope="row">{c.name}</th>
+            <td>{dayOf(c.forward?.before)}<span>{c.forward?.fromOffset} to {c.forward?.toOffset}</span></td>
+            <td>{dayOf(c.back?.before)}<span>{c.back?.fromOffset} to {c.back?.toOffset}</span></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>
+  Palestine sets its dates each year and sometimes announces them at short notice, so check close to
+  the date. Egypt brought daylight saving back in 2023 after several years without it.
+</p>
+<p>
+  Further south and east, Australia and New Zealand do use daylight saving, from October to April; see
+  <a href={hrefAustralia}>Australia's time zones, explained</a>. To see the current time and offset in
+  any of these countries, search it on the <a href={mainHref("/")}>world clock</a>, or see the full
+  worldwide list of <a href={mainHref("/daylight-saving/")}>countries that don't observe daylight saving time</a>.
+</p>

@@ -7,6 +7,9 @@ import DateLine from "../../components/blog/articles/DateLine.astro";
 import ChinaOneZone from "../../components/blog/articles/ChinaOneZone.astro";
 import UsIndia from "../../components/blog/articles/UsIndia.astro";
 import AustraliaZones from "../../components/blog/articles/AustraliaZones.astro";
+import CountriesStoppedDst from "../../components/blog/articles/CountriesStoppedDst.astro";
+import AsiaMiddleEastDst from "../../components/blog/articles/AsiaMiddleEastDst.astro";
+import TimeZoneAbbreviations from "../../components/blog/articles/TimeZoneAbbreviations.astro";
 
 const bodies = {
   "schedule-meetings-across-time-zones": ScheduleMeetings,
@@ -15,6 +18,9 @@ const bodies = {
   "why-china-has-one-time-zone": ChinaOneZone,
   "us-india-time-difference": UsIndia,
   "australia-time-zones": AustraliaZones,
+  "countries-that-stopped-daylight-saving-time": CountriesStoppedDst,
+  "daylight-saving-time-asia-middle-east": AsiaMiddleEastDst,
+  "time-zone-abbreviations": TimeZoneAbbreviations,
 } as const;
 
 export function getStaticPaths() {

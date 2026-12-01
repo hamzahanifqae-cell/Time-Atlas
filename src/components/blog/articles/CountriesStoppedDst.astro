@@ -1,0 +1,158 @@
+---
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefAsia = postHrefForSlug("daylight-saving-time-asia-middle-east");
+const hrefDst2026 = postHrefForSlug("daylight-saving-time-2026");
+const hrefAbbreviations = postHrefForSlug("time-zone-abbreviations");
+
+// Years are the last seasonal clock change, checked against the history in the IANA time zone
+// database. 2026 entries come from IANA releases 2026b–2026f.
+const recent = [
+  { place: "Morocco", last: "2026", now: "UTC+0 all year from 20 September 2026", kept: "Its pre-2018 standard time" },
+  { place: "Manitoba, Canada", last: "2026", now: "UTC−5 all year", kept: "Summer time" },
+  { place: "Northwest Territories, Canada", last: "2026", now: "UTC−6 all year", kept: "Summer time" },
+  { place: "Alberta, Canada", last: "2026", now: "UTC−6 all year", kept: "Summer time" },
+  { place: "British Columbia, Canada", last: "2026", now: "UTC−7 all year", kept: "Summer time" },
+  { place: "Paraguay", last: "2024", now: "UTC−3 all year", kept: "Summer time" },
+  { place: "Mexico (except some border cities)", last: "2022", now: "UTC−6 in Mexico City", kept: "Winter (standard) time" },
+  { place: "Iran", last: "2022", now: "UTC+3:30", kept: "Winter (standard) time" },
+  { place: "Jordan", last: "2022", now: "UTC+3", kept: "Summer time" },
+  { place: "Syria", last: "2022", now: "UTC+3", kept: "Summer time" },
+  { place: "Samoa", last: "2021", now: "UTC+13", kept: "Winter (standard) time" },
+  { place: "Fiji", last: "2021", now: "UTC+12", kept: "Winter (standard) time" },
+];
+const older = [
+  { place: "Brazil", last: "2019", now: "UTC−3 in São Paulo" },
+  { place: "Namibia", last: "2017", now: "UTC+2" },
+  { place: "Tonga", last: "2017", now: "UTC+13" },
+  { place: "Turkey", last: "2016", now: "UTC+3" },
+  { place: "Mongolia", last: "2016", now: "UTC+8 in Ulaanbaatar" },
+  { place: "Uruguay", last: "2015", now: "UTC−3" },
+  { place: "Azerbaijan", last: "2015", now: "UTC+4" },
+  { place: "Armenia", last: "2011", now: "UTC+4" },
+  { place: "Russia", last: "2011", now: "UTC+3 in Moscow" },
+  { place: "Belarus", last: "2011", now: "UTC+3" },
+  { place: "Argentina", last: "2009", now: "UTC−3" },
+  { place: "Pakistan", last: "2009", now: "UTC+5" },
+  { place: "Bangladesh", last: "2009", now: "UTC+6" },
+  { place: "Iraq", last: "2007", now: "UTC+3" },
+  { place: "Georgia", last: "2005", now: "UTC+4" },
+  { place: "Kazakhstan", last: "2004", now: "UTC+5" },
+  { place: "China", last: "1991", now: "UTC+8" },
+  { place: "South Korea", last: "1988", now: "UTC+9" },
+  { place: "Japan", last: "1951", now: "UTC+9" },
+];
+---
+
+<p>
+  Daylight saving time is slowly disappearing. Dozens of countries that once moved their clocks twice a
+  year have stopped, and 2026 alone added Morocco and four Canadian provinces and territories to the
+  list. Here is who stopped, when, and which time each one decided to keep.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short version</p>
+  <ul>
+    <li>Since 2020, Mexico, Iran, Jordan, Syria, Paraguay, Samoa, Fiji and Morocco have all stopped changing clocks.</li>
+    <li>In 2026, British Columbia, Alberta, the Northwest Territories and Manitoba kept summer time for good.</li>
+    <li>Earlier, Russia, Turkey, Brazil, Argentina, China and Japan all gave it up.</li>
+  </ul>
+</div>
+
+<h2 id="recent">Countries that stopped since 2020</h2>
+<p>
+  The pace has picked up in the last few years. "Last change" is the last year clocks moved for the
+  season. "Kept" says whether the country stayed on its summer time or its winter time for good.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Country or region</th><th scope="col">Last change</th><th scope="col">Clock now</th><th scope="col">Kept</th></tr></thead>
+    <tbody>
+      {recent.map((r) => <tr><th scope="row">{r.place}</th><td>{r.last}</td><td>{r.now}</td><td>{r.kept}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Mexico ended daylight saving in October 2022, but cities along the US border, such as Tijuana and
+  Ciudad Juárez, still change on the US dates so they stay in step with their neighbours. In Canada,
+  Ontario, Quebec and the Atlantic provinces still change clocks; Yukon stopped in 2020 and most of
+  Saskatchewan has not changed for decades.
+</p>
+
+<h2 id="earlier">Countries that stopped earlier</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Country</th><th scope="col">Last change</th><th scope="col">Clock now</th></tr></thead>
+    <tbody>
+      {older.map((r) => <tr><th scope="row">{r.place}</th><td>{r.last}</td><td>{r.now}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Some of these only tried it briefly. Japan used daylight saving from 1948 to 1951, during the
+  post-war occupation. China used it from 1986 to 1991. South Korea used it in 1987 and 1988, around
+  the Seoul Olympics. Pakistan and Bangladesh each tried it in 2009 to save electricity, and dropped
+  it after one or two summers.
+</p>
+
+<h2 id="summer-or-winter">Summer time or winter time?</h2>
+<p>
+  Stopping the clock change forces a choice: keep the summer clock, with lighter evenings, or the
+  winter clock, with lighter mornings. Countries have gone both ways.
+</p>
+<ul>
+  <li>
+    <strong>Kept summer time:</strong> Turkey, Jordan, Syria, Paraguay and the four Canadian provinces
+    and territories. Evenings stay light all year, but winter mornings are darker.
+  </li>
+  <li>
+    <strong>Kept winter time:</strong> Mexico, Iran, Brazil, Samoa and Fiji. The clock stays closer to
+    the sun's position, so mornings are lighter.
+  </li>
+  <li>
+    <strong>Something else:</strong> Morocco had used UTC+1 with a break to UTC+0 every Ramadan. It now
+    stays on UTC+0, which was its standard time before 2018.
+  </li>
+  <li>
+    <strong>Tried one, then switched:</strong> Russia kept summer time all year from 2011, found the dark
+    winter mornings unpopular, and moved back to permanent winter time in 2014.
+  </li>
+</ul>
+<p>
+  Sleep researchers generally favour permanent standard (winter) time, because it keeps clocks closest
+  to daylight. Many politicians and voters prefer permanent summer time for the lighter evenings. That
+  disagreement is a large part of why the debate in Europe and the United States has stalled.
+</p>
+
+<h2 id="why-stop">Why countries give it up</h2>
+<ul>
+  <li><strong>Small energy savings.</strong> Daylight saving was introduced to save fuel and electricity, but modern studies find little or no saving, as lighting is a smaller part of energy use.</li>
+  <li><strong>Health and sleep.</strong> The spring change costs an hour of sleep, and studies link the following days to more tiredness, accidents and heart problems.</li>
+  <li><strong>Confusion.</strong> Countries near the equator gain little daylight from it, and changing dates that differ from neighbours complicate travel and trade.</li>
+  <li><strong>Religious calendars.</strong> Morocco used to suspend summer time every Ramadan, which meant up to four clock changes a year.</li>
+</ul>
+
+<h2 id="came-back">Countries that came back</h2>
+<p>
+  Stopping isn't always final. Egypt dropped daylight saving in 2011, briefly used it again in 2014,
+  and brought it back in 2023; in 2026 its clocks moved forward on 24 April and back on 30 October.
+  Cuba is a different case: instead of falling back on 1 November 2026, it is staying on summer time
+  until November 2027.
+</p>
+
+<h2 id="still-changing">Where the debate continues</h2>
+<p>
+  The European Parliament voted in 2019 to end seasonal clock changes, but EU governments never agreed
+  on which time each country should keep, so the EU still changes clocks twice a year. In the United
+  States, many states have passed laws for permanent summer time, but they can only take effect if
+  Congress allows it; under current federal law a state may only opt out into permanent standard time,
+  as Hawaii and most of Arizona have.
+</p>
+<p>
+  For the full list of places that don't change clocks today, see
+  <a href={mainHref("/daylight-saving/")}>countries that don't observe daylight saving time</a>. For the
+  exact 2026 dates in countries that still change, see <a href={hrefDst2026}>daylight saving time 2026</a>,
+  and for Asia and the Middle East country by country, see
+  <a href={hrefAsia}>which countries in Asia use daylight saving</a>. Why "EST" and "EDT" are different,
+  and which one to write, is in <a href={hrefAbbreviations}>time zone abbreviations explained</a>.
+</p>

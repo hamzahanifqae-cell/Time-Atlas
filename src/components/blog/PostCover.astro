@@ -1,0 +1,200 @@
+---
+/**
+ * A small illustrated cover for each article, drawn in SVG so it is sharp at any size, loads
+ * nothing extra, and follows the light and dark themes (colours come from CSS variables).
+ */
+interface Props {
+  slug: string;
+  class?: string;
+}
+
+const { slug, class: className } = Astro.props;
+const id = `cover-${slug}`;
+---
+
+<svg class:list={["post-cover", className]} viewBox="0 0 400 220" role="presentation" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id={`${id}-glow`} cx="70%" cy="30%" r="80%">
+      <stop offset="0" stop-color="var(--cover-glow)" stop-opacity=".55" />
+      <stop offset="1" stop-color="var(--cover-glow)" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`${id}-night`} x1="0" x2="1">
+      <stop offset="0" stop-color="var(--cover-ink)" stop-opacity=".0" />
+      <stop offset="1" stop-color="var(--cover-ink)" stop-opacity=".35" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="var(--cover-bg)" />
+  <rect width="400" height="220" fill={`url(#${id}-glow)`} />
+  <g fill="var(--cover-dot)" opacity=".5">
+    <circle cx="24" cy="30" r="1.2" /><circle cx="70" cy="190" r="1" /><circle cx="360" cy="40" r="1.3" /><circle cx="330" cy="200" r="1" /><circle cx="120" cy="24" r="1" /><circle cx="250" cy="14" r="1.1" />
+  </g>
+
+  {
+    slug === "countries-that-stopped-daylight-saving-time" && (
+      <g>
+        <circle cx="200" cy="112" r="64" fill="var(--cover-panel)" stroke="var(--cover-line)" stroke-width="2" />
+        {Array.from({ length: 12 }, (_, i) => {
+          const a = (i * Math.PI) / 6;
+          return <line x1={200 + Math.sin(a) * 54} y1={112 - Math.cos(a) * 54} x2={200 + Math.sin(a) * 60} y2={112 - Math.cos(a) * 60} stroke="var(--cover-line)" stroke-width={i % 3 === 0 ? 3 : 1.5} stroke-linecap="round" />;
+        })}
+        <path d="M200 112V72M200 112l26 15" stroke="var(--cover-ink)" stroke-width="4" stroke-linecap="round" />
+        <circle cx="200" cy="112" r="5" fill="var(--cover-accent)" />
+        <path d="M118 70a92 92 0 0 1 40-30M282 154a92 92 0 0 1-40 30" stroke="var(--cover-accent)" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45" />
+        <path d="M110 64l8 6-9 4M290 160l-8-6 9-4" stroke="var(--cover-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".45" />
+        <line x1="104" y1="40" x2="296" y2="184" stroke="var(--cover-accent)" stroke-width="5" stroke-linecap="round" />
+        <text x="58" y="196" class="cover-label">+1h</text>
+        <text x="318" y="40" class="cover-label">−1h</text>
+      </g>
+    )
+  }
+
+  {
+    slug === "daylight-saving-time-asia-middle-east" && (
+      <g>
+        <circle cx="200" cy="250" r="190" fill="var(--cover-panel)" stroke="var(--cover-line)" stroke-width="2" />
+        <path d="M10 250a190 190 0 0 1 380 0" fill={`url(#${id}-night)`} />
+        {[
+          [86, 150, "UTC+3"],
+          [150, 118, "+4"],
+          [205, 106, "+5:30"],
+          [262, 112, "+8"],
+          [318, 138, "+9"],
+        ].map(([x, y, label]) => (
+          <g>
+            <circle cx={x} cy={y} r="5" fill="var(--cover-accent)" />
+            <text x={x} y={Number(y) - 12} text-anchor="middle" class="cover-label">{label}</text>
+          </g>
+        ))}
+        <circle cx="330" cy="48" r="18" fill="var(--cover-accent)" opacity=".9" />
+        {Array.from({ length: 8 }, (_, i) => {
+          const a = (i * Math.PI) / 4;
+          return <line x1={330 + Math.cos(a) * 25} y1={48 + Math.sin(a) * 25} x2={330 + Math.cos(a) * 32} y2={48 + Math.sin(a) * 32} stroke="var(--cover-accent)" stroke-width="2.5" stroke-linecap="round" />;
+        })}
+      </g>
+    )
+  }
+
+  {
+    slug === "time-zone-abbreviations" && (
+      <g>
+        {[
+          [48, 52, "EST", false], [148, 52, "EDT", true], [248, 52, "PST", false],
+          [98, 104, "GMT", false], [198, 104, "BST", true], [298, 104, "CET", false],
+          [48, 156, "AEST", false], [158, 156, "AEDT", true], [268, 156, "UTC", false],
+        ].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "schedule-meetings-across-time-zones" && (
+      <g>
+        {[0, 1].map((row) => (
+          <g>
+            <text x="34" y={88 + row * 64} class="cover-label">{row === 0 ? "London" : "New York"}</text>
+            {Array.from({ length: 12 }, (_, i) => {
+              const x = 108 + i * 22;
+              const work = row === 0 ? i >= 1 && i <= 8 : i >= 6;
+              const both = i >= 6 && i <= 8;
+              return <rect x={x} y={70 + row * 64} width="18" height="26" rx="5" fill={both ? "var(--cover-accent)" : work ? "var(--cover-line)" : "var(--cover-panel)"} opacity={both ? 1 : work ? 0.55 : 1} />;
+            })}
+          </g>
+        ))}
+        <rect x="236" y="58" width="70" height="114" rx="10" fill="none" stroke="var(--cover-accent)" stroke-width="2.5" stroke-dasharray="6 5" />
+        <text x="271" y="196" text-anchor="middle" class="cover-label">shared hours</text>
+      </g>
+    )
+  }
+
+  {
+    slug === "daylight-saving-time-2026" && (
+      <g>
+        <rect x="96" y="40" width="208" height="150" rx="16" fill="var(--cover-panel)" stroke="var(--cover-line)" stroke-width="2" />
+        <rect x="96" y="40" width="208" height="36" rx="16" fill="var(--cover-accent)" />
+        <rect x="96" y="60" width="208" height="16" fill="var(--cover-accent)" />
+        <text x="200" y="64" text-anchor="middle" class="cover-tag is-on">2026</text>
+        {Array.from({ length: 21 }, (_, i) => (
+          <rect x={114 + (i % 7) * 26} y={88 + Math.floor(i / 7) * 30} width="18" height="18" rx="4" fill={i === 9 ? "var(--cover-accent)" : "var(--cover-line)"} opacity={i === 9 ? 1 : 0.35} />
+        ))}
+        <path d="M44 120h34m0 0-10-10m10 10-10 10" stroke="var(--cover-accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M356 120h-34m0 0 10-10m-10 10 10 10" stroke="var(--cover-line)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+    )
+  }
+
+  {
+    slug === "international-date-line" && (
+      <g>
+        <circle cx="200" cy="110" r="84" fill="var(--cover-panel)" stroke="var(--cover-line)" stroke-width="2" />
+        <ellipse cx="200" cy="110" rx="84" ry="30" fill="none" stroke="var(--cover-line)" stroke-width="1" opacity=".5" />
+        <ellipse cx="200" cy="110" rx="34" ry="84" fill="none" stroke="var(--cover-line)" stroke-width="1" opacity=".5" />
+        <path d="M204 26l-6 26 12 16-14 22 10 20-12 24 10 18-6 20" fill="none" stroke="var(--cover-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="140" y="116" text-anchor="middle" class="cover-tag">MON</text>
+        <text x="262" y="116" text-anchor="middle" class="cover-tag">TUE</text>
+      </g>
+    )
+  }
+
+  {
+    slug === "why-china-has-one-time-zone" && (
+      <g>
+        <rect x="40" y="118" width="320" height="56" rx="12" fill="var(--cover-panel)" stroke="var(--cover-line)" stroke-width="2" />
+        {Array.from({ length: 5 }, (_, i) => (
+          <line x1={104 + i * 64} y1="118" x2={104 + i * 64} y2="174" stroke="var(--cover-line)" stroke-width="1" stroke-dasharray="4 4" opacity=".6" />
+        ))}
+        <text x="200" y="152" text-anchor="middle" class="cover-tag">UTC+8 everywhere</text>
+        {[70, 134, 198, 262, 326].map((x, i) => (
+          <circle cx={x} cy={96 - (4 - i) * 12} r="9" fill="var(--cover-accent)" opacity={0.35 + i * 0.16} />
+        ))}
+        <path d="M60 104q140-80 280-60" fill="none" stroke="var(--cover-accent)" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6" />
+      </g>
+    )
+  }
+
+  {
+    slug === "us-india-time-difference" && (
+      <g>
+        {[
+          [120, "New York", "8:00"],
+          [280, "India", "18:30"],
+        ].map(([x, label, time]) => (
+          <g>
+            <circle cx={x} cy="104" r="50" fill="var(--cover-panel)" stroke="var(--cover-line)" stroke-width="2" />
+            <text x={x} y="112" text-anchor="middle" class="cover-time">{time}</text>
+            <text x={x} y="180" text-anchor="middle" class="cover-label">{label}</text>
+          </g>
+        ))}
+        <path d="M176 104h48" stroke="var(--cover-accent)" stroke-width="3" stroke-linecap="round" />
+        <path d="M214 94l10 10-10 10" stroke="var(--cover-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <rect x="166" y="28" width="68" height="28" rx="14" fill="var(--cover-accent)" />
+        <text x="200" y="47" text-anchor="middle" class="cover-tag is-on">+10:30</text>
+      </g>
+    )
+  }
+
+  {
+    slug === "australia-time-zones" && (
+      <g>
+        {[
+          [52, "UTC+8", "Perth"],
+          [124, "+9:30", "Darwin"],
+          [196, "+10:30", "Adelaide"],
+          [268, "+10", "Brisbane"],
+          [340, "+11", "Sydney"],
+        ].map(([x, offset, city], i) => (
+          <g>
+            <rect x={Number(x) - 32} y={70 + (i === 4 ? -10 : 0)} width="64" height={i === 4 ? 104 : 94} rx="10" fill={i === 4 ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" opacity={i === 4 ? 1 : 0.95} />
+            <text x={x} y="118" text-anchor="middle" class:list={["cover-tag", { "is-on": i === 4 }]}>{offset}</text>
+            <text x={x} y="196" text-anchor="middle" class="cover-label">{city}</text>
+          </g>
+        ))}
+        <text x="200" y="44" text-anchor="middle" class="cover-label">January</text>
+      </g>
+    )
+  }
+</svg>
