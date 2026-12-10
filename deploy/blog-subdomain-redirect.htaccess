@@ -1,4 +1,6 @@
 # Upload as .htaccess to the blog.time-atlas.online document root (replace everything there).
 # The blog moved back to the main site; every old subdomain URL 301-redirects to /blog/.
 RewriteEngine On
+# Site files go to the main site's own copies, not to /blog/ paths that don't exist.
+RewriteRule ^(robots\.txt|ads\.txt|sitemap-index\.xml|sitemap-0\.xml)$ https://time-atlas.online/$1 [L,R=301]
 RewriteRule ^(.*)$ https://time-atlas.online/blog/$1 [L,R=301]

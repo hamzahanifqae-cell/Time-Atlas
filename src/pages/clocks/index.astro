@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
 import PageHero from "../../components/layout/PageHero.astro";
 import WorldClocksBrowser from "../../components/clocks/WorldClocksBrowser.tsx";
-import { placePath, placeTitle, places } from "../../lib/seo/places";
+import { placePath, places } from "../../lib/seo/places";
 import countries from "../../../public/data/countries.json";
 import coverageStats from "../../../public/data/coverage-stats.json";
 
@@ -14,9 +14,38 @@ import coverageStats from "../../../public/data/coverage-stats.json";
 const numberFormat = new Intl.NumberFormat("en-US");
 const cityCount = numberFormat.format(coverageStats.cities);
 const countryCount = numberFormat.format(coverageStats.countries);
+// IANA lists many zone IDs that show the same clock (Argentina has 12 IDs but one time). Count the
+// times a visitor would actually see: distinct January/July offset pairs across a country's zones.
+const JAN = Date.UTC(2026, 0, 15, 12);
+const JUL = Date.UTC(2026, 6, 15, 12);
+const offsetMinutes = (zone: string, ms: number) => {
+  const label =
+    new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "shortOffset" })
+      .formatToParts(new Date(ms))
+      .find((part) => part.type === "timeZoneName")?.value ?? "GMT";
+  const m = label.match(/GMT([+-])(\d+)(?::(\d+))?/);
+  return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0)) : 0;
+};
+const utc = (minutes: number) => {
+  if (minutes === 0) return "UTC";
+  const h = Math.floor(Math.abs(minutes) / 60);
+  const mm = Math.abs(minutes) % 60;
+  return `UTC${minutes < 0 ? "−" : "+"}${h}${mm ? `:${String(mm).padStart(2, "0")}` : ""}`;
+};
 const multiZoneCountries = countries
-  .filter((country) => country.multiZone && country.cityCount > 0)
-  .sort((a, b) => b.timezones.length - a.timezones.length || a.name.localeCompare(b.name));
+  .filter((country) => country.cityCount > 0)
+  .map((country) => {
+    const pairs = new Set(country.timezones.map((z) => `${offsetMinutes(z, JAN)}/${offsetMinutes(z, JUL)}`));
+    const winter = country.timezones.map((z) => offsetMinutes(z, JAN));
+    return {
+      code: country.code,
+      name: country.name,
+      times: pairs.size,
+      range: `${utc(Math.min(...winter))} to ${utc(Math.max(...winter))}`,
+    };
+  })
+  .filter((country) => country.times > 1)
+  .sort((a, b) => b.times - a.times || a.name.localeCompare(b.name));
 
 const related = [
   { href: "/#explorer-heading", title: "Time explorer", text: "Every clock on a chosen date" },
@@ -42,23 +71,36 @@ const related = [
 
     <div class="page-stack mt-10">
       <section class="page-card" aria-labelledby="index-coverage">
-        <h2 id="index-coverage">What this index covers</h2>
+        <h2 id="index-coverage">What's on this page</h2>
         <div class="page-stats">
           <div class="page-stat"><strong>{countryCount}</strong><span>countries and territories</span></div>
-          <div class="page-stat"><strong>{cityCount}</strong><span>cities</span></div>
-          <div class="page-stat"><strong>{multiZoneCountries.length}</strong><span>countries with more than one zone</span></div>
+          <div class="page-stat"><strong>{cityCount}</strong><span>cities with a live clock</span></div>
+          <div class="page-stat"><strong>{multiZoneCountries.length}</strong><span>countries with more than one time</span></div>
         </div>
-        <p class="mt-5">
-          Offsets come from the IANA zone for each place, and the
-          <a href="/guide/#coverage">coverage notes</a> explain which cities are included. Some
-          countries with several zones share an offset and some do not, so pick the city rather than
-          the country:
+        <p class="mt-5 text-sm text-paper-400">
+          Every clock uses the official time-zone rules for that city, including daylight saving.
+          <a href="/guide/#coverage">Which cities are included?</a>
         </p>
-        <ul class="page-chips">
+      </section>
+
+      <section class="page-card" aria-labelledby="multi-time">
+        <h2 id="multi-time">Countries with more than one time</h2>
+        <p>
+          In these countries the time depends on where you are. Pick a country to see each of its times
+          and the cities on them.
+        </p>
+        <ul class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {
             multiZoneCountries.map((country) => (
               <li>
-                {country.name} <small>{country.timezones.length} zones</small>
+                <a
+                  href={`/clocks/?country=${country.code}#browse`}
+                  class="flex h-full flex-col rounded-xl border border-navy-700 bg-navy-900/40 px-4 py-3 no-underline transition hover:border-paper-600"
+                >
+                  <span class="font-semibold text-paper-100">{country.name}</span>
+                  <span class="mt-0.5 text-sm text-paper-400">{country.times} different times</span>
+                  <span class="mt-1 text-xs text-paper-600">{country.range} in winter</span>
+                </a>
               </li>
             ))
           }
@@ -67,9 +109,27 @@ const related = [
 
       <section class="page-card" aria-labelledby="city-guides">
         <h2 id="city-guides">City time guides</h2>
-        <p>These pages explain the zone, the offset through the year, and an example meeting time.</p>
-        <ul class="page-chips">
-          {places.map((place) => <li><a href={placePath(place)}>{placeTitle(place)}</a></li>)}
+        <p>
+          Short guides to how time works in major cities: their time zone, when the clocks change, and
+          a sample meeting time.
+        </p>
+        <ul class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            places.map((place) => (
+              <li>
+                <a
+                  href={placePath(place)}
+                  class="flex h-full items-center justify-between gap-3 rounded-xl border border-navy-700 bg-navy-900/40 px-4 py-3 no-underline transition hover:border-paper-600"
+                >
+                  <span class="min-w-0">
+                    <span class="block truncate font-semibold text-paper-100">{place.name}</span>
+                    <span class="block truncate text-xs text-paper-600">{place.regionLabel.split(", ").slice(1).join(", ") || place.regionLabel}</span>
+                  </span>
+                  <span class="text-paper-600" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </section>
 

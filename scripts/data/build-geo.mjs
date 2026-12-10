@@ -23,6 +23,9 @@ import { RAW_DIR, GENERATED_DIR } from "./lib/paths.mjs";
 import path from "node:path";
 
 const POP_THRESHOLD = 50_000;
+// Small countries fall almost entirely under the threshold, which left many showing only their
+// capital. Every country also gets its largest towns, up to this many, from cities15000.
+const MIN_CITIES_PER_COUNTRY = 8;
 const MAX_ALIASES = 5;
 
 // A tiny number of GeoNames rows carry a timezone from the wrong country's zone because
@@ -196,6 +199,25 @@ async function main() {
   const selected = new Map();
   for (const city of allCities) {
     if (city.pop >= POP_THRESHOLD || city.cap) selected.set(city.id, city);
+  }
+
+  // Guarantee every country its largest towns (up to MIN_CITIES_PER_COUNTRY), even below the threshold.
+  const allByCountry = new Map();
+  for (const city of allCities) {
+    if (!allByCountry.has(city.country)) allByCountry.set(city.country, []);
+    allByCountry.get(city.country).push(city);
+  }
+  for (const list of allByCountry.values()) {
+    list.sort((a, b) => b.pop - a.pop);
+    const have = list.filter((c) => selected.has(c.id)).length;
+    let need = MIN_CITIES_PER_COUNTRY - have;
+    for (const c of list) {
+      if (need <= 0) break;
+      if (!selected.has(c.id)) {
+        selected.set(c.id, c);
+        need--;
+      }
+    }
   }
 
   // Guarantee a representative city for every (country, timezone) pair that occurs.

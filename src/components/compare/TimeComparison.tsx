@@ -5,7 +5,7 @@ import { $preferences } from "../../stores/preferences";
 import { $selection } from "../../stores/location";
 import { getClockParts } from "../../lib/time/format";
 import { formatOffsetLabel, getOffsetDifferenceMinutes } from "../../lib/time/offset";
-import { dayShift, formatGapLength, formatHour, hourRows } from "../../lib/time/compare";
+import { dayShift, formatGapLength } from "../../lib/time/compare";
 import { safeGet, safeSet } from "../../lib/storage/safeStorage";
 import SearchCombobox from "../search/SearchCombobox";
 import type { City } from "../../lib/geo/types";
@@ -91,7 +91,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
     safeSet(STORAGE_KEY, JSON.stringify({ base: base.cityId, other: other.cityId }));
   }, [base, other]);
 
-  const rows = useMemo(() => (other ? hourRows(base.tz, other.tz, instant) : []), [base.tz, other?.tz, instant]);
   if (!other) return null;
 
   const diff = getOffsetDifferenceMinutes(base.tz, other.tz, instant);
@@ -99,7 +98,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
   const baseParts = getClockParts(base.tz, instant, hour12);
   const otherParts = getClockParts(other.tz, instant, hour12);
   const baseName = base.cityId === null ? "your time" : base.label;
-  const currentHourStart = rows.reduce((found, row) => (row.instant <= instant ? row.instant : found), rows[0]?.instant ?? 0);
 
   const sentence =
     Math.round(diff) === 0
@@ -159,25 +157,6 @@ export default function TimeComparison({ citiesById }: TimeComparisonProps) {
         {sentence}
         {daySentence}
       </p>
-
-      <ol className="compare-hours mt-4" aria-label={`Hour by hour, ${base.label} and ${other.label}`}>
-        {rows.map((row) => {
-          const both = row.baseWorking && row.otherWorking;
-          const one = row.baseWorking || row.otherWorking;
-          return (
-            <li
-              key={row.instant}
-              className={`compare-hour ${both ? "is-both" : one ? "is-one" : ""} ${row.instant === currentHourStart ? "is-now" : ""}`}
-              aria-current={row.instant === currentHourStart ? "time" : undefined}
-            >
-              <span className="tabular text-paper-100">{formatHour(row.baseHour, 0, hour12)}</span>
-              <span className="tabular text-paper-400">
-                {formatHour(row.otherHour, row.otherMinute, hour12)}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
     </section>
   );
 }

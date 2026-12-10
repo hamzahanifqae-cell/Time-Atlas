@@ -3,12 +3,13 @@ import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
 import PageHero from "../../components/layout/PageHero.astro";
 import { siteOrigin } from "../../config/site";
+import TimeDifferenceTool from "../../components/compare/TimeDifferenceTool.tsx";
 import { placePath, places } from "../../lib/seo/places";
 import { gapSentence, newYorkEveningInTokyo, SAMPLE_DATES } from "../../lib/seo/zoneSamples";
 
 const title = "Time Difference Between Cities";
 const description =
-  "Compare up to six cities on one world clock. See how daylight saving changes the hour gap, and when the date has already changed in the later city.";
+  "Find the time difference between any two cities: live clocks, the hour gap, and whether it is already tomorrow. Daylight saving included.";
 const canonical = new URL("/time-difference/", siteOrigin).toString();
 
 const londonNewYork = SAMPLE_DATES.map((date) => ({
@@ -25,7 +26,7 @@ const faqs = [
   {
     question: "How do I see the time difference between two cities?",
     answer:
-      "Search each city on the world clock and add it to Compare cities. The tray holds up to six cities in this browser. The clocks stay on one shared instant, so the gap includes daylight saving when that zone is observing it.",
+      "Pick two cities in the calculator at the top of this page. It shows both clocks, how many hours apart they are, whether one is already on the next day, and the office hours they share. Daylight saving is included automatically.",
   },
   {
     question: "Why does the hour gap change for a few weeks?",
@@ -35,7 +36,7 @@ const faqs = [
   {
     question: "What if it is already the next day in one city?",
     answer:
-      "A large eastward gap crosses midnight. On 15 January 2026, 22:00 in New York is already the next calendar date in Tokyo. Compare cities shows both clocks for the same instant, including that date change.",
+      "A large eastward gap crosses midnight. On 15 January 2026, 22:00 in New York is already the next day in Tokyo. The calculator shows both clocks for the same moment and marks the date change.",
   },
 ];
 
@@ -63,51 +64,22 @@ const structuredData = {
 <Layout title={title} description={description} structuredData={structuredData}>
   <div class="page-shell">
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Time difference", href: "/time-difference/" }]} />
-    <PageHero eyebrow="TIME DIFFERENCE" title="Time difference between cities." accent="One instant, every clock.">
-      TimeAtlas compares cities on one shared instant, so the gap always includes daylight saving and
-      any date change. There is no separate page for every pair of cities; those would repeat the same
-      clock with the names swapped.
+    <PageHero eyebrow="TIME DIFFERENCE" title="Time difference between cities." accent="Any two places, right now.">
+      Pick two cities to see both clocks and how many hours apart they are. Daylight saving and date
+      changes are included.
     </PageHero>
 
     <div class="page-stack">
-      <section class="page-card" aria-labelledby="compare-cities">
-        <p class="page-kicker">Step 1</p>
-        <h2 id="compare-cities">Compare cities</h2>
-        <p>
-          On the <a href="/">world clock</a>, search a city, then add it under Compare cities. You can
-          save up to six cities. The list stays in this browser only. It is not a public address, and
-          adding a city does not create a new page for search engines. The same tray is on
-          <a href="/clocks/">world clocks by country</a>.
-        </p>
-        <p>
-          Each clock uses the IANA time zone for that place and your device's time. The offset is the
-          one in effect at that instant, including daylight saving. It is not a fixed number of hours
-          stored for the city.
-        </p>
-        <a class="page-button" href="/">Open the world clock <span aria-hidden="true">→</span></a>
-      </section>
-
-      <section class="page-card" aria-labelledby="pick-a-date">
-        <p class="page-kicker">Step 2</p>
-        <h2 id="pick-a-date">Pick a date without guessing the offset</h2>
-        <p>
-          Time explorer, on the same page, sets a date and a time of day in UTC. Every saved clock then
-          shows that one instant. UTC is used on purpose: during a daylight-saving change, a local time
-          such as 1:30 can happen twice or not at all. Choosing the instant in UTC avoids that
-          ambiguity. Return to now puts the clocks back on your device's current time.
-        </p>
-        <p>
-          The explorer does not put the date into the web address. A shared meeting plan is not a
-          separate indexable URL.
-        </p>
+      <section aria-label="Time difference calculator">
+        <TimeDifferenceTool client:load />
       </section>
 
       <section class="page-card" aria-labelledby="dst-gap">
-        <h2 id="dst-gap">When daylight saving changes the gap</h2>
+        <h2 id="dst-gap">Why the gap changes during the year</h2>
         <p>
-          London and New York both observe daylight saving, but not on the same weekend. In 2026 the
-          United States moves in early March and the United Kingdom moves at the end of March.
-          Mid-January and mid-July are not those transition weeks. Mid-March is.
+          Countries that use daylight saving don't all change their clocks on the same day. The US moves
+          in early March, the UK at the end of March, so for a few weeks London and New York are an hour
+          closer than usual:
         </p>
         <ul class="page-tiles">
           {
@@ -123,19 +95,19 @@ const structuredData = {
             })
           }
         </ul>
-        <p class="mt-5">
-          The hours come from Europe/London and America/New_York at 12:00 UTC on each date. Search both
-          cities and set Time explorer to the week you are planning if the meeting falls near a clock
-          change. <a href="/time/london/">Time in London, England</a> and
-          <a href="/time/new-york/">time in New York City</a> explain each zone.
-          <a href="/daylight-saving/">Which countries don't observe daylight saving</a> lists places that
-          never make this shift.
+        <p class="mt-5 text-sm text-paper-400">
+          The calculator always uses today's rules, so it shows the right gap on any date. See
+          <a href="/blog/uk-us-time-difference/">the UK and US time difference</a> for the exact weeks, or
+          <a href="/daylight-saving/">countries that don't change their clocks</a>.
         </p>
       </section>
 
       <section class="page-card" aria-labelledby="date-changes">
-        <h2 id="date-changes">When the date changes</h2>
-        <p>Tokyo does not observe daylight saving, so its gap with New York changes only when New York does.</p>
+        <h2 id="date-changes">When it's already tomorrow</h2>
+        <p>
+          Far-apart cities are often on different dates. Tokyo doesn't use daylight saving, so its gap with
+          New York only changes when New York's clocks change:
+        </p>
         <ul class="page-tiles">
           {
             newYorkTokyo.map((row) => {
@@ -150,21 +122,34 @@ const structuredData = {
           }
         </ul>
         <p class="page-callout">
-          {`Date rollover is separate from that hour count. At `}<strong>{evening.newYork}</strong>{` in New York, it is `}<strong>{evening.tokyo}</strong>{` in Tokyo. ${
-            evening.nextCalendarDate ? "Those are different calendar dates." : "Those fall on the same calendar date."
-          } That example is 22:00 in America/New_York on 15 January 2026, not the live time. `}
-          <a href="/time/tokyo/">Time in Tokyo</a>{" uses Asia/Tokyo."}
+          For example, <strong>{evening.newYork}</strong> in New York is <strong>{evening.tokyo}</strong> in
+          Tokyo{evening.nextCalendarDate ? ": already the next day." : "."}
         </p>
       </section>
 
       <section class="page-card" aria-labelledby="city-pages">
-        <h2 id="city-pages">City pages that are actually different</h2>
+        <h2 id="city-pages">City time guides</h2>
         <p>
-          A handful of cities have their own page because the rule is different: a half-hour offset, no
-          daylight saving, a southern-hemisphere summer, or a name that belongs to more than one place.
+          Short guides to how time works in major cities: their time zone, when the clocks change, and a
+          sample meeting time.
         </p>
-        <ul class="page-chips">
-          {places.map((place) => <li><a href={placePath(place)}>Time in {place.regionLabel}</a></li>)}
+        <ul class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            places.map((place) => (
+              <li>
+                <a
+                  href={placePath(place)}
+                  class="flex h-full items-center justify-between gap-3 rounded-xl border border-navy-700 bg-navy-900/40 px-4 py-3 no-underline transition hover:border-paper-600"
+                >
+                  <span class="min-w-0">
+                    <span class="block truncate font-semibold text-paper-100">{place.name}</span>
+                    <span class="block truncate text-xs text-paper-600">{place.regionLabel.split(", ").slice(1).join(", ") || place.regionLabel}</span>
+                  </span>
+                  <span class="text-paper-600" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </section>
 
