@@ -10,6 +10,11 @@ import AustraliaZones from "../../components/blog/articles/AustraliaZones.astro"
 import CountriesStoppedDst from "../../components/blog/articles/CountriesStoppedDst.astro";
 import AsiaMiddleEastDst from "../../components/blog/articles/AsiaMiddleEastDst.astro";
 import TimeZoneAbbreviations from "../../components/blog/articles/TimeZoneAbbreviations.astro";
+import PakistanTimeZone from "../../components/blog/articles/PakistanTimeZone.astro";
+import UkUsTimeDifference from "../../components/blog/articles/UkUsTimeDifference.astro";
+import UtcVsGmt from "../../components/blog/articles/UtcVsGmt.astro";
+import UsTimeZones from "../../components/blog/articles/UsTimeZones.astro";
+import EuropeTimeZones from "../../components/blog/articles/EuropeTimeZones.astro";
 
 const bodies = {
   "schedule-meetings-across-time-zones": ScheduleMeetings,
@@ -21,6 +26,11 @@ const bodies = {
   "countries-that-stopped-daylight-saving-time": CountriesStoppedDst,
   "daylight-saving-time-asia-middle-east": AsiaMiddleEastDst,
   "time-zone-abbreviations": TimeZoneAbbreviations,
+  "pakistan-time-zone": PakistanTimeZone,
+  "uk-us-time-difference": UkUsTimeDifference,
+  "utc-vs-gmt": UtcVsGmt,
+  "us-time-zones": UsTimeZones,
+  "europe-time-zones": EuropeTimeZones,
 } as const;
 
 export function getStaticPaths() {
@@ -29,6 +39,9 @@ export function getStaticPaths() {
 
 const post = postBySlug(Astro.params.slug!)!;
 const Body = bodies[post.slug as keyof typeof bodies];
+if (!Body) {
+  throw new Error(`No article body mapped for slug: ${post.slug}`);
+}
 ---
 
 <ArticleLayout post={post}>

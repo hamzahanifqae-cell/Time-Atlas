@@ -1,27 +1,29 @@
-// Copy the blog-specific Apache rules into dist-blog after `astro build`.
-// The apex public/.htaccess must not be used on blog.time-atlas.online.
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+// Prepare the blog subdomain docroot as a permanent redirect to /blog/ on the apex site.
+// The blog content now lives on https://time-atlas.online/blog/.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const src = join(root, "deploy", "blog.htaccess");
-const dest = join(root, "dist-blog", ".htaccess");
+const src = join(root, "deploy", "blog-subdomain-redirect.htaccess");
+const destDir = join(root, "dist-blog");
+const dest = join(destDir, ".htaccess");
 
 export function writeBlogHtaccess() {
   if (!existsSync(src)) {
     throw new Error(`Missing ${src}`);
   }
-  mkdirSync(dirname(dest), { recursive: true });
+  mkdirSync(destDir, { recursive: true });
   copyFileSync(src, dest);
   const body = readFileSync(dest, "utf8");
-  if (!body.includes("blog.time-atlas.online")) {
-    throw new Error(`${dest} is missing blog.time-atlas.online host rules`);
+  if (!body.includes("https://time-atlas.online/blog/")) {
+    throw new Error(`${dest} is missing the apex /blog/ redirect`);
   }
-  // Apex-only canonicalize must never remain on the blog artifact.
-  if (/RewriteCond %\{HTTP_HOST\} !\^time-atlas\\.online\$/m.test(body)) {
-    throw new Error(`${dest} still contains apex host rewrite rules`);
-  }
+  // Tiny placeholder so the folder is clearly a redirect-only deploy artifact.
+  writeFileSync(
+    join(destDir, "index.html"),
+    "<!doctype html><title>Moved</title><p>The TimeAtlas blog is at <a href=\"https://time-atlas.online/blog/\">time-atlas.online/blog/</a>.</p>\n",
+  );
   console.log(`Wrote ${dest}`);
 }
 
