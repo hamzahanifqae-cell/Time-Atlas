@@ -19,22 +19,9 @@ describe("blog posts", () => {
     }
   });
 
-  it("uses absolute blog URLs from the main site build", () => {
+  it("uses /blog/ paths on the main site", () => {
     const post = posts[0]!;
-    expect(postPath(post)).toBe(`/${post.slug}/`);
-    expect(postHref(post)).toBe(`${BLOG_ORIGIN}/${post.slug}/`);
+    expect(postPath(post)).toBe(`/blog/${post.slug}/`);
+    expect(postHref(post)).toBe(`/blog/${post.slug}/`);
   });
 });
-
-describe("blog post hrefs on the blog host", () => {
-  it("uses root-relative paths when PUBLIC_SITE_KIND=blog", async () => {
-    vi.stubEnv("PUBLIC_SITE_KIND", "blog");
-    vi.resetModules();
-    const { postHref: blogPostHref, posts: blogPosts } = await import("../src/lib/blog/posts");
-    const post = blogPosts[0]!;
-    expect(blogPostHref(post)).toBe(`/${post.slug}/`);
-    vi.unstubAllEnvs();
-    vi.resetModules();
-  });
-});
-

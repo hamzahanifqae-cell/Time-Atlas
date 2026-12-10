@@ -1,0 +1,46 @@
+---
+import ArticleLayout from "../../components/blog/ArticleLayout.astro";
+import { postBySlug, posts } from "../../lib/blog/posts";
+import ScheduleMeetings from "../../components/blog/articles/ScheduleMeetings.astro";
+import DaylightSaving2026 from "../../components/blog/articles/DaylightSaving2026.astro";
+import DateLine from "../../components/blog/articles/DateLine.astro";
+import ChinaOneZone from "../../components/blog/articles/ChinaOneZone.astro";
+import UsIndia from "../../components/blog/articles/UsIndia.astro";
+import AustraliaZones from "../../components/blog/articles/AustraliaZones.astro";
+import CountriesStoppedDst from "../../components/blog/articles/CountriesStoppedDst.astro";
+import AsiaMiddleEastDst from "../../components/blog/articles/AsiaMiddleEastDst.astro";
+import TimeZoneAbbreviations from "../../components/blog/articles/TimeZoneAbbreviations.astro";
+import PakistanTimeZone from "../../components/blog/articles/PakistanTimeZone.astro";
+import UkUsTimeDifference from "../../components/blog/articles/UkUsTimeDifference.astro";
+import UtcVsGmt from "../../components/blog/articles/UtcVsGmt.astro";
+import UsTimeZones from "../../components/blog/articles/UsTimeZones.astro";
+import EuropeTimeZones from "../../components/blog/articles/EuropeTimeZones.astro";
+
+const bodies = {
+  "schedule-meetings-across-time-zones": ScheduleMeetings,
+  "daylight-saving-time-2026": DaylightSaving2026,
+  "international-date-line": DateLine,
+  "why-china-has-one-time-zone": ChinaOneZone,
+  "us-india-time-difference": UsIndia,
+  "australia-time-zones": AustraliaZones,
+  "countries-that-stopped-daylight-saving-time": CountriesStoppedDst,
+  "daylight-saving-time-asia-middle-east": AsiaMiddleEastDst,
+  "time-zone-abbreviations": TimeZoneAbbreviations,
+  "pakistan-time-zone": PakistanTimeZone,
+  "uk-us-time-difference": UkUsTimeDifference,
+  "utc-vs-gmt": UtcVsGmt,
+  "us-time-zones": UsTimeZones,
+  "europe-time-zones": EuropeTimeZones,
+} as const;
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const post = postBySlug(Astro.params.slug!)!;
+const Body = bodies[post.slug as keyof typeof bodies];
+---
+
+<ArticleLayout post={post}>
+  <Body />
+</ArticleLayout>

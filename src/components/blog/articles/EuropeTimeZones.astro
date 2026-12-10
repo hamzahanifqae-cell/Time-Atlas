@@ -1,0 +1,88 @@
+---
+import { JANUARY, JULY, clockChanges, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
+const hrefUtc = postHrefForSlug("utc-vs-gmt");
+const hrefDst = postHrefForSlug("daylight-saving-time-2026");
+
+const zones = [
+  { name: "Western European Time / GMT", zone: "Europe/Lisbon", where: "UK, Ireland, Portugal, Canary Islands" },
+  { name: "Central European Time", zone: "Europe/Paris", where: "France, Germany, Spain, Italy, Poland, the Netherlands, Sweden, Norway and most of the EU" },
+  { name: "Eastern European Time", zone: "Europe/Athens", where: "Greece, Finland, Romania, Bulgaria, the Baltic states, Ukraine, Cyprus" },
+  { name: "Moscow / Turkey time", zone: "Europe/Moscow", where: "Moscow, Belarus, Turkey" },
+].map((z) => ({ ...z, jan: offsetAt(z.zone, JANUARY), jul: offsetAt(z.zone, JULY) }));
+
+const [forward, back] = clockChanges("Europe/Paris", 2026);
+const dayOf = (t: string) => t.split(", ")[0];
+---
+
+<p>
+  Most of Europe runs on three time zones, one hour apart: Western European Time in the UK, Ireland and
+  Portugal; Central European Time across most of the continent; and Eastern European Time from Greece and
+  Finland to Ukraine. Russia west of the Urals, Belarus and Turkey sit one hour further east and do not
+  change their clocks.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Western ({offsetAt("Europe/Lisbon", JANUARY)}), Central ({offsetAt("Europe/Paris", JANUARY)}) and Eastern ({offsetAt("Europe/Athens", JANUARY)}) European Time in winter.</li>
+    <li>The whole EU, the UK and Norway change clocks at the same instant: {dayOf(forward.before)} and {dayOf(back.before)} in 2026.</li>
+    <li>Iceland, Belarus, Russia and Turkey keep the same time all year.</li>
+  </ul>
+</div>
+
+<h2 id="zones">Europe's time zones in winter and summer</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Zone</th><th scope="col">Winter</th><th scope="col">Summer</th></tr></thead>
+    <tbody>
+      {zones.map((z) => <tr><th scope="row">{z.name}<span>{z.where}</span></th><td>{z.jan}</td><td>{z.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  In summer the names change: Central European Time becomes Central European Summer Time (CEST), and the
+  UK moves from GMT to British Summer Time. The <a href={hrefUtc}>UTC vs GMT</a> guide explains why "GMT"
+  is not UK time in summer.
+</p>
+
+<h2 id="same-moment">One clock change for the whole continent</h2>
+<p>
+  Unlike the United States, where each zone changes at 2:00 AM local time, the European Union changes
+  every zone at the same instant: 01:00 UTC on the last Sunday in March and the last Sunday in October.
+  That means 02:00 in Paris, 01:00 in London and 03:00 in Athens all switch together, and the gaps
+  between European countries never change during the year. The UK, Norway, Switzerland and most other
+  non-EU countries in western and central Europe follow the same rule. See
+  <a href={hrefDst}>daylight saving time 2026</a> for the dates worldwide.
+</p>
+
+<h2 id="spain">Why Spain is on Central European Time</h2>
+<p>
+  Look at a map and Spain sits mostly west of Greenwich, level with the UK and Portugal, yet it uses
+  Central European Time. Spain moved its clocks one hour forward in 1940, during the Second World War,
+  and never moved them back. The result is famously late sunrises and sunsets: in Galicia in midsummer
+  the sun sets around 10 PM, and Spanish meal times and working hours run late partly because of it.
+  France, Belgium and the Netherlands are also an hour ahead of their "natural" zone for similar
+  historical reasons.
+</p>
+
+<h2 id="no-change">Countries that don't change their clocks</h2>
+<p>
+  Iceland stays on UTC+0 all year, even though it lies far to the west. Russia abolished seasonal changes
+  in 2011, and after a brief experiment with permanent summer time settled in 2014 on permanent standard
+  time; Moscow is {offsetAt("Europe/Moscow", JANUARY)} all year. Belarus has done the same since 2011, and
+  Turkey has stayed on {offsetAt("Europe/Istanbul", JANUARY)} since 2016. The wider story is in
+  <a href={hrefStopped}>countries that stopped daylight saving time</a>.
+</p>
+
+<h2 id="ending">Will the EU stop changing the clocks?</h2>
+<p>
+  In 2018 the European Commission proposed ending seasonal clock changes after a public consultation in
+  which most respondents wanted them gone, and the European Parliament voted in favour in 2019. The plan
+  then stalled, because member states could not agree whether to keep permanent summer or permanent
+  winter time, or how to avoid a patchwork of different times between neighbours. Until a new agreement
+  is reached, the twice-yearly change continues. To check the current time in any European city, use the
+  <a href={mainHref("/clocks/")}>world clocks</a>.
+</p>

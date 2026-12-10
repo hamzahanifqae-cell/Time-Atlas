@@ -1,4 +1,3 @@
-import { BLOG_ORIGIN, isBlogBuild } from "../seo/origins";
 
 export interface BlogPost {
   slug: string;
@@ -20,6 +19,98 @@ export interface BlogPost {
 }
 
 export const posts: BlogPost[] = [
+  {
+    slug: "pakistan-time-zone",
+    title: "Pakistan Time Zone (PKT): UTC+5, No Daylight Saving",
+    heading: "Pakistan's time zone, explained",
+    description:
+      "Pakistan Standard Time is UTC+5 all year, with no daylight saving since 2009. Time differences with the UK, US, Gulf and India, and shared working hours.",
+    category: "Country guides",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    readMinutes: 5,
+    sections: [
+      { id: "one-zone", label: "One time zone for the whole country" },
+      { id: "daylight-saving", label: "Does Pakistan use daylight saving?" },
+      { id: "differences", label: "Time difference to other countries" },
+      { id: "working-hours", label: "Working hours with the UK and US" },
+      { id: "abbreviation", label: "PKT, PST and other names" },
+    ],
+    related: ["us-india-time-difference", "daylight-saving-time-asia-middle-east"],
+  },
+  {
+    slug: "uk-us-time-difference",
+    title: "UK and US Time Difference: Every US Zone (2026)",
+    heading: "The UK and US time difference",
+    description:
+      "London is 5 hours ahead of New York and 8 ahead of Los Angeles, except for a few weeks each spring and autumn. Every US zone, the 2026 dates, and shared hours.",
+    category: "Country guides",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    readMinutes: 5,
+    sections: [
+      { id: "table", label: "Difference by US time zone" },
+      { id: "odd-weeks", label: "Why it changes for a few weeks" },
+      { id: "working-hours", label: "Working hours across the Atlantic" },
+      { id: "gmt-bst", label: "GMT, BST and UK time" },
+    ],
+    related: ["us-time-zones", "utc-vs-gmt"],
+  },
+  {
+    slug: "utc-vs-gmt",
+    title: "UTC vs GMT: What's the Difference?",
+    heading: "UTC vs GMT: what's the difference?",
+    description:
+      "UTC is the atomic world time standard; GMT is a time zone the UK uses only in winter. Where each comes from, leap seconds, and which one to write.",
+    category: "Explainers",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    readMinutes: 4,
+    sections: [
+      { id: "gmt", label: "Where GMT comes from" },
+      { id: "utc", label: "What UTC is" },
+      { id: "difference", label: "The practical difference" },
+      { id: "which-to-use", label: "Which one should you write?" },
+    ],
+    related: ["time-zone-abbreviations", "uk-us-time-difference"],
+  },
+  {
+    slug: "us-time-zones",
+    title: "US Time Zones: All Six Zones and Daylight Saving",
+    heading: "US time zones, explained",
+    description:
+      "Eastern, Central, Mountain and Pacific, plus Alaska and Hawaii: offsets in winter and summer, split states, why Arizona and Hawaii skip daylight saving.",
+    category: "Country guides",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    readMinutes: 5,
+    sections: [
+      { id: "zones", label: "The six zones of the 50 states" },
+      { id: "dst", label: "Daylight saving time in the US" },
+      { id: "territories", label: "US territories" },
+      { id: "tips", label: "Working across US time zones" },
+    ],
+    related: ["uk-us-time-difference", "us-india-time-difference"],
+  },
+  {
+    slug: "europe-time-zones",
+    title: "Europe Time Zones: WET, CET, EET and Clock Changes",
+    heading: "Europe's time zones, explained",
+    description:
+      "Europe's three main time zones, why the EU changes clocks at one instant, why Spain is on Central European Time, and the countries that never change.",
+    category: "Country guides",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    readMinutes: 5,
+    sections: [
+      { id: "zones", label: "Winter and summer offsets" },
+      { id: "same-moment", label: "One clock change for the continent" },
+      { id: "spain", label: "Why Spain is on CET" },
+      { id: "no-change", label: "Countries that don't change" },
+      { id: "ending", label: "Will the EU stop?" },
+    ],
+    related: ["countries-that-stopped-daylight-saving-time", "utc-vs-gmt"],
+  },
   {
     slug: "countries-that-stopped-daylight-saving-time",
     title: "Countries That Stopped Daylight Saving Time (2026 Update)",
@@ -203,14 +294,14 @@ export function postBySlug(slug: string): BlogPost | undefined {
   return posts.find((post) => post.slug === slug);
 }
 
-/** Path on the blog host: /{slug}/ */
+/** Path on the main site: /blog/{slug}/ */
 export function postPath(post: BlogPost): string {
-  return `/${post.slug}/`;
+  return `/blog/${post.slug}/`;
 }
 
-/** Href for a post card or in-article link. Absolute when rendered on the main site. */
+/** Href for a post card or in-article link. */
 export function postHref(post: BlogPost): string {
-  return isBlogBuild() ? postPath(post) : new URL(postPath(post), BLOG_ORIGIN).toString();
+  return postPath(post);
 }
 
 /** Resolve a related-article href by slug (throws if the slug is unknown). */

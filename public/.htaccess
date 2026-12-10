@@ -6,9 +6,6 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Blog moved to the subdomain. Keep old /blog/ URLs working with a 301.
-  RewriteRule ^blog/?$ https://blog.time-atlas.online/ [L,R=301]
-  RewriteRule ^blog/(.+)$ https://blog.time-atlas.online/$1 [L,R=301]
 
   # Any other host (www, or cPanel's time-atlas.online.techshaker.com alias,
   # which serves the same files) goes to the one real domain.

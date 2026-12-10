@@ -1,0 +1,84 @@
+---
+import { JANUARY, JULY, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefAbbrev = postHrefForSlug("time-zone-abbreviations");
+const hrefUkUs = postHrefForSlug("uk-us-time-difference");
+const zeroOffset = [
+  { place: "London (winter only)", zone: "Europe/London" },
+  { place: "Dublin (winter only)", zone: "Europe/Dublin" },
+  { place: "Lisbon (winter only)", zone: "Europe/Lisbon" },
+  { place: "Reykjavík", zone: "Atlantic/Reykjavik" },
+  { place: "Accra", zone: "Africa/Accra" },
+  { place: "Dakar", zone: "Africa/Dakar" },
+].map((p) => ({ ...p, jan: offsetAt(p.zone, JANUARY), jul: offsetAt(p.zone, JULY) }));
+---
+
+<p>
+  For everyday purposes UTC and GMT show the same time, and you can treat "12:00 UTC" and "12:00 GMT" as
+  the same moment. They are different things, though. UTC is the world's time standard, kept by atomic
+  clocks. GMT is a time zone, the one the United Kingdom uses in winter. The difference matters mainly
+  in one situation: in summer, UK time is no longer GMT.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>UTC (Coordinated Universal Time) is the global reference; every time zone is defined as UTC plus or minus some hours.</li>
+    <li>GMT (Greenwich Mean Time) is a time zone at UTC+0, used by the UK, Ireland, Portugal and parts of West Africa in winter.</li>
+    <li>From late March to late October the UK is on BST, {offsetAt("Europe/London", JULY)}, not GMT.</li>
+  </ul>
+</div>
+
+<h2 id="gmt">Where GMT comes from</h2>
+<p>
+  Greenwich Mean Time began as the average solar time at the Royal Observatory in Greenwich, London. In
+  1884 the International Meridian Conference chose the Greenwich meridian as the world's prime meridian,
+  0° longitude, and GMT became the reference from which other countries set their clocks. "Mean" refers
+  to averaging out the small seasonal wobble in the sun's timing, so that every day is exactly 24 hours.
+</p>
+
+<h2 id="utc">What UTC is</h2>
+<p>
+  As clocks became more precise, it turned out that the Earth does not spin at a perfectly steady rate.
+  Since 1972 the world's reference time has been Coordinated Universal Time, which counts seconds with
+  atomic clocks in laboratories around the world. To stay within 0.9 seconds of the Earth's rotation,
+  UTC has occasionally added a leap second; there have been 27 since 1972, the last at the end of 2016.
+  In 2022 the international body that oversees time decided to stop adding leap seconds by 2035.
+</p>
+<p>
+  The abbreviation is a compromise: English speakers proposed CUT and French speakers TUC (temps
+  universel coordonné), and UTC was chosen so that neither language was favoured.
+</p>
+
+<h2 id="difference">The practical difference</h2>
+<p>
+  Between UTC and GMT the gap is at most a fraction of a second, which matters to astronomers and
+  satellite engineers but not to anyone booking a meeting. The real confusion comes from people using
+  "GMT" to mean "the time in London". In summer that is wrong by an hour:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Place</th><th scope="col">January</th><th scope="col">July</th></tr></thead>
+    <tbody>
+      {zeroOffset.map((p) => <tr><th scope="row">{p.place}</th><td>{p.jan}</td><td>{p.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Iceland and much of West Africa stay at UTC+0 all year, so for them GMT and local time are the same in
+  every season. London, Dublin and Lisbon are at UTC+0 only in winter. A webinar advertised as "2 PM
+  GMT" in June actually starts at 3 PM in London, which is the kind of mistake the
+  <a href={hrefUkUs}>UK and US time difference</a> guide warns about.
+</p>
+
+<h2 id="which-to-use">Which one should you write?</h2>
+<ul>
+  <li>For a fixed global reference, such as a server log, an aviation schedule or an online event with attendees everywhere, write UTC. It never changes with the seasons.</li>
+  <li>For a time in the UK, write "UK time" or "London time" rather than GMT, so it is right all year.</li>
+  <li>If you use offsets, write them in full, for example UTC+5 or UTC−8, rather than an abbreviation that might mean two things.</li>
+</ul>
+<p>
+  The <a href={hrefAbbrev}>time zone abbreviations</a> guide lists the common ones and the ones that
+  clash. To convert any UTC time to local time, search a city on the <a href={mainHref("/")}>world clock</a>.
+</p>

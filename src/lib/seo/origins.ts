@@ -1,6 +1,6 @@
-/** Production hosts. Blog lives on its own subdomain; the app stays on the apex. */
+/** Production host. The blog lives on the main site under /blog/ (it moved back from blog.time-atlas.online). */
 export const MAIN_ORIGIN = "https://time-atlas.online";
-export const BLOG_ORIGIN = "https://blog.time-atlas.online";
+export const BLOG_ORIGIN = "https://time-atlas.online/blog";
 
 /** True when building or previewing the blog site (see astro.blog.config.mjs). */
 export function isBlogBuild(): boolean {
@@ -9,11 +9,10 @@ export function isBlogBuild(): boolean {
 
 /** A path on the main TimeAtlas site. Absolute when rendered from the blog host. */
 export function mainHref(path: string): string {
-  const normalized = path.startsWith("/") ? path : `/${path}`;
-  return isBlogBuild() ? new URL(normalized, MAIN_ORIGIN).toString() : normalized;
+  return path.startsWith("/") ? path : `/${path}`;
 }
 
-/** Blog index href. Absolute when rendered from the main site. */
+/** Blog index href. */
 export function blogHomeHref(): string {
-  return isBlogBuild() ? "/" : `${BLOG_ORIGIN}/`;
+  return "/blog/";
 }

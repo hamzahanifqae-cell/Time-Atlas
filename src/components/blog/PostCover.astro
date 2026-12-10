@@ -197,4 +197,69 @@ const id = `cover-${slug}`;
       </g>
     )
   }
+
+  {
+    slug === "pakistan-time-zone" && (
+      <g>
+        {[[48, 52, "PKT", true], [148, 52, "UTC+5", false], [248, 52, "No DST", false], [98, 104, "Karachi", false], [198, 104, "Lahore", false], [298, 104, "Quetta", false], [148, 156, "Islamabad", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "uk-us-time-difference" && (
+      <g>
+        {[[48, 52, "London", true], [148, 52, "−5h", false], [248, 52, "New York", false], [48, 104, "BST", false], [148, 104, "−8h", false], [248, 104, "LA", false], [148, 156, "GMT", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "utc-vs-gmt" && (
+      <g>
+        {[[98, 52, "UTC", true], [198, 52, "GMT", false], [48, 104, "Atomic", false], [148, 104, "0°", false], [248, 104, "BST", false], [148, 156, "Greenwich", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "us-time-zones" && (
+      <g>
+        {[[48, 52, "ET", true], [148, 52, "CT", false], [248, 52, "MT", false], [48, 104, "PT", false], [148, 104, "AKT", false], [248, 104, "HST", false], [148, 156, "Arizona", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "europe-time-zones" && (
+      <g>
+        {[[48, 52, "WET", false], [148, 52, "CET", true], [248, 52, "EET", false], [48, 104, "GMT", false], [148, 104, "CEST", false], [248, 104, "MSK", false], [148, 156, "Spain", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
 </svg>

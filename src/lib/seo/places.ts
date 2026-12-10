@@ -214,6 +214,288 @@ export const places: Place[] = [
       },
     ],
   },
+  {
+    slug: "karachi",
+    name: "Karachi",
+    regionLabel: "Karachi, Pakistan",
+    zone: "Asia/Karachi",
+    notTheSameAs: "Pakistan has one time zone, so Karachi shows the same time as Lahore, Islamabad and Peshawar.",
+    explanation:
+      "Karachi uses Asia/Karachi, Pakistan Standard Time, at UTC+5 on all three sample dates in 2026: Pakistan does not use daylight saving. It tried moving clocks forward in the summers of 2002, 2008 and 2009 to ease electricity demand and then stopped. Because Karachi never changes, its gap with London shrinks from five hours in January to four hours in July, when the UK moves to British Summer Time. Karachi is also half an hour behind India, which sits on UTC+5:30, all year.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Dubai", zone: "Asia/Dubai", href: "/time/dubai/" },
+      { name: "Mumbai", zone: "Asia/Kolkata", href: "/time/mumbai/" },
+    ],
+    faqs: [
+      { question: "Does Karachi have daylight saving time?", answer: "No. Asia/Karachi stays on Pakistan Standard Time, UTC+5, all year. Pakistan last used daylight saving in 2009." },
+      { question: "Is Karachi on the same time as Lahore and Islamabad?", answer: "Yes. All of Pakistan uses one time zone, Asia/Karachi, so every city shows the same clock time." },
+      { question: "Why is Karachi 30 minutes behind India?", answer: "India Standard Time is UTC+5:30 and Pakistan Standard Time is UTC+5. Neither country changes clocks, so the half-hour gap stays the same all year." },
+    ],
+  },
+  {
+    slug: "paris",
+    name: "Paris",
+    regionLabel: "Paris, France",
+    zone: "Europe/Paris",
+    notTheSameAs: "This is Paris, France, not Paris, Texas, which is on US Central time.",
+    explanation:
+      "Paris uses Europe/Paris, Central European Time: UTC+1 in winter, as on 15 January and 15 March 2026, and Central European Summer Time, UTC+2, in summer, as on 15 July 2026. France sits mostly level with the UK on the map but has been an hour ahead of it since 1940, which is why summer sunsets in western France come close to 22:00. The whole EU changes clocks at the same instant, so Paris stays exactly one hour ahead of London all year.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "New York", zone: "America/New_York", href: "/time/new-york/" },
+    ],
+    faqs: [
+      { question: "Is Paris CET or CEST?", answer: "Both, by season. Europe/Paris is CET, UTC+1, in winter and CEST, UTC+2, from the last Sunday in March to the last Sunday in October." },
+      { question: "Is Paris always one hour ahead of London?", answer: "Yes. The UK and France change clocks at the same moment, so the one-hour gap never changes." },
+      { question: "Is this the time in Paris, Texas?", answer: "No. Paris, Texas, uses America/Chicago. This page is Paris, France." },
+    ],
+  },
+  {
+    slug: "singapore",
+    name: "Singapore",
+    regionLabel: "Singapore",
+    zone: "Asia/Singapore",
+    notTheSameAs: "Singapore is both a city and a country, with a single time zone.",
+    explanation:
+      "Singapore uses Asia/Singapore at UTC+8 on all three sample dates in 2026, with no daylight saving. By longitude it lies closer to UTC+7, but since 1982 it has kept the same clock as Malaysia and, in practice, Hong Kong, Shanghai and Perth, which helps business across the region. The early clock means sunrise is around 07:00 all year and sunset around 19:00, with little change between seasons this close to the equator.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Sydney", zone: "Australia/Sydney", href: "/time/sydney/" },
+      { name: "Mumbai", zone: "Asia/Kolkata", href: "/time/mumbai/" },
+    ],
+    faqs: [
+      { question: "Does Singapore use daylight saving time?", answer: "No. Asia/Singapore is UTC+8 all year." },
+      { question: "Is Singapore the same time as Hong Kong and Beijing?", answer: "Yes. Asia/Singapore, Asia/Hong_Kong and Asia/Shanghai are all UTC+8 with no clock changes." },
+      { question: "Why is Singapore on UTC+8?", answer: "Singapore moved from UTC+7:30 to UTC+8 at the start of 1982 to match Malaysia, which had unified its own time zones." },
+    ],
+  },
+  {
+    slug: "hong-kong",
+    name: "Hong Kong",
+    regionLabel: "Hong Kong",
+    zone: "Asia/Hong_Kong",
+    notTheSameAs: "Hong Kong has its own IANA zone, Asia/Hong_Kong, though it shows the same time as mainland China.",
+    explanation:
+      "Hong Kong uses Asia/Hong_Kong, Hong Kong Time, at UTC+8 on all three sample dates in 2026. It used summer time for decades and last changed clocks in 1979. Because Hong Kong does not change and Europe and North America do, its gap with London is eight hours in January and seven in July, and its gap with New York is thirteen hours in winter and twelve in summer.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "New York", zone: "America/New_York", href: "/time/new-york/" },
+      { name: "Singapore", zone: "Asia/Singapore", href: "/time/singapore/" },
+    ],
+    faqs: [
+      { question: "Does Hong Kong have daylight saving time?", answer: "No. Hong Kong stopped using summer time after 1979 and stays on UTC+8." },
+      { question: "Is Hong Kong the same time as Beijing?", answer: "Yes. Asia/Hong_Kong and Asia/Shanghai are both UTC+8 all year." },
+      { question: "What is HKT?", answer: "HKT is the abbreviation for Hong Kong Time, UTC+8." },
+    ],
+  },
+  {
+    slug: "beijing",
+    name: "Beijing",
+    regionLabel: "Beijing, China",
+    zone: "Asia/Shanghai",
+    notTheSameAs: "Beijing Time is set by the IANA zone Asia/Shanghai, which covers the whole country.",
+    explanation:
+      "Beijing uses China Standard Time, which the IANA database files under Asia/Shanghai, at UTC+8 on all three sample dates in 2026. China has one official time zone for a country that spans about five hours of sun time, so in far-western Xinjiang the sun rises close to 10:00 in winter on Beijing Time. Many people there also use an unofficial local time two hours behind, listed in IANA as Asia/Urumqi. China tried daylight saving from 1986 to 1991.",
+    comparisons: [
+      { name: "Tokyo", zone: "Asia/Tokyo", href: "/time/tokyo/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "New York", zone: "America/New_York", href: "/time/new-york/" },
+    ],
+    faqs: [
+      { question: "Why is Beijing's time zone called Asia/Shanghai?", answer: "IANA zones are named after the most populous city in the zone, which was Shanghai when the database was set up. It is the same China Standard Time used in Beijing." },
+      { question: "Does China have only one time zone?", answer: "Officially yes, UTC+8 everywhere. In Xinjiang an unofficial local time two hours behind is also used." },
+      { question: "Is Beijing one hour behind Tokyo?", answer: "Yes. Japan is UTC+9 and China UTC+8, and neither changes clocks." },
+    ],
+  },
+  {
+    slug: "toronto",
+    name: "Toronto",
+    regionLabel: "Toronto, Canada",
+    zone: "America/Toronto",
+    notTheSameAs: "This is Toronto, Ontario; London, Ontario, and Ottawa use the same zone.",
+    explanation:
+      "Toronto uses America/Toronto, Eastern Time: UTC−5 in winter, as on 15 January 2026, and UTC−4 on daylight saving, as on 15 March and 15 July 2026. Canada follows the US dates, the second Sunday in March and the first Sunday in November, so Toronto always matches New York. Not all of Canada does the same: most of Saskatchewan never changes its clocks, and Newfoundland runs half an hour ahead of Atlantic time.",
+    comparisons: [
+      { name: "New York", zone: "America/New_York", href: "/time/new-york/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Mumbai", zone: "Asia/Kolkata", href: "/time/mumbai/" },
+    ],
+    faqs: [
+      { question: "Is Toronto the same time as New York?", answer: "Yes. America/Toronto and America/New_York change clocks on the same dates, so they always match." },
+      { question: "When does Toronto change its clocks?", answer: "On the second Sunday in March and the first Sunday in November, at 02:00 local time, like the US." },
+      { question: "Does all of Canada use daylight saving?", answer: "No. Most of Saskatchewan stays on Central Standard Time all year, and a few other communities also opt out." },
+    ],
+  },
+  {
+    slug: "chicago",
+    name: "Chicago",
+    regionLabel: "Chicago, Illinois",
+    zone: "America/Chicago",
+    notTheSameAs: "Chicago gives its name to the IANA zone for US Central time, used from Texas to Minnesota.",
+    explanation:
+      "Chicago uses America/Chicago, Central Time: CST, UTC−6, in winter, as on 15 January 2026, and CDT, UTC−5, on daylight saving, as on 15 March and 15 July 2026. Chicago is always one hour behind New York and two hours ahead of Los Angeles. Its gap with London is six hours most of the year but five in the spring and autumn weeks when the US has changed clocks and the UK has not.",
+    comparisons: [
+      { name: "New York", zone: "America/New_York", href: "/time/new-york/" },
+      { name: "Los Angeles", zone: "America/Los_Angeles", href: "/time/los-angeles/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+    ],
+    faqs: [
+      { question: "Is Chicago CST or CDT?", answer: "CST, UTC−6, in winter and CDT, UTC−5, from the second Sunday in March to the first Sunday in November." },
+      { question: "How far is Chicago from New York?", answer: "One hour behind, all year, since both change clocks on the same dates." },
+      { question: "Which states use Chicago's time zone?", answer: "Central time covers Illinois, Texas (except El Paso), Minnesota, Louisiana, Wisconsin and others, plus parts of several split states." },
+    ],
+  },
+  {
+    slug: "riyadh",
+    name: "Riyadh",
+    regionLabel: "Riyadh, Saudi Arabia",
+    zone: "Asia/Riyadh",
+    notTheSameAs: "All of Saudi Arabia, including Jeddah, Makkah and Madinah, uses this one time.",
+    explanation:
+      "Riyadh uses Asia/Riyadh, Arabia Standard Time, at UTC+3 on all three sample dates in 2026, with no daylight saving. Kuwait, Bahrain, Qatar, Iraq and Yemen use the same offset. The UAE and Oman, just to the east, are one hour ahead on UTC+4. Because Riyadh never changes, it is three hours ahead of London in winter and two in summer.",
+    comparisons: [
+      { name: "Dubai", zone: "Asia/Dubai", href: "/time/dubai/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Karachi", zone: "Asia/Karachi", href: "/time/karachi/" },
+    ],
+    faqs: [
+      { question: "Does Saudi Arabia have daylight saving time?", answer: "No. Asia/Riyadh is UTC+3 all year." },
+      { question: "Is Riyadh one hour behind Dubai?", answer: "Yes. Dubai is UTC+4 and Riyadh UTC+3, and neither changes clocks." },
+      { question: "Are Makkah and Jeddah on Riyadh time?", answer: "Yes. Saudi Arabia has a single time zone." },
+    ],
+  },
+  {
+    slug: "istanbul",
+    name: "Istanbul",
+    regionLabel: "Istanbul, Turkey",
+    zone: "Europe/Istanbul",
+    notTheSameAs: "Turkey has one time zone, so Istanbul matches Ankara and Izmir.",
+    explanation:
+      "Istanbul uses Europe/Istanbul at UTC+3 on all three sample dates in 2026. Turkey changed clocks like the EU until 2016, when it decided to stay on its summer time permanently. The result is that Turkey is two hours ahead of Paris in winter but only one hour ahead in summer, and the same as Moscow and Riyadh all year. Winter mornings in Istanbul are dark until after 08:00.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Paris", zone: "Europe/Paris", href: "/time/paris/" },
+      { name: "Dubai", zone: "Asia/Dubai", href: "/time/dubai/" },
+    ],
+    faqs: [
+      { question: "Does Turkey have daylight saving time?", answer: "No, not since 2016. Europe/Istanbul stays on UTC+3 all year." },
+      { question: "Is Istanbul the same time as Moscow?", answer: "Yes. Both are UTC+3 all year." },
+      { question: "How far ahead of London is Istanbul?", answer: "Three hours in winter and two in summer, because only the UK changes clocks." },
+    ],
+  },
+  {
+    slug: "moscow",
+    name: "Moscow",
+    regionLabel: "Moscow, Russia",
+    zone: "Europe/Moscow",
+    notTheSameAs: "Moscow time is one of eleven Russian time zones; it is the reference for trains and the capital.",
+    explanation:
+      "Moscow uses Europe/Moscow at UTC+3 on all three sample dates in 2026. Russia stopped changing clocks in 2011 by staying on summer time, found the dark winter mornings unpopular, and in October 2014 moved back to UTC+3 permanently. Russia spans eleven time zones, from UTC+2 in Kaliningrad to UTC+12 in Kamchatka, but long-distance trains and airline timetables have traditionally been printed in Moscow time.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Istanbul", zone: "Europe/Istanbul", href: "/time/istanbul/" },
+      { name: "Beijing", zone: "Asia/Shanghai", href: "/time/beijing/" },
+    ],
+    faqs: [
+      { question: "Does Moscow change its clocks?", answer: "No. Europe/Moscow has been UTC+3 all year since October 2014." },
+      { question: "How many time zones does Russia have?", answer: "Eleven, from UTC+2 in Kaliningrad to UTC+12 in Kamchatka." },
+      { question: "Is Moscow the same time as Istanbul?", answer: "Yes. Both are UTC+3 all year." },
+    ],
+  },
+  {
+    slug: "cairo",
+    name: "Cairo",
+    regionLabel: "Cairo, Egypt",
+    zone: "Africa/Cairo",
+    notTheSameAs: "Egypt has one time zone, so Cairo matches Alexandria and Sharm el-Sheikh.",
+    explanation:
+      "Cairo uses Africa/Cairo, Eastern European Time: UTC+2 in winter, as on 15 January and 15 March 2026, and UTC+3 in summer, as on 15 July 2026. Egypt stopped daylight saving after 2014 and brought it back in 2023, now moving clocks forward on the last Friday in April and back on the last Thursday in October. Those dates differ from Europe's, so the gap between Cairo and Athens changes for a few weeks each year.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Riyadh", zone: "Asia/Riyadh", href: "/time/riyadh/" },
+      { name: "Dubai", zone: "Asia/Dubai", href: "/time/dubai/" },
+    ],
+    faqs: [
+      { question: "Does Egypt have daylight saving time?", answer: "Yes, again since 2023. Africa/Cairo moves to UTC+3 from the last Friday in April to the last Thursday in October." },
+      { question: "Is Cairo the same time as Riyadh?", answer: "In summer, yes, both UTC+3. In winter Cairo is UTC+2, one hour behind Riyadh." },
+      { question: "Why did Egypt bring back daylight saving?", answer: "The government reintroduced it in 2023 to save energy, after several years without it." },
+    ],
+  },
+  {
+    slug: "sao-paulo",
+    name: "São Paulo",
+    regionLabel: "São Paulo, Brazil",
+    zone: "America/Sao_Paulo",
+    notTheSameAs: "Brasília, Rio de Janeiro and most of Brazil's population share São Paulo's time zone.",
+    explanation:
+      "São Paulo uses America/Sao_Paulo, Brasília Time, at UTC−3 on all three sample dates in 2026. Brazil abolished daylight saving in 2019, so the clock no longer changes in the southern summer. Brazil has four time zones in total, from UTC−2 on Atlantic islands such as Fernando de Noronha to UTC−5 in Acre. Because São Paulo is fixed and New York changes, São Paulo is two hours ahead of New York in January and one hour ahead in July.",
+    comparisons: [
+      { name: "New York", zone: "America/New_York", href: "/time/new-york/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+    ],
+    faqs: [
+      { question: "Does São Paulo have daylight saving time?", answer: "No, not since 2019. America/Sao_Paulo is UTC−3 all year." },
+      { question: "How many time zones does Brazil have?", answer: "Four, from UTC−2 to UTC−5. Most people live on Brasília Time, UTC−3." },
+      { question: "Is São Paulo the same time as Rio de Janeiro?", answer: "Yes. Both use Brasília Time, UTC−3." },
+    ],
+  },
+  {
+    slug: "johannesburg",
+    name: "Johannesburg",
+    regionLabel: "Johannesburg, South Africa",
+    zone: "Africa/Johannesburg",
+    notTheSameAs: "South Africa has one time zone, so Johannesburg matches Cape Town and Durban.",
+    explanation:
+      "Johannesburg uses Africa/Johannesburg, South African Standard Time, at UTC+2 on all three sample dates in 2026, with no daylight saving. South Africa, Lesotho and Eswatini share this time. In the northern winter Johannesburg is two hours ahead of London, and in the northern summer only one, because the UK changes clocks and South Africa does not. That makes Johannesburg one of the easiest places to work with from Europe.",
+    comparisons: [
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Dubai", zone: "Asia/Dubai", href: "/time/dubai/" },
+    ],
+    faqs: [
+      { question: "Does South Africa have daylight saving time?", answer: "No. Africa/Johannesburg is UTC+2 all year." },
+      { question: "Is Cape Town the same time as Johannesburg?", answer: "Yes. South Africa has a single time zone." },
+      { question: "How far ahead of London is Johannesburg?", answer: "Two hours in the northern winter and one hour in the northern summer." },
+    ],
+  },
+  {
+    slug: "auckland",
+    name: "Auckland",
+    regionLabel: "Auckland, New Zealand",
+    zone: "Pacific/Auckland",
+    notTheSameAs: "All of mainland New Zealand shares this zone; the Chatham Islands are 45 minutes ahead.",
+    explanation:
+      "Auckland uses Pacific/Auckland: New Zealand Daylight Time, UTC+13, in the southern summer, as on 15 January and 15 March 2026, and New Zealand Standard Time, UTC+12, in winter, as on 15 July 2026. New Zealand moves its clocks forward on the last Sunday in September and back on the first Sunday in April, the opposite season to Europe. In January Auckland is 13 hours ahead of London, among the first major cities to see each new day.",
+    comparisons: [
+      { name: "Sydney", zone: "Australia/Sydney", href: "/time/sydney/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+      { name: "Los Angeles", zone: "America/Los_Angeles", href: "/time/los-angeles/" },
+    ],
+    faqs: [
+      { question: "Is Auckland NZST or NZDT?", answer: "NZDT, UTC+13, from late September to early April, and NZST, UTC+12, the rest of the year." },
+      { question: "How far ahead of Sydney is Auckland?", answer: "Usually two hours. For a short time around the April and September/October changes it can be one or three hours, because the two countries change on different dates." },
+      { question: "Is Wellington the same time as Auckland?", answer: "Yes. Mainland New Zealand has one time zone." },
+    ],
+  },
+  {
+    slug: "dhaka",
+    name: "Dhaka",
+    regionLabel: "Dhaka, Bangladesh",
+    zone: "Asia/Dhaka",
+    notTheSameAs: "Bangladesh has one time zone, so Dhaka matches Chittagong and Sylhet.",
+    explanation:
+      "Dhaka uses Asia/Dhaka, Bangladesh Standard Time, at UTC+6 on all three sample dates in 2026, with no daylight saving. Bangladesh tried summer time once, from June to December 2009, to cut power shortages. Dhaka is half an hour ahead of India and one hour ahead of Pakistan, which makes the three neighbouring countries sit on three different clocks within ninety minutes.",
+    comparisons: [
+      { name: "Mumbai", zone: "Asia/Kolkata", href: "/time/mumbai/" },
+      { name: "Karachi", zone: "Asia/Karachi", href: "/time/karachi/" },
+      { name: "London", zone: "Europe/London", href: "/time/london/" },
+    ],
+    faqs: [
+      { question: "Does Bangladesh have daylight saving time?", answer: "No. Asia/Dhaka is UTC+6 all year. Bangladesh used summer time only in 2009." },
+      { question: "How far ahead of India is Dhaka?", answer: "Thirty minutes. India is UTC+5:30 and Bangladesh UTC+6." },
+      { question: "How far ahead of Pakistan is Dhaka?", answer: "One hour. Pakistan is UTC+5 and Bangladesh UTC+6." },
+    ],
+  },
 ];
 
 export function placeBySlug(slug: string): Place | undefined {

@@ -1,0 +1,112 @@
+---
+import { JANUARY, JULY, gapText, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const pk = "Asia/Karachi";
+const hrefAsia = postHrefForSlug("daylight-saving-time-asia-middle-east");
+const hrefUsIndia = postHrefForSlug("us-india-time-difference");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+
+// Gaps in January and July: places that change clocks show two different values.
+const rows = [
+  { city: "London", zone: "Europe/London" },
+  { city: "New York", zone: "America/New_York" },
+  { city: "Los Angeles", zone: "America/Los_Angeles" },
+  { city: "Toronto", zone: "America/Toronto" },
+  { city: "Dubai", zone: "Asia/Dubai" },
+  { city: "Riyadh", zone: "Asia/Riyadh" },
+  { city: "New Delhi", zone: "Asia/Kolkata" },
+  { city: "Beijing", zone: "Asia/Shanghai" },
+  { city: "Sydney", zone: "Australia/Sydney" },
+].map((r) => ({ ...r, jan: gapText(pk, r.zone, JANUARY), jul: gapText(pk, r.zone, JULY) }));
+
+const withLondon = sharedWorkingHours(pk, "Europe/London", "2026-01-15");
+const withLondonSummer = sharedWorkingHours(pk, "Europe/London", "2026-07-15");
+const withNewYork = sharedWorkingHours(pk, "America/New_York", "2026-07-15");
+---
+
+<p>
+  Pakistan has one time zone, Pakistan Standard Time (PKT), which is {offsetAt(pk, JANUARY)} all year.
+  Karachi, Lahore, Islamabad, Peshawar and Quetta all show the same time, and the clocks do not change
+  in summer. In the IANA time zone database, which phones and computers use, the zone is
+  <code>Asia/Karachi</code>.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Pakistan Standard Time is {offsetAt(pk, JANUARY)} in January and {offsetAt(pk, JULY)} in July: no daylight saving.</li>
+    <li>The whole country, from Gwadar to Skardu, uses this one time.</li>
+    <li>Pakistan is 30 minutes behind India and one hour ahead of the UAE.</li>
+  </ul>
+</div>
+
+<h2 id="one-zone">One time zone for the whole country</h2>
+<p>
+  Pakistan stretches about 1,500 kilometres from the Arabian Sea to the Karakoram, roughly
+  from 61° to 77° east. At 15 degrees of longitude to an hour, that is about one hour of sun time from
+  west to east. Using one clock across that width is normal; many countries of a similar size do the
+  same. The practical result is that the sun rises and sets noticeably later in Balochistan than in
+  Lahore on the same clock time.
+</p>
+<p>
+  The offset of five hours ahead of UTC matches the 75° east meridian, which runs close to Lahore and
+  through the eastern half of Punjab. Karachi, further west, sits on PKT time while its sun is about
+  half an hour behind it.
+</p>
+
+<h2 id="daylight-saving">Does Pakistan use daylight saving time?</h2>
+<p>
+  No, not since 2009. Pakistan tried moving its clocks forward one hour in three summers: 2002, 2008
+  and 2009. Each time the aim was the same: to make better use of evening daylight and reduce
+  electricity demand during the summer load-shedding season. The change was unpopular and confusing,
+  partly because it was announced at short notice, and it was not repeated after 2009. Today the clock
+  in Pakistan never changes; see <a href={hrefAsia}>daylight saving time in Asia and the Middle East</a>
+  for how the rest of the region handles it.
+</p>
+
+<h2 id="differences">Time difference from Pakistan to other countries</h2>
+<p>
+  Because Pakistan never changes its clocks, the difference with another country only changes when
+  that country changes. The table shows how far each city is from Pakistan on 15 January and 15 July
+  2026.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">City</th><th scope="col">January</th><th scope="col">July</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><th scope="row">{r.city}</th><td>{r.jan}</td><td>{r.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Two pairs catch people out. India is half an hour ahead of Pakistan, because India Standard Time sits
+  on a half-hour offset; the gap is the same all year since neither country changes clocks (the
+  <a href={hrefUsIndia}>US and India time difference</a> guide explains why India chose a half hour).
+  And the gap with the UK and North America shrinks by an hour in their summer, when they move their
+  clocks forward and Pakistan does not.
+</p>
+
+<h2 id="working-hours">Working hours with the UK and the US</h2>
+<p>
+  For people in Pakistan working with clients abroad, the shared office day is what matters. With a
+  09:00–17:00 day in both places:
+</p>
+<ul>
+  {withLondon && <li>Pakistan and London in winter overlap for {durationText(withLondon.minutes)}: {withLondon.base} in Pakistan, which is {withLondon.other} in London.</li>}
+  {withLondonSummer && <li>In the UK summer the overlap grows to {durationText(withLondonSummer.minutes)}: {withLondonSummer.base} in Pakistan.</li>}
+  {withNewYork ? <li>Pakistan and New York overlap for only {durationText(withNewYork.minutes)} in July.</li> : <li>Pakistan and New York have no shared 09:00–17:00 hours at all: when New York starts work, the Pakistani office day is already over.</li>}
+</ul>
+<p>
+  That is why many teams in Pakistan who serve US clients work an evening shift. The
+  <a href={hrefMeetings}>guide to scheduling meetings across time zones</a> has practical ways to share
+  the inconvenience fairly.
+</p>
+
+<h2 id="abbreviation">PKT, PST and other names</h2>
+<p>
+  The usual abbreviation is PKT. You will sometimes see PST, but that clashes with Pacific Standard Time
+  in North America, which is 13 hours behind Pakistan in winter, so it is best avoided. When in doubt,
+  write the offset, {offsetAt(pk, JANUARY)}, next to the time. To see the current time in Pakistan, or
+  compare it with any city, use the <a href={mainHref("/time-difference/")}>time difference calculator</a>.
+</p>

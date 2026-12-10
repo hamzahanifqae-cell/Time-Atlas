@@ -1,0 +1,94 @@
+---
+import { DateTime } from "luxon";
+import { JANUARY, JULY, clockChanges, gapText, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const uk = "Europe/London";
+const hrefDst = postHrefForSlug("daylight-saving-time-2026");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+
+const usCities = [
+  { city: "New York (Eastern)", zone: "America/New_York" },
+  { city: "Chicago (Central)", zone: "America/Chicago" },
+  { city: "Denver (Mountain)", zone: "America/Denver" },
+  { city: "Phoenix (Arizona)", zone: "America/Phoenix" },
+  { city: "Los Angeles (Pacific)", zone: "America/Los_Angeles" },
+  { city: "Anchorage (Alaska)", zone: "America/Anchorage" },
+  { city: "Honolulu (Hawaii)", zone: "Pacific/Honolulu" },
+].map((c) => ({ ...c, jan: gapText(uk, c.zone, JANUARY), jul: gapText(uk, c.zone, JULY) }));
+
+// The two "odd" periods each year: one country has changed clocks and the other has not.
+const [ukForward, ukBack] = clockChanges(uk, 2026);
+const [usForward, usBack] = clockChanges("America/New_York", 2026);
+const day = (ms: number) => DateTime.fromMillis(ms, { zone: uk }).toFormat("d MMMM");
+const springGap = gapText(uk, "America/New_York", usForward.instant + 86_400_000);
+const autumnGap = gapText(uk, "America/New_York", ukBack.instant + 86_400_000);
+const overlapWinter = sharedWorkingHours(uk, "America/New_York", "2026-01-15");
+const overlapWest = sharedWorkingHours(uk, "America/Los_Angeles", "2026-01-15");
+---
+
+<p>
+  New York is five hours behind London for most of the year, and Los Angeles is eight hours behind.
+  Twice a year, for a few weeks, the gap shrinks by an hour because the United States and the United
+  Kingdom change their clocks on different dates. This guide gives the difference for every US time
+  zone and the exact dates of the odd weeks in 2026.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>London to New York: 5 hours most of the year, 4 hours from {day(usForward.instant)} to {day(ukForward.instant)} and from {day(ukBack.instant)} to {day(usBack.instant)} 2026.</li>
+    <li>London to Los Angeles: 8 hours, 7 hours in the same two periods.</li>
+    <li>The UK uses GMT ({offsetAt(uk, JANUARY)}) in winter and BST ({offsetAt(uk, JULY)}) in summer.</li>
+  </ul>
+</div>
+
+<h2 id="table">UK and US time difference by time zone</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">US city</th><th scope="col">January (from London)</th><th scope="col">July (from London)</th></tr></thead>
+    <tbody>
+      {usCities.map((c) => <tr><th scope="row">{c.city}</th><td>{c.jan}</td><td>{c.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Arizona and Hawaii do not use daylight saving time, so their gap with London changes by an hour when
+  the UK changes and stays put when the rest of the US changes.
+</p>
+
+<h2 id="odd-weeks">Why the difference changes for a few weeks</h2>
+<p>
+  The US moves its clocks forward on the second Sunday in March and back on the first Sunday in
+  November. The UK, like the rest of Europe, changes on the last Sunday in March and the last Sunday in
+  October. That leaves two periods each year when only one side has changed:
+</p>
+<ul>
+  <li><strong>Spring:</strong> from {day(usForward.instant)} to {day(ukForward.instant)} 2026, New York is {springGap} instead of five.</li>
+  <li><strong>Autumn:</strong> from {day(ukBack.instant)} to {day(usBack.instant)} 2026, New York is {autumnGap} again.</li>
+</ul>
+<p>
+  These weeks are when recurring transatlantic meetings go wrong: a calendar invite fixed in one time
+  zone arrives an hour early or late in the other. Calendar apps handle it correctly if the meeting is
+  set in a named time zone, but people working from memory or a printed schedule often do not. The full
+  list of 2026 clock changes is in <a href={hrefDst}>daylight saving time 2026</a>.
+</p>
+
+<h2 id="working-hours">Working hours across the Atlantic</h2>
+<ul>
+  {overlapWinter && <li>London and New York share {durationText(overlapWinter.minutes)} of the 09:00–17:00 day: {overlapWinter.base} in London is {overlapWinter.other} in New York.</li>}
+  {overlapWest ? <li>London and Los Angeles share only {durationText(overlapWest.minutes)}.</li> : <li>London and Los Angeles have no shared 09:00–17:00 hours: by 9 AM in California it is already 5 PM in London.</li>}
+</ul>
+<p>
+  The practical window for a London–New York call is early afternoon in London, the New York morning.
+  For the West Coast, someone has to start early or stay late; see the
+  <a href={hrefMeetings}>guide to scheduling meetings across time zones</a>.
+</p>
+
+<h2 id="gmt-bst">GMT, BST and "UK time"</h2>
+<p>
+  "GMT" is often used loosely for UK time all year, but in summer the UK is on British Summer Time, one
+  hour ahead of GMT. A meeting written as "3 PM GMT" in July is therefore 4 PM in London. Writing "3 PM
+  London time" or "3 PM UK time" avoids the trap. To check the gap for a specific date, use the
+  <a href={mainHref("/time-difference/")}>time difference calculator</a>.
+</p>

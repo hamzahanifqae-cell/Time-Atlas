@@ -18,6 +18,21 @@ describe("city time pages", () => {
       "Asia/Kolkata",
       "Asia/Tokyo",
       "Australia/Sydney",
+      "Asia/Karachi",
+      "Europe/Paris",
+      "Asia/Singapore",
+      "Asia/Hong_Kong",
+      "Asia/Shanghai",
+      "America/Toronto",
+      "America/Chicago",
+      "Asia/Riyadh",
+      "Europe/Istanbul",
+      "Europe/Moscow",
+      "Africa/Cairo",
+      "America/Sao_Paulo",
+      "Africa/Johannesburg",
+      "Pacific/Auckland",
+      "Asia/Dhaka",
     ]);
   });
 

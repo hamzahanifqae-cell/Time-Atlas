@@ -1,0 +1,99 @@
+---
+import { JANUARY, JULY, clockChanges, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefUkUs = postHrefForSlug("uk-us-time-difference");
+const hrefUsIndia = postHrefForSlug("us-india-time-difference");
+const hrefDst = postHrefForSlug("daylight-saving-time-2026");
+
+const zones = [
+  { name: "Eastern", zone: "America/New_York", where: "New York, Washington DC, Florida, Georgia, Ohio, Michigan" },
+  { name: "Central", zone: "America/Chicago", where: "Chicago, Texas, Minnesota, Louisiana, Tennessee" },
+  { name: "Mountain", zone: "America/Denver", where: "Denver, Utah, New Mexico, Montana" },
+  { name: "Mountain (Arizona)", zone: "America/Phoenix", where: "Most of Arizona" },
+  { name: "Pacific", zone: "America/Los_Angeles", where: "California, Washington, Oregon, Nevada" },
+  { name: "Alaska", zone: "America/Anchorage", where: "Most of Alaska" },
+  { name: "Hawaii–Aleutian", zone: "Pacific/Honolulu", where: "Hawaii" },
+].map((z) => ({ ...z, jan: offsetAt(z.zone, JANUARY), jul: offsetAt(z.zone, JULY) }));
+
+const territories = [
+  { name: "Atlantic", zone: "America/Puerto_Rico", where: "Puerto Rico, US Virgin Islands" },
+  { name: "Chamorro", zone: "Pacific/Guam", where: "Guam, Northern Mariana Islands" },
+  { name: "Samoa", zone: "Pacific/Pago_Pago", where: "American Samoa" },
+].map((z) => ({ ...z, jan: offsetAt(z.zone, JANUARY) }));
+
+const [forward, back] = clockChanges("America/New_York", 2026);
+---
+
+<p>
+  The mainland United States has four time zones: Eastern, Central, Mountain and Pacific. Add Alaska and
+  Hawaii and there are six for the 50 states, and nine counting the territories. When it is noon in New
+  York, it is 11 AM in Chicago, 10 AM in Denver and 9 AM in Los Angeles.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Four mainland zones, each one hour apart: Eastern, Central, Mountain, Pacific.</li>
+    <li>Daylight saving ran from {forward.before.split(", ")[0]} to {back.before.split(", ")[0]}; most of the country moves one hour ahead.</li>
+    <li>Hawaii and most of Arizona never change their clocks.</li>
+  </ul>
+</div>
+
+<h2 id="zones">The six time zones of the 50 states</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Zone</th><th scope="col">Winter</th><th scope="col">Summer</th></tr></thead>
+    <tbody>
+      {zones.map((z) => <tr><th scope="row">{z.name}<span>{z.where}</span></th><td>{z.jan}</td><td>{z.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  Time zone boundaries follow state and county lines rather than neat lines of longitude, and about a
+  dozen states are split between two zones. Most of Texas is on Central time, but El Paso in the far west
+  is on Mountain time. Parts of Florida's panhandle, Indiana, Kentucky, Tennessee, Kansas, Nebraska and
+  the Dakotas sit in a different zone from the rest of their state, and Idaho and Oregon are split
+  between Mountain and Pacific.
+</p>
+
+<h2 id="dst">Daylight saving time in the US</h2>
+<p>
+  Since 2007 the US has moved clocks forward at 2:00 AM on the second Sunday in March and back at 2:00 AM
+  on the first Sunday in November. In 2026 that was {forward.before.split(", ")[0]} and
+  {back.before.split(", ")[0]}. The dates differ from Europe's, which is why the gap between the US and
+  the UK changes for a few weeks each spring and autumn; see the
+  <a href={hrefUkUs}>UK and US time difference</a>. All 2026 changes worldwide are in
+  <a href={hrefDst}>daylight saving time 2026</a>.
+</p>
+<p>
+  Two states opt out. Hawaii has never used daylight saving, since days near the tropics change little in
+  length. Arizona stopped in 1968, because extra evening sunshine is the last thing a desert summer
+  needs; the Navajo Nation in northeastern Arizona is the exception and does change its clocks. Congress
+  has debated making daylight saving permanent nationwide, but no change has passed.
+</p>
+
+<h2 id="territories">Time zones of the US territories</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Zone</th><th scope="col">Offset (all year)</th></tr></thead>
+    <tbody>
+      {territories.map((z) => <tr><th scope="row">{z.name}<span>{z.where}</span></th><td>{z.jan}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  None of the territories use daylight saving. Guam and American Samoa are a day apart in date: Guam lies
+  west of the International Date Line and American Samoa east of it.
+</p>
+
+<h2 id="tips">Tips for working across US time zones</h2>
+<ul>
+  <li>Say "ET" or "PT" rather than EST or PST. "EST" is strictly winter time, and in summer the East Coast is on EDT; "ET" is right all year.</li>
+  <li>A national 9-to-5 day only overlaps fully between neighbouring zones. Between New York and Los Angeles the shared window is noon to 5 PM Eastern.</li>
+  <li>For calls with India or Pakistan, the US East Coast evening is the India morning; the <a href={hrefUsIndia}>US and India time difference</a> guide has the exact hours.</li>
+</ul>
+<p>
+  To compare any two US cities, or a US city with anywhere else, use the
+  <a href={mainHref("/time-difference/")}>time difference calculator</a>.
+</p>
