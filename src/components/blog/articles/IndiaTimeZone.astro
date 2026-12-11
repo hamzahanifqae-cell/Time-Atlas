@@ -1,0 +1,125 @@
+---
+import { JANUARY, JULY, gapText, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const ist = "Asia/Kolkata";
+const hrefUsIndia = postHrefForSlug("us-india-time-difference");
+const hrefPakistan = postHrefForSlug("pakistan-time-zone");
+const hrefChina = postHrefForSlug("why-china-has-one-time-zone");
+const hrefAbbr = postHrefForSlug("time-zone-abbreviations");
+
+const rows = [
+  { city: "London", zone: "Europe/London" },
+  { city: "New York", zone: "America/New_York" },
+  { city: "San Francisco", zone: "America/Los_Angeles" },
+  { city: "Dubai", zone: "Asia/Dubai" },
+  { city: "Karachi", zone: "Asia/Karachi" },
+  { city: "Dhaka", zone: "Asia/Dhaka" },
+  { city: "Kathmandu", zone: "Asia/Kathmandu" },
+  { city: "Singapore", zone: "Asia/Singapore" },
+  { city: "Sydney", zone: "Australia/Sydney" },
+].map((r) => ({ ...r, jan: gapText(ist, r.zone, JANUARY), jul: gapText(ist, r.zone, JULY) }));
+
+const withLondon = sharedWorkingHours(ist, "Europe/London", "2026-01-15");
+const withLondonSummer = sharedWorkingHours(ist, "Europe/London", "2026-07-15");
+---
+
+<p>
+  India runs on one clock: Indian Standard Time, or IST, which is {offsetAt(ist, JANUARY)}. It's the
+  same in Mumbai and in Kohima, the same in January and in July. There's no daylight saving and there
+  hasn't been for over fifty years. If you've ever wondered why a call with someone in Bengaluru lands
+  on a strange half hour, that extra 30 minutes is the reason.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>IST is {offsetAt(ist, JANUARY)} all year. India does not change its clocks.</li>
+    <li>The whole country, about 3,000 km from west to east, uses this one time.</li>
+    <li>In the time zone database on phones and computers it's <code>Asia/Kolkata</code> (older systems say <code>Asia/Calcutta</code>).</li>
+  </ul>
+</div>
+
+<h2 id="why-half-hour">Why UTC+5:30 and not a whole hour?</h2>
+<p>
+  Most countries line their clocks up with a meridian that's a multiple of 15°, because the earth turns
+  15° an hour. India sits awkwardly between two of them. The 75°E line runs near Lahore and the 90°E
+  line through Bangladesh, and neither one fits the country well. So India picked the line in the
+  middle: 82.5°E, which passes close to Mirzapur in Uttar Pradesh. Halfway between two whole hours is
+  a half hour, and that's where the :30 comes from.
+</p>
+<p>
+  It's a compromise, and like most compromises it leaves both ends slightly unhappy. In Gujarat the sun
+  comes up late by the clock. In the northeast it's the opposite, which we'll get to in a moment.
+</p>
+
+<h2 id="history">A short history: Bombay time and Calcutta time</h2>
+<p>
+  Before independence India didn't really have one time. The railways ran on Madras time, Calcutta
+  kept its own local time, and Bombay kept another, about 39 minutes behind what we now call IST. IST was set up in
+  1906, but the two big port cities held on to their own clocks for decades. Calcutta time was dropped
+  in 1948. Bombay time lasted until 1955, which surprises a lot of people.
+</p>
+<p>
+  India has used daylight saving, but only briefly and for reasons that had nothing to do with saving
+  daylight. Clocks went forward during the wars of 1962, 1965 and 1971 to cut electricity use. Each
+  time, they came back once things settled, and the idea hasn't returned since.
+</p>
+
+<h2 id="northeast">The northeast problem</h2>
+<p>
+  Here's where one clock really starts to pinch. In Arunachal Pradesh, at India's eastern edge, the sun
+  can rise before 5 AM by IST in early summer and set well before 5 PM in winter. Offices open at 10,
+  long after the best of the morning light is gone, and people end up switching lights on in the
+  afternoon.
+</p>
+<p>
+  Tea estates in Assam worked around this a long time ago. Many of them keep what's called
+  <em>chaibagan</em> or tea-garden time, roughly an hour ahead of IST, so the working day matches the
+  sun. There have been repeated calls, from state politicians and from scientists, for a second
+  official zone for the northeast. The central government has looked at it more than once and so far
+  said no, mostly over worries about confusion on the railways and in banking. China, which faces the
+  same question on a bigger scale, made the same choice; the
+  <a href={hrefChina}>piece on why China has one time zone</a> looks at that.
+</p>
+
+<h2 id="differences">Time difference from India to other countries</h2>
+<p>
+  Since India never changes its clocks, the gap with another country only moves when that country
+  changes. These are the differences on 15 January and 15 July 2026:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">City</th><th scope="col">January</th><th scope="col">July</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><th scope="row">{r.city}</th><td>{r.jan}</td><td>{r.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  A couple of neighbours are worth a second look. Pakistan is half an hour behind India
+  (<a href={hrefPakistan}>Pakistan's time zone</a> has the background), and Nepal is 15 minutes
+  <em>ahead</em>, one of only a handful of places on a quarter-hour offset. Crossing the border from
+  India into Nepal is one of the few trips where you adjust your watch by a quarter of an hour.
+</p>
+
+<h2 id="working-hours">Working hours with the UK and the US</h2>
+<p>
+  A lot of India's working day is spent talking to offices on the other side of the world, so the
+  overlap matters. With a 09:00–17:00 day in both places:
+</p>
+<ul>
+  {withLondon && <li>India and London share {durationText(withLondon.minutes)} in winter: {withLondon.base} in India, {withLondon.other} in London.</li>}
+  {withLondonSummer && <li>When the UK moves to summer time, the overlap grows to {durationText(withLondonSummer.minutes)}.</li>}
+  <li>With the US there's usually no shared office time at all, which is why so many Indian teams work late evenings or night shifts. The <a href={hrefUsIndia}>US and India time difference</a> guide goes through it zone by zone.</li>
+</ul>
+
+<h2 id="abbreviation">IST and the other ISTs</h2>
+<p>
+  IST is a crowded abbreviation. Ireland uses it for Irish Standard Time in summer, and Israel uses it
+  for Israel Standard Time. If an invite just says "3 PM IST", it's worth checking which one the sender
+  meant, or better, writing the offset next to it. There's more on clashing abbreviations in
+  <a href={hrefAbbr}>EST vs EDT, GMT vs BST and others</a>. For the time right now in an Indian city,
+  see <a href={mainHref("/time/mumbai/")}>time in Mumbai</a>, or compare any two places with the
+  <a href={mainHref("/time-difference/")}>time difference calculator</a>.
+</p>

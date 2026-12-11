@@ -20,6 +20,82 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "india-time-zone",
+    title: "India Time Zone (IST): Why UTC+5:30 and No Daylight Saving",
+    heading: "India's time zone, explained",
+    description:
+      "India Standard Time is UTC+5:30 all year. Why the half hour, the old Bombay and Calcutta times, the northeast's case for a second zone, and gaps to other countries.",
+    category: "Country guides",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    readMinutes: 6,
+    sections: [
+      { id: "why-half-hour", label: "Why UTC+5:30?" },
+      { id: "history", label: "Bombay time and Calcutta time" },
+      { id: "northeast", label: "The northeast problem" },
+      { id: "differences", label: "Time difference to other countries" },
+      { id: "working-hours", label: "Working hours with the UK and US" },
+      { id: "abbreviation", label: "IST and the other ISTs" },
+    ],
+    related: ["us-india-time-difference", "pakistan-time-zone"],
+  },
+  {
+    slug: "uae-dubai-time-zone",
+    title: "UAE Time Zone: Dubai Time (UTC+4) and the Working Week",
+    heading: "Dubai and the UAE's time zone",
+    description:
+      "The UAE uses Gulf Standard Time, UTC+4, with no daylight saving. Gaps to Saudi Arabia, Pakistan, India, the UK and US, and the Saturday–Sunday weekend since 2022.",
+    category: "Country guides",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    readMinutes: 5,
+    sections: [
+      { id: "gst", label: "Gulf Standard Time, explained" },
+      { id: "neighbours", label: "Dubai and its neighbours" },
+      { id: "weekend", label: "The working week changed in 2022" },
+      { id: "working-hours", label: "Overlap with London and New York" },
+    ],
+    related: ["pakistan-time-zone", "daylight-saving-time-asia-middle-east"],
+  },
+  {
+    slug: "canada-time-zones",
+    title: "Canada Time Zones: All Six Zones and Daylight Saving",
+    heading: "Canada's six time zones",
+    description:
+      "Canada has six time zones, from Pacific to Newfoundland's half-hour zone. Each zone's offset, the 2026 clock changes, and the places that never change their clocks.",
+    category: "Country guides",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    readMinutes: 5,
+    sections: [
+      { id: "at-a-glance", label: "All six zones at a glance" },
+      { id: "newfoundland", label: "Newfoundland's half hour" },
+      { id: "daylight-saving", label: "Daylight saving in 2026" },
+      { id: "exceptions", label: "The places that don't change" },
+      { id: "planning", label: "Planning calls across Canada" },
+    ],
+    related: ["us-time-zones", "daylight-saving-time-2026"],
+  },
+  {
+    slug: "24-hour-clock",
+    title: "24-Hour Clock Explained: Converting Military Time",
+    heading: "The 24-hour clock, explained",
+    description:
+      "How to convert between the 24-hour and 12-hour clock, a full table of every hour, what 00:00 and 24:00 mean, and how military time is said out loud.",
+    category: "Explainers",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    readMinutes: 4,
+    sections: [
+      { id: "converting", label: "How to convert" },
+      { id: "table", label: "Every hour, side by side" },
+      { id: "midnight", label: "Midnight, noon and 24:00" },
+      { id: "military", label: "How military time is said" },
+      { id: "who-uses", label: "Who uses which clock" },
+    ],
+    related: ["schedule-meetings-across-time-zones", "utc-vs-gmt"],
+  },
+  {
     slug: "pakistan-time-zone",
     title: "Pakistan Time Zone (PKT): UTC+5, No Daylight Saving",
     heading: "Pakistan's time zone, explained",

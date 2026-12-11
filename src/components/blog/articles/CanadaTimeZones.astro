@@ -1,0 +1,116 @@
+---
+import { JANUARY, JULY, clockChanges, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefUs = postHrefForSlug("us-time-zones");
+const hrefDst = postHrefForSlug("daylight-saving-time-2026");
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
+
+const zones = [
+  { name: "Pacific", where: "Most of British Columbia", zone: "America/Vancouver" },
+  { name: "Mountain", where: "Alberta, the Northwest Territories, eastern BC, western Nunavut", zone: "America/Edmonton" },
+  { name: "Central", where: "Manitoba, most of Saskatchewan, northwestern Ontario", zone: "America/Winnipeg" },
+  { name: "Eastern", where: "Most of Ontario and Quebec, eastern Nunavut", zone: "America/Toronto" },
+  { name: "Atlantic", where: "Nova Scotia, New Brunswick, PEI, most of Labrador", zone: "America/Halifax" },
+  { name: "Newfoundland", where: "The island of Newfoundland, southeastern Labrador", zone: "America/St_Johns" },
+].map((z) => ({ ...z, jan: offsetAt(z.zone, JANUARY), jul: offsetAt(z.zone, JULY) }));
+
+const [forward, back] = clockChanges("America/Toronto", 2026);
+const sask = { jan: offsetAt("America/Regina", JANUARY), jul: offsetAt("America/Regina", JULY) };
+const yukon = offsetAt("America/Whitehorse", JANUARY);
+---
+
+<p>
+  Canada spans six time zones. When it's noon in Vancouver, it's 4:30 PM in St. John's, Newfoundland,
+  and that half hour at the end is not a typo. Most of the country moves its clocks forward in spring
+  and back in autumn, but there are enough exceptions that even Canadians get it wrong now and then.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Six zones, from Pacific in the west to Newfoundland in the east, 4½ hours apart in total.</li>
+    <li>Most of Canada uses daylight saving, on the same dates as the US.</li>
+    <li>Saskatchewan and Yukon don't change their clocks, and neither do a few towns in BC, Quebec and Nunavut.</li>
+  </ul>
+</div>
+
+<h2 id="at-a-glance">All six zones at a glance</h2>
+<p>
+  The offsets below are for 15 January and 15 July 2026, so you can see winter and summer side by side.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Zone</th><th scope="col">Where</th><th scope="col">Winter</th><th scope="col">Summer</th></tr></thead>
+    <tbody>
+      {zones.map((z) => <tr><th scope="row">{z.name}</th><td>{z.where}</td><td>{z.jan}</td><td>{z.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  The first four are the same zones the US uses, with the same names, so Toronto and New York always
+  show the same time, as do Vancouver and Seattle. The <a href={hrefUs}>US time zones guide</a> covers
+  the American side.
+</p>
+
+<h2 id="newfoundland">Newfoundland's half hour</h2>
+<p>
+  Newfoundland Time is three and a half hours behind UTC in winter. It's the only half-hour zone in
+  North America, and it's a leftover from the days when St. John's kept its own local solar time. When
+  Newfoundland joined Canada in 1949, it simply kept its clock.
+</p>
+<p>
+  There's an old joke on national TV and radio that a programme airs "at 8, 8:30 in Newfoundland". It
+  gets said so often that people from the island tend to roll their eyes at it, but it's genuinely
+  useful if you're booking a call there. Labrador, the mainland part of the same province, is mostly on
+  Atlantic Time instead, so the province itself is split.
+</p>
+
+<h2 id="daylight-saving">Daylight saving in 2026</h2>
+<p>
+  Most of Canada follows the US schedule. In 2026 clocks go forward on {forward?.before} (to
+  {forward?.after}) and back on {back?.before} (to {back?.after}), local time in each zone. For every
+  other country's dates, see <a href={hrefDst}>daylight saving time 2026</a>.
+</p>
+
+<h2 id="exceptions">The places that don't change</h2>
+<p>
+  This is where it gets messy. A province, or even a single town, can opt out:
+</p>
+<ul>
+  <li>
+    <strong>Saskatchewan</strong> stays on Central Standard Time all year ({sask.jan}). In practice that
+    means it matches Alberta in summer and Manitoba in winter. Ask someone in Regina what time zone
+    they're in and you might get either answer.
+  </li>
+  <li>
+    <strong>Yukon</strong> stopped changing its clocks in 2020 and now stays on {yukon} permanently.
+    It's effectively on summer time all year, so Whitehorse is an hour ahead of Vancouver in winter
+    and level with it in summer.
+  </li>
+  <li>
+    <strong>Parts of British Columbia</strong>, including Creston, Dawson Creek, Fort St. John and Fort
+    Nelson, keep Mountain Standard Time all year.
+  </li>
+  <li>
+    <strong>The far eastern tip of Quebec</strong>, along the Côte-Nord east of about 63°W around
+    Blanc-Sablon, uses Atlantic Standard Time all year. <strong>Southampton Island</strong> in Nunavut
+    does something similar and stays on Eastern Standard Time.
+  </li>
+</ul>
+<p>
+  British Columbia passed a law in 2019 to stay on summer time permanently, but it only takes effect
+  once the neighbouring US states make the same change. That hasn't happened, so BC still switches
+  twice a year. Ontario has a similar law waiting on New York and Quebec. If you follow this debate, the
+  <a href={hrefStopped}>list of countries that stopped daylight saving</a> shows how it played out
+  elsewhere.
+</p>
+
+<h2 id="planning">Planning calls across Canada</h2>
+<p>
+  A call at 9 AM in Vancouver is noon in Toronto and 1:30 PM in St. John's. That's about the earliest
+  that works coast to coast without someone starting at dawn. Going the other way, 4 PM in Halifax is
+  still only noon in Vancouver, so late afternoon in the east is a safe window too. For a quick check,
+  see <a href={mainHref("/time/toronto/")}>time in Toronto</a> or compare any two cities with the
+  <a href={mainHref("/time-difference/")}>time difference calculator</a>.
+</p>

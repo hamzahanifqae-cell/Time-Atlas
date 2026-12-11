@@ -15,6 +15,10 @@ import UkUsTimeDifference from "../../components/blog/articles/UkUsTimeDifferenc
 import UtcVsGmt from "../../components/blog/articles/UtcVsGmt.astro";
 import UsTimeZones from "../../components/blog/articles/UsTimeZones.astro";
 import EuropeTimeZones from "../../components/blog/articles/EuropeTimeZones.astro";
+import IndiaTimeZone from "../../components/blog/articles/IndiaTimeZone.astro";
+import UaeTimeZone from "../../components/blog/articles/UaeTimeZone.astro";
+import CanadaTimeZones from "../../components/blog/articles/CanadaTimeZones.astro";
+import TwentyFourHourClock from "../../components/blog/articles/TwentyFourHourClock.astro";
 
 const bodies = {
   "schedule-meetings-across-time-zones": ScheduleMeetings,
@@ -31,6 +35,10 @@ const bodies = {
   "utc-vs-gmt": UtcVsGmt,
   "us-time-zones": UsTimeZones,
   "europe-time-zones": EuropeTimeZones,
+  "india-time-zone": IndiaTimeZone,
+  "uae-dubai-time-zone": UaeTimeZone,
+  "canada-time-zones": CanadaTimeZones,
+  "24-hour-clock": TwentyFourHourClock,
 } as const;
 
 export function getStaticPaths() {

@@ -1,0 +1,111 @@
+---
+import { JANUARY, JULY, gapText, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const uae = "Asia/Dubai";
+const hrefAsia = postHrefForSlug("daylight-saving-time-asia-middle-east");
+const hrefPakistan = postHrefForSlug("pakistan-time-zone");
+const hrefIndia = postHrefForSlug("india-time-zone");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+
+const rows = [
+  { city: "Riyadh", zone: "Asia/Riyadh" },
+  { city: "Doha", zone: "Asia/Qatar" },
+  { city: "Muscat", zone: "Asia/Muscat" },
+  { city: "Karachi", zone: "Asia/Karachi" },
+  { city: "New Delhi", zone: "Asia/Kolkata" },
+  { city: "Manila", zone: "Asia/Manila" },
+  { city: "London", zone: "Europe/London" },
+  { city: "New York", zone: "America/New_York" },
+].map((r) => ({ ...r, jan: gapText(uae, r.zone, JANUARY), jul: gapText(uae, r.zone, JULY) }));
+
+const withLondon = sharedWorkingHours(uae, "Europe/London", "2026-01-15");
+const withLondonSummer = sharedWorkingHours(uae, "Europe/London", "2026-07-15");
+const withNewYork = sharedWorkingHours(uae, "America/New_York", "2026-01-15");
+---
+
+<p>
+  The United Arab Emirates uses Gulf Standard Time, GST, which is {offsetAt(uae, JANUARY)}. Dubai, Abu
+  Dhabi, Sharjah and the other four emirates all share it, and it never changes: the UAE has never used
+  daylight saving. If you're flying in, that's one less thing to think about. If you're working with
+  people there from Europe or the US, the weekly rhythm is the part that trips people up, more than the
+  clock itself.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>UAE time is {offsetAt(uae, JANUARY)} in winter and {offsetAt(uae, JULY)} in summer. No daylight saving, ever.</li>
+    <li>Dubai is one hour ahead of Saudi Arabia and Qatar, and one hour behind Pakistan.</li>
+    <li>Since 2022 the official weekend is Saturday and Sunday, with a short working Friday.</li>
+  </ul>
+</div>
+
+<h2 id="gst">Gulf Standard Time, explained</h2>
+<p>
+  GST sits four hours ahead of UTC. Oman uses the same offset, so Dubai and Muscat always show the same
+  time. In the time zone database it's listed as <code>Asia/Dubai</code>, and Abu Dhabi uses that same
+  entry; there's no separate zone for the capital.
+</p>
+<p>
+  Why no daylight saving? In summer the days in the Gulf are long and the heat is the real problem, not
+  a shortage of evening light. Moving the clock forward would just push the hottest part of the day
+  later into working hours. Most of the region reached the same conclusion; see
+  <a href={hrefAsia}>daylight saving in Asia and the Middle East</a> for the few exceptions.
+</p>
+<p>
+  One small warning about the name. GST is also used for South Georgia Time, six hours behind UTC, in
+  the South Atlantic. It's rarely a real problem, but if you're putting a time in a contract, write
+  "UTC+4" alongside it.
+</p>
+
+<h2 id="neighbours">Dubai and its neighbours</h2>
+<p>
+  This is the bit that catches people. Most of the Gulf is on UTC+3, one hour behind the UAE. So a
+  9 AM meeting in Riyadh starts at 10 AM in Dubai. Here's how the UAE compares with nearby countries and
+  a few big business hubs, on 15 January and 15 July 2026:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">City</th><th scope="col">January</th><th scope="col">July</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><th scope="row">{r.city}</th><td>{r.jan}</td><td>{r.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  For the large South Asian community in the UAE, the gaps home are easy to remember: Pakistan is an
+  hour ahead and India an hour and a half ahead, all year, because none of the three countries changes
+  its clocks. The guides to <a href={hrefPakistan}>Pakistan's time zone</a> and
+  <a href={hrefIndia}>India's time zone</a> have more detail.
+</p>
+
+<h2 id="weekend">The working week changed in 2022</h2>
+<p>
+  For years the UAE weekend was Friday and Saturday, like the rest of the Gulf. On 1 January 2022 the
+  federal government moved it to Saturday and Sunday, partly to line up with markets in Europe and
+  the US. Government offices now work a half day on Friday, finishing around midday so people can get
+  to Friday prayers. Most private companies followed, though not all of them, and Friday hours vary a
+  lot from one business to the next.
+</p>
+<p>
+  Sharjah went its own way: its government gives staff a four-day week, with Friday, Saturday and
+  Sunday off. So if you're chasing a reply from a public office in Sharjah on a Friday, you'll probably
+  be waiting until Monday.
+</p>
+
+<h2 id="working-hours">Overlap with London and New York</h2>
+<p>
+  The UAE is in a handy spot for anyone who works with both Asia and Europe. With a 09:00–17:00 day in
+  both places:
+</p>
+<ul>
+  {withLondon && <li>Dubai and London share {durationText(withLondon.minutes)} in winter: {withLondon.base} in Dubai, {withLondon.other} in London.</li>}
+  {withLondonSummer && <li>In the UK summer that grows to {durationText(withLondonSummer.minutes)}, because London is then only three hours behind.</li>}
+  {withNewYork ? <li>With New York the overlap in winter is short: {durationText(withNewYork.minutes)}.</li> : <li>With New York there's no shared office time in winter: New York starts work as Dubai's office day ends.</li>}
+</ul>
+<p>
+  If you're setting up a regular call across several of these, the
+  <a href={hrefMeetings}>guide to scheduling meetings across time zones</a> has a few fair ways to rotate
+  the early and late slots. For the time right now, see <a href={mainHref("/time/dubai/")}>time in Dubai</a>.
+</p>

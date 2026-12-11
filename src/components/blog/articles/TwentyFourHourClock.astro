@@ -1,0 +1,94 @@
+---
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+const hrefUtc = postHrefForSlug("utc-vs-gmt");
+
+const twelve = (h: number) => `${h % 12 === 0 ? 12 : h % 12}:00 ${h < 12 ? "AM" : "PM"}`;
+const hours = Array.from({ length: 24 }, (_, h) => ({ h24: `${String(h).padStart(2, "0")}:00`, h12: twelve(h) }));
+const left = hours.slice(0, 12);
+const right = hours.slice(12);
+---
+
+<p>
+  The 24-hour clock counts the hours of the day from 0 to 23 instead of running 1 to 12 twice. So
+  3 PM is 15:00, and 11 at night is 23:00. Most of the world writes time this way. In the US, Canada
+  and a few other places it's mostly found on train timetables, in hospitals and in the military,
+  which is why Americans often call it "military time".
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Morning times are the same, just written with a leading zero: 9 AM is 09:00.</li>
+    <li>From 1 PM on, add 12: 1 PM is 13:00, 8:30 PM is 20:30.</li>
+    <li>Midnight is 00:00 and noon is 12:00. There's no AM or PM to get wrong.</li>
+  </ul>
+</div>
+
+<h2 id="converting">How to convert, without thinking about it</h2>
+<p>
+  Going from the 12-hour clock to the 24-hour clock is one rule: if it's PM and not 12 PM, add 12 to
+  the hour. Going the other way, if the hour is 13 or more, take 12 away and call it PM.
+</p>
+<p>
+  After a while you stop doing the sum. Most people who switch end up memorising a few anchors, 15:00
+  for 3 PM, 18:00 for 6 PM, 20:00 for 8 PM, and reading everything else off those. A trick that works
+  for some people: for the afternoon, subtract 2 and drop the first digit. 17:00 minus 2 is 15, drop the
+  1, and you get 5 PM. It only works from 13:00 to 21:00, but that covers most of the times you'll
+  actually see.
+</p>
+
+<h2 id="table">Every hour, side by side</h2>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">24-hour</th><th scope="col">12-hour</th><th scope="col">24-hour</th><th scope="col">12-hour</th></tr></thead>
+    <tbody>
+      {left.map((a, i) => <tr><td>{a.h24}</td><td>{a.h12}</td><td>{right[i].h24}</td><td>{right[i].h12}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+
+<h2 id="midnight">Midnight, noon, and 24:00</h2>
+<p>
+  This is where the 12-hour clock causes real confusion. Is 12 AM midnight or noon? It's midnight,
+  but plenty of people aren't sure, and some style guides avoid "12 AM" and "12 PM" altogether for
+  that reason. On a 24-hour clock there's nothing to argue about: 00:00 is midnight at the start of
+  the day and 12:00 is noon.
+</p>
+<p>
+  You'll occasionally see 24:00 too. It means midnight at the <em>end</em> of a day, so "open
+  until 24:00 on Friday" means the doors close as Friday turns into Saturday. It's the same moment as
+  00:00 on Saturday, just described from the other side. Timetables use it so a train that leaves at
+  midnight still appears on the right day's list. If something says 23:59 instead, that's usually
+  someone trying to dodge the question entirely.
+</p>
+
+<h2 id="military">How "military time" is said out loud</h2>
+<p>
+  In the forces and in aviation, times are spoken as four digits. 14:00 is "fourteen hundred", 09:30
+  is "zero nine thirty", and 00:00 is "zero hundred" (you'll also hear "midnight"). Often the word
+  "hours" gets added on the end, as in "fourteen hundred hours". Outside those settings nobody really
+  talks like this. In most of Europe you'd just say "fourteen o'clock" in the local language, or more
+  likely "two", since everyone knows from context whether you mean the afternoon.
+</p>
+<p>
+  The military also tags times with a letter for the time zone. Z, or "Zulu", means UTC, which is why
+  you'll see weather reports and flight plans with times like 1400Z. The
+  <a href={hrefUtc}>UTC vs GMT explainer</a> covers what UTC actually is.
+</p>
+
+<h2 id="who-uses">Who uses which clock</h2>
+<p>
+  Most of Europe, Latin America, Africa and Asia write times in the 24-hour format in everyday life:
+  shop signs, train boards, TV listings. The 12-hour clock is the everyday habit in the US, Canada,
+  Australia, New Zealand, the Philippines, India, Pakistan and a few other countries, though even there
+  the 24-hour clock shows up on transport timetables and in official documents. The UK sits in the
+  middle: people say "half past three" but the bus timetable says 15:30.
+</p>
+<p>
+  If you work with people across several countries, writing times as 24-hour, with the time zone or
+  UTC offset next to them, saves a lot of back-and-forth. "15:00 UTC" means one thing to everyone.
+  The <a href={hrefMeetings}>guide to scheduling meetings across time zones</a> has more tips like that,
+  and the <a href={mainHref("/clocks/")}>world clocks</a> page lets you switch between both formats.
+</p>

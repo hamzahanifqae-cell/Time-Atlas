@@ -262,4 +262,55 @@ const id = `cover-${slug}`;
       </g>
     )
   }
+  {
+    slug === "india-time-zone" && (
+      <g>
+        {[[48, 52, "IST", true], [148, 52, "UTC+5:30", false], [248, 52, "No DST", false], [98, 104, "Mumbai", false], [198, 104, "Delhi", false], [298, 104, "Kolkata", false], [148, 156, "82.5°E", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "uae-dubai-time-zone" && (
+      <g>
+        {[[48, 52, "GST", true], [148, 52, "UTC+4", false], [248, 52, "No DST", false], [98, 104, "Dubai", false], [198, 104, "Abu Dhabi", false], [298, 104, "Sharjah", false], [148, 156, "Sat–Sun", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "canada-time-zones" && (
+      <g>
+        {[[48, 52, "Pacific", false], [148, 52, "Mountain", false], [248, 52, "Central", false], [48, 104, "Eastern", false], [148, 104, "Atlantic", false], [248, 104, "−3:30", true], [148, 156, "Half hour", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    slug === "24-hour-clock" && (
+      <g>
+        {[[48, 52, "09:00", false], [148, 52, "13:00", true], [248, 52, "18:00", false], [48, 104, "9 AM", false], [148, 104, "1 PM", false], [248, 104, "6 PM", false], [148, 156, "00:00", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
 </svg>
