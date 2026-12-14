@@ -1,0 +1,94 @@
+---
+import { JANUARY, JULY, gapText, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const jp = "Asia/Tokyo";
+const hrefChina = postHrefForSlug("why-china-has-one-time-zone");
+const hrefDateLine = postHrefForSlug("international-date-line");
+const hrefJetLag = postHrefForSlug("jet-lag-east-vs-west");
+
+const rows = [
+  { city: "Seoul", zone: "Asia/Seoul" },
+  { city: "Beijing", zone: "Asia/Shanghai" },
+  { city: "Manila", zone: "Asia/Manila" },
+  { city: "New Delhi", zone: "Asia/Kolkata" },
+  { city: "Sydney", zone: "Australia/Sydney" },
+  { city: "London", zone: "Europe/London" },
+  { city: "New York", zone: "America/New_York" },
+  { city: "Los Angeles", zone: "America/Los_Angeles" },
+].map((r) => ({ ...r, jan: gapText(jp, r.zone, JANUARY), jul: gapText(jp, r.zone, JULY) }));
+---
+
+<p>
+  Japan runs on one clock, Japan Standard Time (JST), which is {offsetAt(jp, JANUARY)}. Tokyo, Osaka,
+  Sapporo and Okinawa all share it, and it never changes during the year. Japan is one of the few large,
+  wealthy countries that has never settled on daylight saving, although it came surprisingly close.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>JST is {offsetAt(jp, JANUARY)} all year, with no daylight saving.</li>
+    <li>Japan and South Korea always show the same time.</li>
+    <li>Japan is 9 hours ahead of London in winter, and 14 ahead of New York.</li>
+  </ul>
+</div>
+
+<h2 id="akashi">The meridian that runs through Akashi</h2>
+<p>
+  JST is set by the 135°E meridian, nine hours' worth of longitude east of Greenwich. That line
+  happens to pass through the city of Akashi, just west of Kobe, which has made a small tourist
+  attraction of it. The Akashi Municipal Planetarium sits right on the meridian, and its clock tower
+  is the unofficial symbol of "Japan time". If you're on the train between Kobe and Himeji, you cross
+  it without noticing.
+</p>
+
+<h2 id="one-zone">One clock for a long country</h2>
+<p>
+  Japan stretches a long way, from Hokkaido in the northeast down to the Okinawa islands in the
+  southwest. The sun takes over an hour to cross it, and that shows. In June, Nemuro in eastern
+  Hokkaido sees sunrise before 4 AM, while the sun is still well below the horizon in Okinawa. Ask
+  anyone who's visited Hokkaido in early summer: the curtains matter. Splitting the country into two
+  zones has been suggested now and then, but it's never gone anywhere. China made the same choice on
+  a far bigger scale, as <a href={hrefChina}>this piece on China's single time zone</a> explains.
+</p>
+
+<h2 id="dst">Japan and daylight saving</h2>
+<p>
+  Japan did use summer time once, from 1948 to 1951, during the Allied occupation. It was unpopular,
+  mostly because it meant longer working days in the heat, and it was dropped soon after the
+  occupation ended.
+</p>
+<p>
+  The idea came back in 2018, when the organisers of the Tokyo Olympics floated moving the clocks two
+  hours forward to escape the worst of the summer heat during events. Engineers pointed out what it
+  would cost to update computer systems across the country, the public wasn't keen, and the plan
+  quietly disappeared. So the clock in Japan still doesn't move.
+</p>
+
+<h2 id="differences">Time difference from Japan</h2>
+<p>
+  Japan doesn't change its clocks, so the gaps below only move when the other country does.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">City</th><th scope="col">January</th><th scope="col">July</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><th scope="row">{r.city}</th><td>{r.jan}</td><td>{r.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  The US gaps are big enough that the date often differs. A Monday morning meeting in Tokyo is still
+  Sunday afternoon in California. That's the <a href={hrefDateLine}>international date line</a> doing
+  its work, and it's also why flights from Japan to the US seem to land before they took off.
+</p>
+
+<h2 id="visiting">A few things worth knowing if you're visiting</h2>
+<p>
+  Japanese timetables use the 24-hour clock, and trains really do run to the minute, so 16:42 means
+  16:42. Shops in big cities often open at 10 or 11 AM and stay open until 8 or 9 PM, while convenience
+  stores never close. If you're flying in from Europe or the Americas, you're heading east, which is
+  the harder direction for your body clock; our <a href={hrefJetLag}>jet lag guide</a> has a few
+  practical tips. For the time in Tokyo right now, see <a href={mainHref("/time/tokyo/")}>time in Tokyo</a>.
+</p>

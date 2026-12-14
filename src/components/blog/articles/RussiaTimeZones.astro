@@ -1,0 +1,102 @@
+---
+import { JANUARY, offsetAt } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
+const hrefChina = postHrefForSlug("why-china-has-one-time-zone");
+const hrefEurope = postHrefForSlug("europe-time-zones");
+
+const zones = [
+  { name: "Kaliningrad", zone: "Europe/Kaliningrad" },
+  { name: "Moscow, St Petersburg", zone: "Europe/Moscow" },
+  { name: "Samara", zone: "Europe/Samara" },
+  { name: "Yekaterinburg", zone: "Asia/Yekaterinburg" },
+  { name: "Omsk", zone: "Asia/Omsk" },
+  { name: "Novosibirsk, Krasnoyarsk", zone: "Asia/Krasnoyarsk" },
+  { name: "Irkutsk", zone: "Asia/Irkutsk" },
+  { name: "Yakutsk", zone: "Asia/Yakutsk" },
+  { name: "Vladivostok", zone: "Asia/Vladivostok" },
+  { name: "Magadan", zone: "Asia/Magadan" },
+  { name: "Kamchatka", zone: "Asia/Kamchatka" },
+].map((z) => {
+  const utc = offsetAt(z.zone, JANUARY);
+  const diff = (Number(utc.replace("UTC", "").replace("−", "-").split(":")[0]) || 0) - 3;
+  return { ...z, utc, msk: diff === 0 ? "MSK" : `MSK${diff > 0 ? "+" : "−"}${Math.abs(diff)}` };
+});
+---
+
+<p>
+  Russia has eleven time zones, more than any other country that sits in one continuous piece of land.
+  When people in Kaliningrad, on the Baltic, are finishing dinner, it's already the next morning in
+  Kamchatka. Every time zone runs on standard time all year: Russia stopped changing its clocks in 2011.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Eleven zones, from {offsetAt("Europe/Kaliningrad", JANUARY)} in Kaliningrad to {offsetAt("Asia/Kamchatka", JANUARY)} in Kamchatka.</li>
+    <li>Moscow time is {offsetAt("Europe/Moscow", JANUARY)}, all year.</li>
+    <li>No daylight saving since 2011.</li>
+  </ul>
+</div>
+
+<h2 id="zones">All eleven zones</h2>
+<p>
+  Russians usually describe their time zones relative to Moscow rather than to UTC, so you'll hear
+  "Moscow plus four" more often than "UTC+7". Here are the eleven zones, west to east, with a big city in
+  each:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Where</th><th scope="col">UTC offset</th><th scope="col">From Moscow</th></tr></thead>
+    <tbody>
+      {zones.map((z) => <tr><th scope="row">{z.name}</th><td>{z.utc}</td><td>{z.msk}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  The borders between zones mostly follow regional boundaries rather than straight lines, and a few
+  regions have changed sides over the years. Novosibirsk, for example, moved an hour ahead in 2016
+  after local people complained the sun set too early.
+</p>
+
+<h2 id="dst">How Russia gave up daylight saving</h2>
+<p>
+  This one went back and forth. In 2011 Russia moved its clocks forward for the summer and then simply
+  didn't move them back, staying on "permanent summer time". The idea was to save people the twice-yearly
+  disruption. The trouble was winter: in Moscow the sun didn't rise until around 10 AM in December,
+  and people hated going to work in the dark for months.
+</p>
+<p>
+  In October 2014 the clocks went back one last time, onto permanent standard time, and that's where
+  they've stayed. It's a useful lesson for any country thinking about locking the clocks, and it comes
+  up a lot in the <a href={hrefStopped}>list of countries that stopped daylight saving</a>.
+</p>
+
+<h2 id="history">From eleven to nine and back again</h2>
+<p>
+  Russia hasn't always had eleven zones. In 2010, then-president Dmitry Medvedev cut the number to
+  nine, arguing that fewer zones would make the country easier to run. Samara and Kamchatka lost their
+  own zones and joined their neighbours. It didn't last: in 2014, along with the end of permanent
+  summer time, the eleven zones came back. China went the opposite way and uses just one clock across
+  a country almost as wide, which you can read about in
+  <a href={hrefChina}>why China has only one time zone</a>.
+</p>
+
+<h2 id="railways">The trains that ran on Moscow time</h2>
+<p>
+  For decades, every train timetable in Russia was printed in Moscow time, even 9,000 km away in
+  Vladivostok. A station clock in Siberia would show one time and your watch another, and travellers
+  on the Trans-Siberian had to do the sum at every stop. In August 2018 Russian Railways finally
+  switched its timetables and station clocks to local time. Some long-time travellers still check twice
+  out of habit.
+</p>
+
+<h2 id="practical">Working with Russia</h2>
+<p>
+  Most business happens in Moscow and St Petersburg, which share one zone. Moscow is level with Istanbul
+  and Riyadh all year, and three hours ahead of London in winter (two hours in the UK summer). If you work with the eastern regions, remember that Vladivostok's office day is mostly over
+  before Moscow's begins. For Europe's own zones and clock changes, see
+  <a href={hrefEurope}>Europe's time zones</a>. For the time in Moscow right now, see
+  <a href={mainHref("/time/moscow/")}>time in Moscow</a>.
+</p>

@@ -313,4 +313,52 @@ const id = `cover-${slug}`;
       </g>
     )
   }
+  {
+    slug === "saudi-arabia-time-zone" && (
+      <g>
+        {[[48, 52, "AST", true], [148, 52, "UTC+3", false], [248, 52, "No DST", false], [98, 104, "Riyadh", false], [198, 104, "Jeddah", false], [298, 104, "Dammam", false], [148, 156, "Fri–Sat", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    slug === "japan-time-zone" && (
+      <g>
+        {[[48, 52, "JST", true], [148, 52, "UTC+9", false], [248, 52, "No DST", false], [98, 104, "Tokyo", false], [198, 104, "Osaka", false], [298, 104, "Sapporo", false], [148, 156, "135°E", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    slug === "russia-time-zones" && (
+      <g>
+        {[[48, 52, "UTC+2", false], [148, 52, "MSK", true], [248, 52, "UTC+12", false], [98, 104, "Moscow", false], [198, 104, "Irkutsk", false], [298, 104, "Kamchatka", false], [148, 156, "11 zones", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    slug === "jet-lag-east-vs-west" && (
+      <g>
+        {[[48, 52, "East", true], [148, 52, "→", false], [248, 52, "West", false], [98, 104, "Light", false], [198, 104, "Sleep", false], [298, 104, "Clock", false], [148, 156, "1 day / zone", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
 </svg>

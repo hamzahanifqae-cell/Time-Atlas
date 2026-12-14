@@ -20,6 +20,82 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "saudi-arabia-time-zone",
+    title: "Saudi Arabia Time Zone (AST, UTC+3) Explained",
+    heading: "Saudi Arabia's time zone, explained",
+    description:
+      "Saudi Arabia uses Arabia Standard Time, UTC+3, all year. Gaps to Pakistan, India, the UAE, UK and US, the Friday–Saturday weekend and prayer-time pauses.",
+    category: "Country guides",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 5,
+    sections: [
+      { id: "one-zone", label: "One time zone, coast to coast" },
+      { id: "no-dst", label: "No daylight saving" },
+      { id: "differences", label: "Time difference from Saudi Arabia" },
+      { id: "week", label: "The working week and prayer times" },
+      { id: "calls", label: "Calling from the UK and US" },
+    ],
+    related: ["uae-dubai-time-zone", "pakistan-time-zone"],
+  },
+  {
+    slug: "japan-time-zone",
+    title: "Japan Time Zone (JST, UTC+9) and Daylight Saving",
+    heading: "Japan's time zone, explained",
+    description:
+      "Japan Standard Time is UTC+9 all year. The Akashi meridian, why Japan dropped daylight saving, the 2018 Olympic plan, and time differences around the world.",
+    category: "Country guides",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 5,
+    sections: [
+      { id: "akashi", label: "The meridian through Akashi" },
+      { id: "one-zone", label: "One clock for a long country" },
+      { id: "dst", label: "Japan and daylight saving" },
+      { id: "differences", label: "Time difference from Japan" },
+      { id: "visiting", label: "If you're visiting" },
+    ],
+    related: ["why-china-has-one-time-zone", "jet-lag-east-vs-west"],
+  },
+  {
+    slug: "russia-time-zones",
+    title: "Russia's 11 Time Zones and the End of Clock Changes",
+    heading: "Russia's eleven time zones",
+    description:
+      "Russia spans eleven time zones, from Kaliningrad to Kamchatka. Every zone and its gap to Moscow, why Russia dropped daylight saving, and the Moscow-time trains.",
+    category: "Country guides",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 5,
+    sections: [
+      { id: "zones", label: "All eleven zones" },
+      { id: "dst", label: "How Russia gave up daylight saving" },
+      { id: "history", label: "From eleven to nine and back" },
+      { id: "railways", label: "The trains that ran on Moscow time" },
+      { id: "practical", label: "Working with Russia" },
+    ],
+    related: ["countries-that-stopped-daylight-saving-time", "europe-time-zones"],
+  },
+  {
+    slug: "jet-lag-east-vs-west",
+    title: "Jet Lag: Why Flying East Is Harder Than West",
+    heading: "Why jet lag is worse flying east",
+    description:
+      "Flying east is usually harder on your body clock than flying west. Why that happens, how long recovery takes, and simple ways to use daylight to adjust faster.",
+    category: "Guides",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 5,
+    sections: [
+      { id: "why-east", label: "Why east is harder than west" },
+      { id: "how-long", label: "How long it takes to adjust" },
+      { id: "light", label: "Using light to reset your clock" },
+      { id: "tips", label: "Small things that help" },
+      { id: "planning", label: "Planning around it" },
+    ],
+    related: ["schedule-meetings-across-time-zones", "international-date-line"],
+  },
+  {
     slug: "india-time-zone",
     title: "India Time Zone (IST): Why UTC+5:30 and No Daylight Saving",
     heading: "India's time zone, explained",

@@ -1,0 +1,107 @@
+---
+import { JANUARY, JULY, gapText, offsetAt, sharedWorkingHours, durationText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const sa = "Asia/Riyadh";
+const hrefUae = postHrefForSlug("uae-dubai-time-zone");
+const hrefPakistan = postHrefForSlug("pakistan-time-zone");
+const hrefAsia = postHrefForSlug("daylight-saving-time-asia-middle-east");
+
+const rows = [
+  { city: "Dubai", zone: "Asia/Dubai" },
+  { city: "Cairo", zone: "Africa/Cairo" },
+  { city: "Karachi", zone: "Asia/Karachi" },
+  { city: "New Delhi", zone: "Asia/Kolkata" },
+  { city: "Dhaka", zone: "Asia/Dhaka" },
+  { city: "Manila", zone: "Asia/Manila" },
+  { city: "London", zone: "Europe/London" },
+  { city: "New York", zone: "America/New_York" },
+].map((r) => ({ ...r, jan: gapText(sa, r.zone, JANUARY), jul: gapText(sa, r.zone, JULY) }));
+
+const withLondon = sharedWorkingHours(sa, "Europe/London", "2026-01-15");
+---
+
+<p>
+  Saudi Arabia keeps one clock for the whole kingdom: Arabia Standard Time, {offsetAt(sa, JANUARY)}.
+  Riyadh, Jeddah, Makkah, Madinah and Dammam all read the same, and nothing changes between summer
+  and winter. If you've got family working in the Gulf, it's probably the easiest time zone you'll
+  ever have to keep track of.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">The short answer</p>
+  <ul>
+    <li>Saudi time is {offsetAt(sa, JANUARY)} all year, with no daylight saving.</li>
+    <li>It's one hour behind the UAE and two hours behind Pakistan.</li>
+    <li>The weekend is Friday and Saturday.</li>
+  </ul>
+</div>
+
+<h2 id="one-zone">One time zone, coast to coast</h2>
+<p>
+  The kingdom is wide, roughly 2,000 km from the Red Sea to the Gulf, and the sun notices. Dawn
+  arrives in Dammam about 45 minutes before it reaches Jeddah, yet both cities share the same clock.
+  You'll see that difference most clearly in prayer times, which follow the sun rather than the clock:
+  Fajr in the Eastern Province is noticeably earlier than in the west on the same morning.
+</p>
+<p>
+  In the time zone database it's listed as <code>Asia/Riyadh</code>. Kuwait, Qatar, Bahrain, Iraq and
+  Yemen use the same offset, so a lot of the Gulf moves in step with Riyadh.
+</p>
+
+<h2 id="no-dst">No daylight saving</h2>
+<p>
+  Saudi Arabia doesn't change its clocks, and it's hard to see why it would. Summer days are already
+  long, and the real challenge is heat, not a shortage of evening light. Pushing the clock forward
+  would just shift the hottest hours deeper into the working day. Most of the region agrees; the
+  exceptions are covered in <a href={hrefAsia}>daylight saving in Asia and the Middle East</a>.
+</p>
+<p>
+  Before the mid-twentieth century, many towns in Arabia kept a different kind of time altogether,
+  with the day counted from sunset, so 12 o'clock fell at dusk rather than at noon. You can still
+  occasionally hear older people refer to it. Modern Saudi Arabia runs entirely on the standard
+  clock, though the rhythm of daily life still bends around the five prayers.
+</p>
+
+<h2 id="differences">Time difference from Saudi Arabia</h2>
+<p>
+  Millions of people working in the kingdom come from South Asia, Egypt and the Philippines, so these
+  are the gaps people check most often. Because Saudi Arabia never changes its clocks, only the
+  countries that do (like the UK and US) show two different numbers.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">City</th><th scope="col">January</th><th scope="col">July</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><th scope="row">{r.city}</th><td>{r.jan}</td><td>{r.jul}</td></tr>)}
+    </tbody>
+  </table>
+</div>
+<p>
+  A quick way to remember the ones closest to home: the UAE is an hour ahead
+  (<a href={hrefUae}>Dubai's time zone</a> explains why), Pakistan two hours ahead
+  (<a href={hrefPakistan}>Pakistan's time zone</a>), and India two and a half.
+</p>
+
+<h2 id="week">The working week and prayer times</h2>
+<p>
+  The Saudi weekend has been Friday and Saturday since 2013, when the country moved it from Thursday
+  and Friday to get one more shared working day with the rest of the world. Government offices
+  usually work from around 7:30 AM to 2:30 PM, Sunday to Thursday, while private companies vary.
+</p>
+<p>
+  Something visitors often don't expect: many shops and some offices pause briefly at each prayer
+  time, typically for 20 to 30 minutes. It isn't a time zone thing, but if you're planning a call
+  around midday or late afternoon, it's worth leaving a little slack. During Ramadan working hours
+  are shorter, and much of the day's activity shifts into the evening after iftar.
+</p>
+
+<h2 id="calls">Calling Saudi Arabia from the UK and US</h2>
+<ul>
+  {withLondon && <li>Riyadh and London share {durationText(withLondon.minutes)} of office time in winter: {withLondon.base} in Riyadh, {withLondon.other} in London. In the UK summer that grows by an hour.</li>}
+  <li>With New York it's tight. When New York starts work at 9 AM, it's already late afternoon in Riyadh, so mornings in the US are your only option.</li>
+</ul>
+<p>
+  For the time in Riyadh right now, see <a href={mainHref("/time/riyadh/")}>time in Riyadh</a>, or compare
+  any two cities on the <a href={mainHref("/time-difference/")}>time difference calculator</a>.
+</p>
