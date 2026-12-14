@@ -361,4 +361,16 @@ const id = `cover-${slug}`;
       </g>
     )
   }
+  {
+    slug === "daylight-saving-time-2027" && (
+      <g>
+        {[[48, 52, "2027", true], [148, 52, "Mar 14", false], [248, 52, "Mar 28", false], [48, 104, "+1h", false], [148, 104, "−1h", false], [248, 104, "Oct 31", false], [148, 156, "Nov 7", true]].map(([x, y, label, on]) => (
+          <g>
+            <rect x={Number(x)} y={Number(y)} width="88" height="38" rx="19" fill={on ? "var(--cover-accent)" : "var(--cover-panel)"} stroke="var(--cover-line)" stroke-width="1.5" />
+            <text x={Number(x) + 44} y={Number(y) + 25} text-anchor="middle" class:list={["cover-tag", { "is-on": on }]}>{label}</text>
+          </g>
+        ))}
+      </g>
+    )
+  }
 </svg>

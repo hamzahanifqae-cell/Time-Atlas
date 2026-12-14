@@ -503,7 +503,8 @@ export function placeBySlug(slug: string): Place | undefined {
 }
 
 export function placeTitle(place: Place): string {
-  return place.title ?? `Time in ${place.regionLabel}`;
+  // Search phrasing is "current time in <city>"; the visible heading keeps the shorter form.
+  return place.title ?? `Current Local Time in ${place.regionLabel}`;
 }
 
 export function placeHeading(place: Place): string {
@@ -513,10 +514,16 @@ export function placeHeading(place: Place): string {
 export function placeDescription(place: Place): string {
   const january = offsetLabel(place.zone, SAMPLE_DATES[0].ms);
   const july = offsetLabel(place.zone, SAMPLE_DATES[2].ms);
+  // Kept under ~160 characters so Google shows it whole; the long explanation lives on the page.
+  const tail = "See today's date, clock changes and the time gap to any city.";
   if (place.slug === "sydney") {
-    return `Sydney's time zone is Australia/Sydney: ${january} AEDT on 15 January 2026 and ${july} AEST on 15 July 2026. This is Sydney, New South Wales, not Sydney, Nova Scotia.`;
+    return `Local time in Sydney, NSW (not Nova Scotia): Australia/Sydney is ${january} AEDT in January and ${july} AEST in July 2026. ${tail}`;
   }
-  return `${place.regionLabel} uses ${place.zone}. On 15 January 2026 the offset is ${january}. On 15 July 2026 it is ${july}. ${place.notTheSameAs}`;
+  const offsets =
+    january === july
+      ? `is ${january} all year, with no daylight saving.`
+      : `is ${january} in January and ${july} in July 2026.`;
+  return `Local time in ${place.regionLabel}: ${place.zone} ${offsets} ${tail}`;
 }
 
 export function placePath(place: Place): string {

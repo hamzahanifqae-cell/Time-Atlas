@@ -22,22 +22,26 @@ const yukon = offsetAt("America/Whitehorse", JANUARY);
 ---
 
 <p>
-  Canada spans six time zones. When it's noon in Vancouver, it's 4:30 PM in St. John's, Newfoundland,
-  and that half hour at the end is not a typo. Most of the country moves its clocks forward in spring
-  and back in autumn, but there are enough exceptions that even Canadians get it wrong now and then.
+  Canada spans six time zones. On a summer day, when it's noon in Vancouver, it's 4:30 PM in St. John's,
+  Newfoundland, and that half hour at the end is not a typo. Most of the country moves its clocks forward
+  in spring and back in autumn, but there are enough exceptions that even Canadians get it wrong now and
+  then, and British Columbia has just become the biggest one.
 </p>
 <div class="article-keypoints">
   <p class="article-keypoints-title">The short answer</p>
   <ul>
     <li>Six zones, from Pacific in the west to Newfoundland in the east, 4½ hours apart in total.</li>
     <li>Most of Canada uses daylight saving, on the same dates as the US.</li>
-    <li>Saskatchewan and Yukon don't change their clocks, and neither do a few towns in BC, Quebec and Nunavut.</li>
+    <li>British Columbia stopped changing its clocks in 2026 and now stays on UTC−7 all year.</li>
+    <li>Saskatchewan and Yukon don't change their clocks either, and neither do a few towns in Quebec and Nunavut.</li>
   </ul>
 </div>
 
 <h2 id="at-a-glance">All six zones at a glance</h2>
 <p>
   The offsets below are for 15 January and 15 July 2026, so you can see winter and summer side by side.
+  One caveat: British Columbia's Pacific row shows the old winter offset. From November 2026 BC stays
+  on UTC−7 in winter too, as explained further down.
 </p>
 <div class="article-table-wrap">
   <table class="article-table">
@@ -49,7 +53,8 @@ const yukon = offsetAt("America/Whitehorse", JANUARY);
 </div>
 <p>
   The first four are the same zones the US uses, with the same names, so Toronto and New York always
-  show the same time, as do Vancouver and Seattle. The <a href={hrefUs}>US time zones guide</a> covers
+  show the same time. Vancouver and Seattle used to match all year too, but since British Columbia stopped
+  falling back, Vancouver is an hour ahead of Seattle from November to March. The <a href={hrefUs}>US time zones guide</a> covers
   the American side.
 </p>
 
@@ -85,11 +90,15 @@ const yukon = offsetAt("America/Whitehorse", JANUARY);
   </li>
   <li>
     <strong>Yukon</strong> stopped changing its clocks in 2020 and now stays on {yukon} permanently.
-    It's effectively on summer time all year, so Whitehorse is an hour ahead of Vancouver in winter
-    and level with it in summer.
+    It's effectively on summer time all year. Since British Columbia did the same in 2026, Whitehorse and
+    Vancouver now show the same time year-round.
   </li>
   <li>
-    <strong>Parts of British Columbia</strong>, including Creston, Dawson Creek, Fort St. John and Fort
+    <strong>British Columbia</strong> moved its clocks forward on 8 March 2026 for the last time and didn't
+    fall back in November. The province now stays on UTC−7 all year, which it still calls Pacific Time.
+  </li>
+  <li>
+    <strong>Parts of eastern British Columbia</strong>, including Creston, Dawson Creek, Fort St. John and Fort
     Nelson, keep Mountain Standard Time all year.
   </li>
   <li>
@@ -99,18 +108,19 @@ const yukon = offsetAt("America/Whitehorse", JANUARY);
   </li>
 </ul>
 <p>
-  British Columbia passed a law in 2019 to stay on summer time permanently, but it only takes effect
-  once the neighbouring US states make the same change. That hasn't happened, so BC still switches
-  twice a year. Ontario has a similar law waiting on New York and Quebec. If you follow this debate, the
+  British Columbia's move had been a long time coming. A 2019 law said it would stay on summer time
+  once the neighbouring US states did the same; in the end the province went ahead on its own in 2026.
+  Ontario has a similar law that still waits on New York and Quebec. If you follow this debate, the
   <a href={hrefStopped}>list of countries that stopped daylight saving</a> shows how it played out
   elsewhere.
 </p>
 
 <h2 id="planning">Planning calls across Canada</h2>
 <p>
-  A call at 9 AM in Vancouver is noon in Toronto and 1:30 PM in St. John's. That's about the earliest
-  that works coast to coast without someone starting at dawn. Going the other way, 4 PM in Halifax is
-  still only noon in Vancouver, so late afternoon in the east is a safe window too. For a quick check,
+  In summer, a call at 9 AM in Vancouver is noon in Toronto and 1:30 PM in St. John's. In winter the gap
+  narrows by an hour, because Vancouver no longer falls back: 9 AM in Vancouver is 11 AM in Toronto.
+  Either way, mid-morning in the west and early afternoon in the east is the window that works coast to
+  coast without anyone starting at dawn. For a quick check,
   see <a href={mainHref("/time/toronto/")}>time in Toronto</a> or compare any two cities with the
   <a href={mainHref("/time-difference/")}>time difference calculator</a>.
 </p>

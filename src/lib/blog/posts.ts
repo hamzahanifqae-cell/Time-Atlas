@@ -20,6 +20,25 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "daylight-saving-time-2027",
+    title: "Daylight Saving Time 2027: When Clocks Change Worldwide",
+    heading: "Daylight saving time 2027: every clock change",
+    description:
+      "The 2027 clock change dates for the US, Canada, UK, Europe, Australia, New Zealand and Chile, what's new this year, and the weeks when time gaps shift.",
+    category: "Daylight saving",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    readMinutes: 5,
+    sections: [
+      { id: "northern", label: "Northern hemisphere dates" },
+      { id: "southern", label: "Southern hemisphere dates" },
+      { id: "changes", label: "What's different this year" },
+      { id: "odd-weeks", label: "The awkward weeks in between" },
+      { id: "tips", label: "Getting through the change" },
+    ],
+    related: ["daylight-saving-time-2026", "countries-that-stopped-daylight-saving-time"],
+  },
+  {
     slug: "saudi-arabia-time-zone",
     title: "Saudi Arabia Time Zone (AST, UTC+3) Explained",
     heading: "Saudi Arabia's time zone, explained",
@@ -141,7 +160,7 @@ export const posts: BlogPost[] = [
       "Canada has six time zones, from Pacific to Newfoundland's half-hour zone. Each zone's offset, the 2026 clock changes, and the places that never change their clocks.",
     category: "Country guides",
     published: "2026-12-11",
-    updated: "2026-12-11",
+    updated: "2026-12-14",
     readMinutes: 5,
     sections: [
       { id: "at-a-glance", label: "All six zones at a glance" },

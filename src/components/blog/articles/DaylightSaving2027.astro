@@ -1,0 +1,134 @@
+---
+import { clockChanges, gapText } from "../../../lib/blog/zoneFacts";
+import { postHrefForSlug } from "../../../lib/blog/posts";
+import { mainHref } from "../../../lib/seo/origins";
+
+const hrefCanada = postHrefForSlug("canada-time-zones");
+const hrefStopped = postHrefForSlug("countries-that-stopped-daylight-saving-time");
+const hrefUkUs = postHrefForSlug("uk-us-time-difference");
+const hrefMeetings = postHrefForSlug("schedule-meetings-across-time-zones");
+const hrefJetLag = postHrefForSlug("jet-lag-east-vs-west");
+
+// Only regions whose rules haven't changed recently, so the dates computed from the time zone
+// database at build time are reliable. Recent changes (British Columbia) are written out by hand below.
+const regions = (list: { name: string; zone: string }[]) =>
+  list.map((r) => {
+    const changes = clockChanges(r.zone, 2027);
+    return { ...r, forward: changes.find((c) => c.direction === "forward"), back: changes.find((c) => c.direction === "back") };
+  });
+
+const northern = regions([
+  { name: "United States (most states)", zone: "America/New_York" },
+  { name: "Canada, Ontario to Atlantic", zone: "America/Toronto" },
+  { name: "United Kingdom and Ireland", zone: "Europe/London" },
+  { name: "European Union", zone: "Europe/Paris" },
+  { name: "Israel", zone: "Asia/Jerusalem" },
+]);
+const southern = regions([
+  { name: "Chile (mainland)", zone: "America/Santiago" },
+  { name: "Sydney, Melbourne, Hobart, Canberra", zone: "Australia/Sydney" },
+  { name: "Adelaide", zone: "Australia/Adelaide" },
+  { name: "New Zealand", zone: "Pacific/Auckland" },
+]);
+
+const us = northern[0];
+const uk = northern[2];
+const at = (iso: string) => Date.parse(iso);
+const ukUsMarch = gapText("Europe/London", "America/New_York", at("2027-03-20T12:00Z"));
+const ukUsNormal = gapText("Europe/London", "America/New_York", at("2027-02-15T12:00Z"));
+---
+
+<p>
+  Twice a year, clocks change in roughly 70 countries, about a third of the world, and almost never on the same day. This page lists
+  the 2027 dates for the places most people need: the US and Canada, the UK and Europe, and the
+  southern-hemisphere countries that change the opposite way round. Times are local, and "forward"
+  means you lose an hour of sleep.
+</p>
+<div class="article-keypoints">
+  <p class="article-keypoints-title">Key dates in 2027</p>
+  <ul>
+    {us.forward && <li>US and most of Canada spring forward on {us.forward.before.replace(/, \d\d:\d\d$/, "")} and fall back on {us.back?.before.replace(/, \d\d:\d\d$/, "")}.</li>}
+    {uk.forward && <li>UK and Europe spring forward on {uk.forward.before.replace(/, \d\d:\d\d$/, "")} and fall back on {uk.back?.before.replace(/, \d\d:\d\d$/, "")}.</li>}
+    <li>British Columbia no longer changes its clocks: it stays on UTC−7 all year.</li>
+  </ul>
+</div>
+
+<h2 id="northern">Northern hemisphere: spring forward, fall back</h2>
+<p>
+  North of the equator, clocks go forward in March and back in October or November. Each change happens
+  at a set local time, usually in the early hours of a Sunday, so as few people as possible are awake for it.
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Where</th><th scope="col">Clocks go forward</th><th scope="col">Clocks go back</th></tr></thead>
+    <tbody>
+      {northern.map((r) => (
+        <tr>
+          <th scope="row">{r.name}</th>
+          <td>{r.forward ? `${r.forward.before} → ${r.forward.after}` : "No change"}</td>
+          <td>{r.back ? `${r.back.before} → ${r.back.after}` : "No change"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p>
+  Europe changes all at once, at 01:00 UTC, so London, Paris and Athens move at the same moment even
+  though their local clocks show different hours. The US and Canada change at 2 AM local time in each
+  zone, which means New York changes three hours before Los Angeles.
+</p>
+
+<h2 id="southern">Southern hemisphere: the other way round</h2>
+<p>
+  South of the equator the seasons are flipped, so daylight saving runs from around September or
+  October to April. In 2027 these places end one period of summer time and start the next:
+</p>
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead><tr><th scope="col">Where</th><th scope="col">Clocks go back</th><th scope="col">Clocks go forward</th></tr></thead>
+    <tbody>
+      {southern.map((r) => (
+        <tr>
+          <th scope="row">{r.name}</th>
+          <td>{r.back ? `${r.back.before} → ${r.back.after}` : "No change"}</td>
+          <td>{r.forward ? `${r.forward.before} → ${r.forward.after}` : "No change"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p>
+  Queensland, the Northern Territory and Western Australia don't use daylight saving at all, which is
+  why Australia goes from three time zones in winter to five in summer.
+</p>
+
+<h2 id="changes">What's different from previous years</h2>
+<p>
+  The biggest change in North America: <strong>British Columbia</strong> moved its clocks forward on
+  8 March 2026 for the last time and didn't fall back in November 2026. In 2027 it doesn't change at all.
+  Vancouver now matches Seattle in summer but is an hour ahead of it from November to March. The
+  <a href={hrefCanada}>guide to Canada's time zones</a> has the details.
+</p>
+<p>
+  Rules like this change more often than people expect, usually with a few months' notice. If you're
+  booking something important near a change date, check the date for that specific place on the
+  <a href={mainHref("/")}>world clock</a>. The full list of places that have given up clock changes is
+  in <a href={hrefStopped}>countries that stopped daylight saving</a>.
+</p>
+
+<h2 id="odd-weeks">The awkward weeks in between</h2>
+<p>
+  Because the US changes about two weeks before Europe in spring, and a week after it in autumn, the gap
+  between them shrinks for a few weeks. London is normally {ukUsNormal.replace(" ahead", "").replace(" behind", "")} ahead of New York, but on
+  20 March 2027 New York is only {ukUsMarch} London. Calls set up for "2 PM London, 9 AM New York" quietly
+  shift by an hour. The <a href={hrefUkUs}>UK and US time difference</a> explains how to spot it, and
+  the <a href={hrefMeetings}>guide to meetings across time zones</a> has tips for recurring calls.
+</p>
+
+<h2 id="tips">Getting through the change</h2>
+<ul>
+  <li>Phones and computers update themselves. Oven clocks, car clocks and older watches don't.</li>
+  <li>The spring change costs an hour of sleep. Going to bed 15 minutes earlier for a few nights beforehand makes the Monday easier.</li>
+  <li>Medication taken at a fixed time of day: ask a pharmacist how to shift it, rather than jumping a whole hour.</li>
+  <li>The body clock effect is like a mini jet lag, and it's harder in spring, for the same reason that <a href={hrefJetLag}>flying east is harder than flying west</a>.</li>
+</ul>
