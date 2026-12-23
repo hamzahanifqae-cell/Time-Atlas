@@ -570,3 +570,8 @@ article code { overflow-wrap:anywhere; }
 .sun-locate { display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;border:1px solid var(--color-navy-700);color:var(--color-paper-300);background:var(--color-navy-800);transition:border-color .15s,color .15s; }
 .sun-locate:hover:not(:disabled) { border-color:var(--color-cyan-500);color:var(--color-paper-100); }
 .sun-locate:disabled { opacity:.6; }
+
+/* Links to country-pair pages (home and city pages). */
+.pair-links { display:flex;flex-wrap:wrap;gap:8px;margin-top:16px; }
+.pair-links a { display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--color-navy-700);border-radius:999px;font-size:14px;color:var(--color-paper-300);text-decoration:none;transition:border-color .15s,color .15s; }
+.pair-links a:hover { border-color:var(--color-cyan-500);color:var(--color-paper-100); }

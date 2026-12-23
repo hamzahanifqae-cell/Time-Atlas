@@ -3,6 +3,7 @@ import { cityGroups, homeFaqs } from "../../lib/seo/homeContent";
 import PostCard from "../blog/PostCard.astro";
 import { posts } from "../../lib/blog/posts";
 import { blogHomeHref } from "../../lib/seo/origins";
+import { homePairs, pairPath } from "../../lib/seo/pairs";
 
 const latestPosts = posts.slice(0, 3);
 
@@ -84,6 +85,17 @@ const explore = [
         ))
       }
     </div>
+  </section>
+
+  <section aria-labelledby="popular-time-differences">
+    <div class="seo-heading-row">
+      <h2 id="popular-time-differences">Popular time differences</h2>
+      <a class="seo-all" href="/time-difference/">All comparisons <span aria-hidden="true">→</span></a>
+    </div>
+    <p>The hour gap between two countries, with a converter, clock changes and the best times to call.</p>
+    <ul class="pair-links">
+      {homePairs.map((pair) => <li><a href={pairPath(pair)}>{pair.a.country} – {pair.b.country}</a></li>)}
+    </ul>
   </section>
 
   <section aria-labelledby="from-the-blog">

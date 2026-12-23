@@ -97,3 +97,20 @@ export const pairs: Pair[] = [
 
 export const pairPath = (pair: Pair) => `/time-difference/${pair.slug}/`;
 export const pairTitle = (pair: Pair) => `${pair.a.country} and ${pair.b.country} Time Difference`;
+
+/** Pairs shown on the home page. City pages link the rest (see pairsForZone). */
+const HOME_PAIR_SLUGS = [
+  "pakistan-uk", "pakistan-usa", "pakistan-uae", "pakistan-saudi-arabia",
+  "india-usa", "india-uk", "india-uae", "india-australia",
+  "uk-usa", "uk-australia", "usa-philippines", "usa-japan",
+];
+export const homePairs: Pair[] = HOME_PAIR_SLUGS.map((slug) => {
+  const pair = pairs.find((p) => p.slug === slug);
+  if (!pair) throw new Error(`Unknown home page pair: ${slug}`);
+  return pair;
+});
+
+const sideHasZone = (side: PairSide, zone: string) => side.zone === zone || (side.others ?? []).some((o) => o.zone === zone);
+
+/** Pairs that involve the country a zone belongs to, e.g. every USA pair for America/Chicago. */
+export const pairsForZone = (zone: string): Pair[] => pairs.filter((p) => sideHasZone(p.a, zone) || sideHasZone(p.b, zone));
